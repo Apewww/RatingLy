@@ -1,6 +1,6 @@
 # RatingLy - Platform Review & Rating
 
-Tugas Besar Mata Kuliah **Industri Perangkat Lunak (IPL)** / **Rekayasa Perangkat Lunak**  
+Tugas Besar Mata Kuliah **Implementasi Perangkat Lunak (IPL)** / **Rekayasa Perangkat Lunak**  
 Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Jenderal Achmad Yani (Unjani)
 
 ---
@@ -9,7 +9,7 @@ Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Je
 1. **Apew** ([@Apewww](https://github.com/Apewww))
 2. **pepvri** ([@pepvri](https://github.com/pepvri))
 3. **Reqi Fauzan** ([@ReqiFauzan](https://github.com/ReqiFauzan))
-4. **Diden Diki Gustiar** ([@DidenDikiGustiar](https://github.com/DidenDikiGustiar))
+4. **Diden Diki Gustiar** ([@heauriee6367-spec](https://github.com/heauriee6367-spec))
 5. **Ridwan** ([@Ridwan3333](https://github.com/Ridwan3333))
 
 ---
