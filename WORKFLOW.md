@@ -19,8 +19,9 @@ feat/modul-{nomor}-{nama-fitur} (Branch Pengembang / AI Agent)
 ```
 
 ### Penjelasan Cabang:
-- **`main`**: Kode stabil yang siap dipresentasikan ke dosen penguji dan ter-deploy ke server production homelab. Dilarang melakukan *direct push* ke `main`.
-- **`development`**: Cabang penggabungan aktif seluruh fitur kelompok. Semua pengujian integrasi dilakukan di sini sebelum rilis ke `main`.
+- **`main`**: Snapshot kode stabil untuk demo dan laporan kampus. **Dilarang melakukan *direct push*.** Hanya menerima Pull Request dari `development`, dan merge hanya boleh dilakukan pemilik repo (`@Apewww`).
+- **`production`**: Branch live yang ter-auto-deploy ke `ratingly.raflylabs.com`. **Dilarang melakukan *direct push*.** Hanya menerima PR dari `development`.
+- **`development`**: Cabang penggabungan aktif seluruh fitur kelompok. Semua pengujian integrasi dilakukan di sini. PR yang menargetkan branch ini pun hanya boleh di-merge oleh pemilik repo setelah disetujui.
 - **`feat/...`**: Cabang kerja spesifik untuk satu fitur. Selalu dibuat dari branch `development` terbaru.
 - **`fix/...`**: Cabang untuk perbaikan bug yang ditemukan saat tahap integrasi atau QA.
 
@@ -111,9 +112,10 @@ Setiap Pull Request harus memenuhi kriteria berikut:
 
 ---
 
-## 4. Rilis ke Production (`main`) & Server Staging
+## 4. Rilis: `main` (demo/laporan) dan `production` (live)
 
-Penggabungan ke `main` dan deploy server dilakukan secara terkontrol oleh Lead / Tim Rilis:
+Rilis hanya dilakukan oleh pemilik repo (`@Apewww`) melalui Pull Request dari `development`:
 1. Pengujian integrasi menyeluruh di branch `development`.
-2. Penggabungan `development` -> `main` melalui Pull Request rilis.
-3. Sinkronisasi kode di CT 113 Homelab (`git pull origin production`).
+2. PR `development` -> `main` untuk snapshot stabil (dipakai saat demo dan laporan kampus).
+3. PR `development` -> `production` untuk memicu auto-deploy ke CT 113 Homelab (`ratingly.raflylabs.com`).
+4. Branch protection aktif di ketiga branch: PR + 1 approval dari code owner wajib, force-push dan penghapusan branch dilarang.

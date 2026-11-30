@@ -66,6 +66,9 @@ Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Je
 - Proyek ini menggunakan standar **Clean Code & Service Layer Pattern** di Laravel 11.
 - Panduan lengkap alur kerja Git & branching tim tersedia di [**WORKFLOW.md**](./WORKFLOW.md).
 - Panduan arsitektur dan instruksi untuk AI coding tools (Antigravity, Cursor, Claude Code, dll) tersedia di [**AGENTS.md**](./AGENTS.md) dan [**.cursorrules**](./.cursorrules).
-- Gunakan format branching yang rapi (`feat/modul-{nomor}-{nama-fitur}`).
-- Buat Pull Request (PR) ke branch `development` sebelum digabungkan ke `main`.
+- Gunakan format branching yang rapi (`feat/modul-{nomor}-{nama-fitur}`), selalu dibuat dari `development` terbaru.
 - Gunakan konvensi penamaan commit yang deskriptif (*Conventional Commits*).
+- **Semua perubahan masuk lewat Pull Request (PR).** Tidak ada yang boleh push atau commit langsung ke `main` maupun `production`.
+- **Hanya pemilik repo (`@Apewww`) yang boleh men-merge PR.** Anggota lain cukup membuka PR, lalu menunggu review dan persetujuan pemilik — jangan merge sendiri.
+- Peran branch: `development` = pusat integrasi, `production` = branch live (auto-deploy ke [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)), `main` = snapshot stabil untuk demo/laporan.
+- Ketiga branch (`main`, `development`, `production`) dilindungi *branch protection*: PR + 1 approval dari code owner wajib, force-push dan hapus branch dilarang.
