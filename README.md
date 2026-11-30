@@ -65,6 +65,7 @@ Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Je
 ## 📌 Standar Pengembangan Kelompok & AI Agentic
 - Proyek ini menggunakan standar **Clean Code & Service Layer Pattern** di Laravel 11.
 - Panduan lengkap alur kerja Git & branching tim tersedia di [**WORKFLOW.md**](./WORKFLOW.md).
+- Kebutuhan produk, kontrak fungsi antar-modul, dan skema data tersedia di [**PRD.md**](./PRD.md) — **wajib dibaca sebelum mulai mengerjakan modul apa pun**.
 - Panduan arsitektur dan instruksi untuk AI coding tools (Antigravity, Cursor, Claude Code, dll) tersedia di [**AGENTS.md**](./AGENTS.md) dan [**.cursorrules**](./.cursorrules).
 - Gunakan format branching yang rapi (`feat/modul-{nomor}-{nama-fitur}`), selalu dibuat dari `development` terbaru.
 - Gunakan konvensi penamaan commit yang deskriptif (*Conventional Commits*).
