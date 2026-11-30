@@ -2,6 +2,8 @@
 
 Dokumen ini adalah aturan wajib (**living contract**) untuk semua AI Coding Agent (Cursor, Antigravity, Claude Code, GitHub Copilot, Windsurf, dll) serta anggota pengembang repositori **RatingLy (Laravel 11)**.
 
+> **Baca `PRD.md` lebih dulu.** PRD memuat kebutuhan produk, kontrak fungsi per modul, skema data kanonik, matriks kepemilikan file, dan Definition of Done yang mengikat setiap agent.
+
 ---
 
 ## 1. Domain Model & Konteks Bisnis (SDD Reference)
