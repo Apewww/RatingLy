@@ -9,6 +9,7 @@ Dokumen ini adalah acuan bersama agar proses pengerjaan fitur berjalan lancar, r
 
 | Nama Branch | Status | Aturan Penggunaan |
 | :--- | :--- | :--- |
+| **`main`** | ⚪ **Snapshot Stabil / Demo** | Kode stabil untuk presentasi ke dosen dan laporan akhir. **DILARANG KERAS** push / commit langsung ke sini. Hanya menerima Pull Request dari `development`. |
 | **`production`** | 🔴 **Suci & Live** | Terhubung langsung dengan auto-deploy ke domain publik [ratingly.raflylabs.com](https://ratingly.raflylabs.com/). **DILARANG KERAS** push / commit langsung ke sini. Hanya diisi lewat Pull Request dari `development`. |
 | **`development`** | 🟡 **Pusat Integrasi** | Cabang utama tempat berkumpulnya semua fitur yang sedang dikembangkan. Semua branch fitur dibuat dari sini dan disetor kembali ke sini via Pull Request. |
 | **`feat/...` / `fix/...`** | 🟢 **Branch Kerja Pribadi** | Dibuat oleh masing-masing anggota di laptop lokal untuk mengerjakan tugas/modul yang dibagikan. |
@@ -64,7 +65,7 @@ git push -u origin feat/nama-fitur-kamu
 3. **PENTING**: Pastikan arah panahnya adalah:  
    `base: development`  ⬅️  `compare: feat/nama-fitur-kamu`
 4. Beri judul dan jelaskan perubahan apa yang sudah kamu kerjakan.
-5. Beritahu teman di grup WhatsApp/Discord untuk di-review & di-merge bersama.
+5. Tunggu **review dan persetujuan pemilik repo (`@Apewww`)**. Hanya pemilik yang boleh menekan tombol **Merge** — jangan merge PR sendiri, dan jangan pernah push langsung ke `development`, `main`, atau `production`.
 
 ---
 

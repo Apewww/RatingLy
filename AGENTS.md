@@ -82,7 +82,8 @@ Setiap AI Agent atau pengembang wajib membuat commit dengan format **Conventiona
 - `docs(scope): pembaruan dokumentasi`
 
 **Branching Strategy**:
-- `main`: Branch stabil production / laporan akhir.
-- `development`: Branch integrasi bersama.
-- `feat/nama-fitur`: Branch fitur individual (misal: `feat/multi-criteria-slider`, `feat/receipt-verification`).
-- Selalu ajukan **Pull Request (PR)** ke branch `development` sebelum masuk ke `main`.
+- `main`: snapshot stabil untuk demo dan laporan akhir. Dilarang direct push.
+- `production`: branch live yang ter-auto-deploy. Dilarang direct push.
+- `development`: branch integrasi bersama — semua PR fitur menargetkan branch ini.
+- `feat/nama-fitur`: branch fitur individual, dibuat dari `development` terbaru (misal: `feat/multi-criteria-slider`, `feat/receipt-verification`).
+- **Semua perubahan wajib lewat Pull Request.** Hanya pemilik repo (`@Apewww`) yang boleh men-merge; anggota lain menunggu review dan persetujuan pemilik.
