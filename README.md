@@ -5,7 +5,7 @@ Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Je
 
 ---
 
-## Anggota Kelompok 4
+## Anggota Kelompok 5
 1. **Rafly Anggara Putra** ([@Apewww](https://github.com/Apewww)) — Pemilik Repo
 2. **Febrian Firmansyah** ([@pepvri](https://github.com/pepvri))
 3. **Reqi Fauzan** ([@ReqiFauzan](https://github.com/ReqiFauzan))
