@@ -1,19 +1,39 @@
 @extends('layouts.app')
 
-@section('title', 'Ubah Ulasan #' . ($review->id ?? ''))
+@section('title', 'Ubah Ulasan - RatingLy')
 
 @section('content')
 @php
-    $place = $review->place ?? ($place ?? null);
-    $updateUrl = (\Illuminate\Support\Facades\Route::has('reviews.update') && isset($review))
-        ? route('reviews.update', $review)
-        : '#';
-    $receiptUrl = (\Illuminate\Support\Facades\Route::has('reviews.receipt') && isset($review))
-        ? route('reviews.receipt', $review)
-        : '#';
-    $backUrl = (\Illuminate\Support\Facades\Route::has('places.show') && $place)
-        ? route('places.show', $place)
-        : url('/');
+    $review = $review ?? (object) [
+        'id' => 1,
+        'user_id' => 2,
+        'content' => 'Tempatnya cozy banget buat nugas dan WFA. Kopinya rich, Wi-Fi stabil 40 Mbps dan ada colokan di tiap meja.',
+        'overall_rating' => 4.5,
+        'status' => 'pending',
+        'place' => (object) [
+            'id' => 1,
+            'name' => 'Kopi Selasar Cimahi',
+            'slug' => 'kopi-selasar-cimahi',
+            'category' => (object) ['name' => 'Coffee Shop & Cafe'],
+        ],
+        'criteriaScore' => (object) [
+            'taste_score' => 4.8,
+            'ambience_score' => 4.5,
+            'wifi_socket_score' => 4.2,
+            'price_value_score' => 4.5,
+        ],
+        'receipt' => null,
+    ];
+
+    $place = $review->place ?? ($place ?? (object) ['id' => 1, 'name' => 'Kopi Selasar Cimahi', 'slug' => 'kopi-selasar-cimahi']);
+    $isVerified = method_exists($review, 'isVerified') ? $review->isVerified() : (($review->status ?? '') === 'verified');
+    $updateUrl = \Illuminate\Support\Facades\Route::has('reviews.update') ? route('reviews.update', $review->id ?? $review) : '#';
+    $receiptUrl = \Illuminate\Support\Facades\Route::has('reviews.receipt')
+        ? route('reviews.receipt', $review->id ?? $review)
+        : (\Illuminate\Support\Facades\Route::has('preview.modul4.receipt') ? route('preview.modul4.receipt') : '#');
+    $backUrl = \Illuminate\Support\Facades\Route::has('places.show')
+        ? route('places.show', $place->slug ?? $place)
+        : (\Illuminate\Support\Facades\Route::has('preview.modul4.list') ? route('preview.modul4.list') : url('/'));
 @endphp
 
 <div class="max-w-4xl mx-auto space-y-6">
@@ -28,12 +48,12 @@
                 </svg>
             </a>
             <div>
-                <h1 class="text-base font-bold text-slate-900">Perbarui Ulasan &bull; {{ $place->name ?? 'Tempat Kuliner' }}</h1>
+                <h1 class="text-base font-bold text-slate-900">Perbarui Ulasan &bull; {{ $place->name }}</h1>
                 <p class="text-xs text-slate-500">Perubahan skor otomatis menghitung ulang rata-rata tempat.</p>
             </div>
         </div>
 
-        @if(isset($review) && ! $review->isVerified())
+        @if(! $isVerified)
             <a href="{{ $receiptUrl }}"
                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold transition-colors shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -52,7 +72,7 @@
             @include('reviews._form', [
                 'formTitle' => 'Perbarui Skor & Ulasan Anda',
                 'submitLabel' => 'Simpan Perubahan Ulasan',
-                'review' => $review ?? null,
+                'review' => $review,
                 'place' => $place,
             ])
         </form>

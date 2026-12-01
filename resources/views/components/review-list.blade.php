@@ -1,7 +1,64 @@
 @props([
-    'reviews',
+    'reviews' => null,
     'place' => null,
 ])
+
+@php
+    $displayReviews = $reviews ?? collect([
+        (object) [
+            'id' => 1,
+            'user_id' => 4,
+            'user' => (object) ['name' => 'Dian Pratama'],
+            'status' => 'verified',
+            'overall_rating' => 4.8,
+            'content' => 'Pelayanan ramah sekali. Baristanya komunikatif dan merekomendasikan beans manual brew yang pas dengan selera saya.',
+            'created_label' => '2 hari lalu',
+            'upvotes_count' => 12,
+            'criteriaScore' => (object) [
+                'taste_score' => 4.9,
+                'ambience_score' => 4.7,
+                'wifi_socket_score' => 4.8,
+                'price_value_score' => 4.8,
+            ],
+            'media' => collect(),
+        ],
+        (object) [
+            'id' => 2,
+            'user_id' => 2,
+            'user' => (object) ['name' => 'Budi Santoso'],
+            'status' => 'pending',
+            'overall_rating' => 4.5,
+            'content' => 'Tempatnya cozy banget buat nugas dan WFA. Kopinya rich, Wi-Fi stabil 40 Mbps dan ada colokan di tiap meja.',
+            'created_label' => '3 jam lalu',
+            'upvotes_count' => 4,
+            'criteriaScore' => (object) [
+                'taste_score' => 4.8,
+                'ambience_score' => 4.5,
+                'wifi_socket_score' => 4.2,
+                'price_value_score' => 4.5,
+            ],
+            'media' => collect(),
+        ],
+        (object) [
+            'id' => 3,
+            'user_id' => 3,
+            'is_owner' => true,
+            'user' => (object) ['name' => 'Siti Rahmawati'],
+            'status' => 'unverified',
+            'overall_rating' => 4.0,
+            'content' => 'Menu makanannya enak dan porsi cukup mengenyangkan. Suasana sore nyaman meski area indoor agak ramai.',
+            'created_label' => 'Kemarin',
+            'upvotes_count' => 2,
+            'criteriaScore' => (object) [
+                'taste_score' => 4.2,
+                'ambience_score' => 4.0,
+                'wifi_socket_score' => 3.8,
+                'price_value_score' => 4.0,
+            ],
+            'media' => collect(),
+        ],
+    ]);
+@endphp
 
 <div x-data="{ filterStatus: 'all', zoomModal: false, selectedImage: '' }" class="space-y-5">
     <!-- Section Header & Filter Tabs -->
@@ -32,14 +89,20 @@
 
     <!-- Reviews Feed -->
     <div class="space-y-4">
-        @forelse($reviews as $review)
+        @forelse($displayReviews as $review)
             @php
-                $scores = $review->criteriaScore;
-                $placePhotos = $review->media ? $review->media->filter(fn ($media) => $media->media_type === 'place_photo') : collect();
-                $isOwner = auth()->check() && auth()->id() === $review->user_id;
-                $editUrl = \Illuminate\Support\Facades\Route::has('reviews.edit') ? route('reviews.edit', $review) : '#';
-                $deleteUrl = \Illuminate\Support\Facades\Route::has('reviews.destroy') ? route('reviews.destroy', $review) : '#';
-                $receiptUrl = \Illuminate\Support\Facades\Route::has('reviews.receipt') ? route('reviews.receipt', $review) : '#';
+                $scores = $review->criteriaScore ?? null;
+                $placePhotos = collect($review->media ?? [])->filter(fn ($media) => $media->media_type === 'place_photo');
+                $isOwner = $review->is_owner ?? (auth()->check() && auth()->id() === ($review->user_id ?? null));
+                $reviewKey = $review->id ?? $review;
+                $editUrl = \Illuminate\Support\Facades\Route::has('reviews.edit')
+                    ? route('reviews.edit', $reviewKey)
+                    : (\Illuminate\Support\Facades\Route::has('preview.modul4.edit') ? route('preview.modul4.edit') : '#');
+                $deleteUrl = \Illuminate\Support\Facades\Route::has('reviews.destroy') ? route('reviews.destroy', $reviewKey) : '#';
+                $receiptUrl = \Illuminate\Support\Facades\Route::has('reviews.receipt')
+                    ? route('reviews.receipt', $reviewKey)
+                    : (\Illuminate\Support\Facades\Route::has('preview.modul4.receipt') ? route('preview.modul4.receipt') : '#');
+                $timeText = $review->created_label ?? ($review->created_at?->diffForHumans() ?? 'Baru saja');
             @endphp
 
             <article x-show="filterStatus === 'all' || filterStatus === '{{ $review->status }}'"
@@ -70,7 +133,7 @@
                                     </span>
                                 @endif
                             </div>
-                            <p class="text-xs text-slate-400 mt-0.5">{{ $review->created_at?->diffForHumans() ?? 'Baru saja' }}</p>
+                            <p class="text-xs text-slate-400 mt-0.5">{{ $timeText }}</p>
                         </div>
                     </div>
 
@@ -123,7 +186,7 @@
                     </div>
                 @endif
 
-                <!-- Footer: Social Actions Slot (Orang 5) + Owner Actions (Orang 1) -->
+                <!-- Footer: Social Actions Slot + Owner Actions -->
                 <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div class="flex items-center gap-2">
                         @if(\Illuminate\Support\Facades\View::exists('components.upvote-button'))
@@ -172,7 +235,7 @@
         @endforelse
     </div>
 
-    <!-- Image Zoom Lightbox Modal (Matches admin/moderation/show.blade.php) -->
+    <!-- Image Zoom Lightbox Modal -->
     <div x-show="zoomModal" x-transition.opacity style="display: none;"
          @keydown.escape.window="zoomModal = false"
          class="fixed inset-0 z-50 bg-slate-900/80 flex items-center justify-center p-4"

@@ -1,22 +1,32 @@
 @extends('layouts.app')
 
-@section('title', 'Upload Bukti Struk - ' . ($review->place->name ?? 'Ulasan'))
+@section('title', 'Upload Bukti Struk - RatingLy')
 
 @section('content')
 @php
+    $review = $review ?? (object) [
+        'id' => 1,
+        'overall_rating' => 4.5,
+        'status' => 'pending',
+        'place' => (object) [
+            'id' => 1,
+            'name' => 'Kopi Selasar Cimahi',
+            'slug' => 'kopi-selasar-cimahi',
+        ],
+        'receipt' => null,
+    ];
+
     $place = $review->place ?? null;
-    $uploadAction = (\Illuminate\Support\Facades\Route::has('reviews.receipt') && isset($review))
-        ? route('reviews.receipt', $review)
-        : '#';
-    $skipUrl = (\Illuminate\Support\Facades\Route::has('places.show') && $place)
-        ? route('places.show', $place)
-        : url('/');
+    $uploadAction = \Illuminate\Support\Facades\Route::has('reviews.receipt') ? route('reviews.receipt', $review->id ?? $review) : '#';
+    $skipUrl = \Illuminate\Support\Facades\Route::has('places.show') && $place
+        ? route('places.show', $place->slug ?? $place)
+        : (\Illuminate\Support\Facades\Route::has('preview.modul4.list') ? route('preview.modul4.list') : url('/'));
 @endphp
 
 <div class="max-w-3xl mx-auto space-y-6" x-data="{
     fileName: '',
     fileSizeText: '',
-    previewUrl: '{{ $review?->receipt ? $review->receipt->url : '' }}',
+    previewUrl: '{{ $review->receipt?->url ?? '' }}',
     onFileChange(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -25,7 +35,7 @@
         this.previewUrl = URL.createObjectURL(file);
     }
 }">
-    <!-- Step Progress Card (Consistent with Admin Show & Figma M4-02) -->
+    <!-- Step Progress Card -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -50,11 +60,11 @@
             <div>
                 <h1 class="text-lg font-bold text-slate-900">Unggah Foto Struk Pembayaran</h1>
                 <p class="text-xs text-slate-500 mt-0.5">
-                    Tempat: <strong class="text-slate-700">{{ $place->name ?? 'Tempat Kuliner' }}</strong> &bull;
+                    Tempat: <strong class="text-slate-700">{{ $place->name ?? 'Kopi Selasar Cimahi' }}</strong> &bull;
                     Format JPG, PNG, atau WEBP maksimal 2 MB.
                 </p>
             </div>
-            @if(isset($review) && $review->status === 'pending')
+            @if(($review->status ?? '') === 'pending')
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
                     Menunggu Review Admin
                 </span>
@@ -104,11 +114,11 @@
                 </template>
             </label>
 
-            <!-- Guidance Box (Matches admin/moderation/show.blade.php guidance rules) -->
+            <!-- Guidance Box -->
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-xs text-slate-600 space-y-1.5">
                 <p class="font-bold text-slate-800">Syarat Lolos Verifikasi Struk (Bobot 1.5x):</p>
                 <ul class="list-disc list-inside space-y-1 text-slate-500">
-                    <li>Nama resto/kafe di struk sesuai dengan <strong class="text-slate-700">{{ $place->name ?? 'tempat yang diulas' }}</strong>.</li>
+                    <li>Nama resto/kafe di struk sesuai dengan <strong class="text-slate-700">{{ $place->name ?? 'Kopi Selasar Cimahi' }}</strong>.</li>
                     <li>Foto tidak buram dan memperlihatkan status lunas / struk kasir / bukti QRIS.</li>
                     <li>Selama menunggu tinjauan Admin (<strong class="text-amber-700">Pending</strong>), ulasan belum masuk kalkulasi skor tempat.</li>
                 </ul>

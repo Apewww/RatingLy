@@ -1,15 +1,24 @@
 @extends('layouts.app')
 
-@section('title', 'Tulis Ulasan - ' . ($place->name ?? 'Tempat Kuliner'))
+@section('title', 'Tulis Ulasan - ' . ($place->name ?? 'Kopi Selasar Cimahi'))
 
 @section('content')
 @php
-    $storeUrl = (\Illuminate\Support\Facades\Route::has('places.reviews.store') && isset($place))
-        ? route('places.reviews.store', $place)
+    $place = $place ?? (object) [
+        'id' => 1,
+        'name' => 'Kopi Selasar Cimahi',
+        'slug' => 'kopi-selasar-cimahi',
+        'address' => 'Jl. Gandawijaya No. 88, Cimahi Tengah, Kota Cimahi',
+        'city' => 'Cimahi',
+        'category' => (object) ['name' => 'Coffee Shop & Cafe'],
+    ];
+
+    $storeUrl = \Illuminate\Support\Facades\Route::has('places.reviews.store')
+        ? route('places.reviews.store', $place->id ?? $place)
         : '#';
-    $backUrl = (\Illuminate\Support\Facades\Route::has('places.show') && isset($place))
-        ? route('places.show', $place)
-        : url('/');
+    $backUrl = \Illuminate\Support\Facades\Route::has('places.show')
+        ? route('places.show', $place->slug ?? $place)
+        : (\Illuminate\Support\Facades\Route::has('preview.modul4.list') ? route('preview.modul4.list') : url('/'));
 @endphp
 
 <div class="max-w-4xl mx-auto space-y-6">
@@ -26,12 +35,12 @@
             <div>
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                        {{ $place->category->name ?? 'Kuliner & Spot Nugas' }}
+                        {{ $place->category->name ?? 'Coffee Shop & Cafe' }}
                     </span>
-                    <span class="text-xs text-slate-400">{{ $place->city ?? 'Cimahi & Bandung' }}</span>
+                    <span class="text-xs text-slate-400">{{ $place->city ?? 'Cimahi' }}</span>
                 </div>
-                <h1 class="text-lg font-bold text-slate-900 mt-1">Tulis Ulasan: {{ $place->name ?? 'Nama Tempat' }}</h1>
-                <p class="text-xs text-slate-500">{{ $place->address ?? '-' }}</p>
+                <h1 class="text-lg font-bold text-slate-900 mt-1">Tulis Ulasan: {{ $place->name }}</h1>
+                <p class="text-xs text-slate-500">{{ $place->address }}</p>
             </div>
         </div>
 
@@ -49,7 +58,7 @@
                 'formTitle' => 'Beri Skor 4 Kriteria Terpisah',
                 'submitLabel' => 'Simpan Ulasan & Lanjut Upload Struk',
                 'review' => null,
-                'place' => $place ?? null,
+                'place' => $place,
             ])
         </form>
     </div>
