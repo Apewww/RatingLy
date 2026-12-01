@@ -4,55 +4,34 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\Member\BookmarkController;
-use App\Http\Controllers\Member\ProfileController;
-use App\Http\Controllers\Member\ReviewInteractionController;
 use App\Http\Controllers\PublicPlaceController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Halaman Publik & Eksplorasi (Guest, Member, Admin)
+| Halaman Tampilan Publik & Member (Mode UI / Tanpa Query DB)
 |--------------------------------------------------------------------------
 */
 Route::get('/', [PublicPlaceController::class, 'home'])->name('home');
 Route::get('/explore', [PublicPlaceController::class, 'explore'])->name('explore');
 Route::get('/categories', [PublicPlaceController::class, 'categories'])->name('categories.index');
 Route::get('/about', [PublicPlaceController::class, 'about'])->name('about');
-Route::get('/places/{place:slug}', [PublicPlaceController::class, 'show'])->name('places.show');
+Route::get('/places/{slug}', [PublicPlaceController::class, 'show'])->name('places.show');
+
+Route::get('/profile', [PublicPlaceController::class, 'profile'])->name('profile.index');
+Route::get('/bookmarks', [PublicPlaceController::class, 'bookmarks'])->name('bookmarks.index');
 
 /*
 |--------------------------------------------------------------------------
 | Autentikasi (Modul 1)
 |--------------------------------------------------------------------------
 */
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
-});
-
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/quick-login', [AuthController::class, 'quickLogin'])->name('quick-login');
-
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-});
-
-/*
-|--------------------------------------------------------------------------
-| Fitur Member (Modul 1 & Modul 5 Member)
-|--------------------------------------------------------------------------
-*/
-Route::middleware(['auth', 'role:member,admin'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
-
-    Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmarks.index');
-    Route::post('/places/{place}/bookmark', [BookmarkController::class, 'toggle'])->name('places.bookmark.toggle');
-
-    Route::post('/reviews/{review}/upvote', [ReviewInteractionController::class, 'toggleUpvote'])->name('reviews.upvote');
-    Route::post('/reviews/{review}/report', [ReviewInteractionController::class, 'report'])->name('reviews.report');
-});
 
 /*
 |--------------------------------------------------------------------------
