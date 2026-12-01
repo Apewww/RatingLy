@@ -18,12 +18,26 @@ class Place extends Model
         'address',
         'city',
         'description',
+        'latitude',
+        'longitude',
+        'price_range',
+        'cover_image',
+        'gallery',
+        'facilities',
+        'operational_hours',
+        'phone',
         'avg_rating',
+        'avg_total_score',
         'total_reviews',
     ];
 
     protected $casts = [
+        'gallery' => 'array',
+        'facilities' => 'array',
+        'latitude' => 'decimal:8',
+        'longitude' => 'decimal:8',
         'avg_rating' => 'decimal:2',
+        'avg_total_score' => 'decimal:2',
         'total_reviews' => 'integer',
     ];
 
