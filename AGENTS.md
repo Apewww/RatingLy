@@ -58,11 +58,11 @@ Dokumen ini adalah kontrak standar **arsitektur, Clean Code, UI, dan pengujian**
 ## 3. Batasan Kepemilikan File & Shared Files
 
 AI Agent **HANYA** boleh mengubah file milik cakupan tugasnya di [**PRD.md §9.1**](./PRD.md#L246):
-- **Orang 1 (Modul 4):** Review & Pembobotan Struk (`ReviewController`, `RatingCalculationService`, `views/reviews/*`, `components/rating-slider`, `components/review-list`)
-- **Orang 2 (Modul 3):** Katalog & Filter (`CatalogController`, `CatalogFilterService`, `views/catalog/*`, `components/place-card`)
-- **Orang 3 (Modul 2):** Manajemen Tempat & Profil Detail (`Admin\PlaceController`, `PlaceDetailController`, `PlaceService`, `views/admin/places/*`, `views/places/show.blade.php`)
-- **Orang 4 (Modul 5 Admin):** Panel Moderasi & Validasi Struk (`Admin\DashboardController`, `ModerationController`, `ReportController`, `ModerationService`, `views/admin/moderation/*`, `admin/reports/*`)
-- **Orang 5 (Modul 1 & 5 Member):** Auth, Profil & Sosial Member (`AuthController`, `ProfileController`, `SocialController`, `views/auth/*`, `profile/*`, `bookmarks/*`, `components/upvote-button`, `components/report-modal`)
+- **Orang 1 — Rafly Anggara Putra (Modul 4):** Review & Pembobotan Struk (`ReviewController`, `RatingCalculationService`, `views/reviews/*`, `components/rating-slider`, `components/review-list`)
+- **Orang 2 — Febrian Firmansyah (Modul 3):** Katalog & Filter (`CatalogController`, `CatalogFilterService`, `views/catalog/*`, `components/place-card`)
+- **Orang 3 — Diden Diki Gustiar (Modul 2):** Manajemen Tempat & Profil Detail (`Admin\PlaceController`, `PlaceDetailController`, `PlaceService`, `views/admin/places/*`, `views/places/show.blade.php`)
+- **Orang 4 — Reqi Fauzan (Modul 5 Admin):** Panel Moderasi & Validasi Struk (`Admin\DashboardController`, `ModerationController`, `ReportController`, `ModerationService`, `views/admin/moderation/*`, `admin/reports/*`)
+- **Orang 5 — Muhammad Ridwan Fauzi (Modul 1 & 5 Member):** Auth, Profil & Sosial Member (`AuthController`, `ProfileController`, `SocialController`, `views/auth/*`, `profile/*`, `bookmarks/*`, `components/upvote-button`, `components/report-modal`)
 
 **Aturan *Shared Files*:**
 - `routes/web.php`: **Append-only** di dalam blok komentar modul sendiri (`// ==== Modul N ====`).
