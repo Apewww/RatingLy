@@ -8,6 +8,7 @@ use App\Models\Review;
 use App\Models\ReviewMedia;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class RatingCalculationService
@@ -45,7 +46,11 @@ class RatingCalculationService
             ->get();
 
         if ($reviews->isEmpty()) {
-            $place->update(['avg_rating' => 0.00, 'total_reviews' => 0]);
+            $payload = ['avg_rating' => 0.00, 'total_reviews' => 0];
+            if (Schema::hasColumn('places', 'avg_total_score')) {
+                $payload['avg_total_score'] = 0.00;
+            }
+            $place->update($payload);
 
             return;
         }
@@ -60,7 +65,11 @@ class RatingCalculationService
         }
 
         $avgRating = $weightTotal > 0 ? round($weightedSum / $weightTotal, 2) : 0.00;
-        $place->update(['avg_rating' => $avgRating, 'total_reviews' => $reviews->count()]);
+        $payload = ['avg_rating' => $avgRating, 'total_reviews' => $reviews->count()];
+        if (Schema::hasColumn('places', 'avg_total_score')) {
+            $payload['avg_total_score'] = $avgRating;
+        }
+        $place->update($payload);
     }
 
     public function createReview(Place $place, int $userId, array $data): Review
