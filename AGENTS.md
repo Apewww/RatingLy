@@ -1,91 +1,70 @@
 # RatingLy AI Agent Guidelines & Architecture Rules
 
-Dokumen ini adalah aturan wajib (**living contract**) untuk semua AI Coding Agent (Cursor, Antigravity, Claude Code, GitHub Copilot, Windsurf, dll) serta anggota pengembang repositori **RatingLy (Laravel 11)**.
+Dokumen ini adalah kontrak standar **arsitektur, Clean Code, UI, dan pengujian** untuk seluruh AI Coding Agent (Antigravity, Cursor, Claude Code, Codex, GitHub Copilot, Windsurf) dan 5 anggota kelompok **RatingLy (Laravel 11)**.
 
-> **Baca `PRD.md` lebih dulu.** PRD memuat kebutuhan produk, kontrak fungsi per modul, skema data kanonik, matriks kepemilikan file, dan Definition of Done yang mengikat setiap agent.
-
----
-
-## 1. Domain Model & Konteks Bisnis (SDD Reference)
-RatingLy adalah **Platform Aggregator Ulasan Tempat & Kuliner Multi-Kriteria** berbasis Laravel 11 dengan 3 pilar:
-1. **Multi-Criteria Rating**: 4 parameter terpisah (skor 1.0 – 5.0):
-   - `taste_score` (Rasa Makanan/Minuman)
-   - `ambience_score` (Kenyamanan Suasana)
-   - `wifi_socket_score` (Fasilitas Wi-Fi & Colokan)
-   - `price_value_score` (Rasio Nilai Harga)
-2. **Anti-Spam & Verified Review**: Bukti struk pembayaran diupload ke `review_media` dengan siklus hidup: `unverified` -> `pending` -> `verified`. Ulasan `verified` memiliki bobot lebih tinggi dalam kalkulasi `avg_total_score`.
-3. **Katalog & Filter Eksplorasi**: Filter kategori tempat, rentang harga (*price range*), filter batas minimum skor per kriteria, dan upvotes helpful.
+> **Pembagian Peran Dokumen:**
+> - Kontrak fungsi beku, skema DB, dan matriks file **Orang 1–5** -> baca [**PRD.md**](./PRD.md) (§5, §6, §9).
+> - Alur Git, penamaan branch, commit, dan checklist PR -> baca [**WORKFLOW.md**](./WORKFLOW.md).
 
 ---
 
-## 2. Kaidah Arsitektur & Clean Code (Laravel 11)
+## 1. Aturan Domain & Skor Beku
+1. **Multi-Criteria Rating (skala `1.0` – `5.0`):** `taste_score`, `ambience_score`, `wifi_socket_score`, `price_value_score`.
+2. **Pembobotan Struk (`RatingCalculationService`):**
+   - `reviews.overall_rating` = rata-rata 4 kriteria, dibulatkan **1 desimal** (`DECIMAL(2,1)`).
+   - `places.avg_rating` = `Σ(overall_rating × bobot) / Σ(bobot)`, dibulatkan **2 desimal** (`DECIMAL(3,2)`), bobot **`1.5`** (`verified`) vs **`1.0`** (`unverified`). Ulasan `pending` **tidak dihitung**.
+   - Dilarang menghitung ulang `avg_rating` di luar `RatingCalculationService`. (Kolom resmi DB adalah `avg_rating`; `avg_total_score` hanya istilah naratif akademik).
+3. **Katalog & Sosial:** Filter kategori, harga, skor minimum Wi-Fi, dan pencarian teks; paginasi 12 item/halaman terurut `avg_rating DESC`; dukungan `upvotes` (`Helpful`), `bookmarks`, dan `reports`.
+
+---
+
+## 2. Kaidah Clean Code & Arsitektur (Laravel 11)
 
 ### A. Batas Ukuran Kode & Kompleksitas (Strict Limits)
-Untuk menjaga kode tetap bersih, mudah dibaca, dan mencegah *God Class* atau method raksasa:
-- **Panjang Method / Fungsi**: **Maksimal 20 – 30 baris**. Jika fungsi melebihi batas ini, wajib di-refactor atau dipecah ke *private helper* atau Service terpisah.
-- **Panjang Controller Class**: **Maksimal 80 – 100 baris**. Controller hanya bertindak sebagai *traffic police* (terima request -> panggil Form Request/Service -> return response).
-- **Panjang Service Class**: **Maksimal 150 – 200 baris**. Jika domain membesar, pecah Service berdasarkan spesialisasi (contoh: pisahkan kalkulasi skor dari penanganan file storage struk).
-- **Maksimal Parameter Fungsi**: **Maksimal 3 parameter**. Gunakan array tervalidasi atau DTO ketimbang passing 6-8 variabel terpisah.
-- **Guard Clauses & Early Return**: Hindari *nested if-else* piramida bertingkat. Selalu periksa kondisi gagal/invalid di awal fungsi dan lakukan `return` / `throw` seketika agar alur logika utama tetap lurus (*flat hierarchy*).
+- **Method / Fungsi:** Maksimal **20 – 30 baris**. Pecah ke *private helper* atau Service bila lebih panjang.
+- **Controller Class:** Target ideal **≤ 80 baris**, batas keras **maksimal 100 baris**.
+- **Service Class:** Target ideal **≤ 150 baris**, batas keras **maksimal 200 baris**.
+- **Parameter Fungsi:** Maksimal **3 parameter**. Gunakan `$request->validated()`, array terstruktur, atau DTO.
+- **Guard Clauses & Early Return:** Dilarang *nested `if-else`* lebih dari 2 tingkat; tangani kondisi gagal di awal lalu `return` / `throw`.
 
-### B. Strict Separation of Concerns (Service Layer Pattern)
-- **Controller Ramping (Skinny Controllers)**: Controller hanya bertugas menangani HTTP Request, validasi via Form Request, memanggil Service/Action, dan me-return View atau JsonResponse.
-- **Service Layer**: Logika bisnis kompleks (misalnya: hitung rata-rata agregat rating multi-kriteria, pembobotan ulasan berstruk, verifikasi foto struk) **WAJIB** berada di dalam `app/Services/` (contoh: `ReviewCalculationService`, `ModerationService`, `PlaceService`).
-- **Form Requests**: Validasi tidak boleh ditulis langsung di dalam controller `validate()`. Gunakan Form Request khusus di `app/Http/Requests/` (contoh: `StoreReviewRequest`, `UpdatePlaceRequest`).
-- **Query Scopes**: Filter database yang kompleks wajib dibungkus ke dalam Local Query Scopes di Model (contoh: `Place::filterCategory($id)->minWifiScore(4.0)`).
-- **Blade Views Tanpa Query**: Dilarang mengeksekusi query database di dalam file `.blade.php`. Semua data wajib di-supply matang dari Controller.
+### B. Strict Separation of Concerns
+`Route → Middleware (auth/admin) → Controller → Form Request → Service → Eloquent/Scope → View/JSON`
+- **Skinny Controllers:** Tidak ada query bisnis, transaksi DB, atau kalkulasi matematika di Controller.
+- **Service Layer (`app/Services/`):** Semua logika bisnis, kalkulasi skor, `DB::transaction`, dan file storage wajib berada di Service (`RatingCalculationService`, `ModerationService`, `PlaceService`, `CatalogFilterService`).
+- **Form Requests (`app/Http/Requests/`):** Dilarang memanggil `$request->validate(...)` langsung di Controller; selalu buat Form Request khusus.
+- **Query Scopes & Anti N+1:** Filter pakai Local Query Scope (`Place::category($id)->minWifiScore(4.0)->maxPrice($max)->search($term)`), tanpa string SQL mentah. Gunakan `with([...])` (*eager loading*) pada daftar untuk mencegah N+1.
+- **Blade Views Tanpa Query:** Dilarang menjalankan query Eloquent/DB (`::where`, `::count`, `DB::...`) di dalam `.blade.php`.
 
-### C. Aturan Penamaan & Konvensi
-- **Model & Database**:
-  - Model: Singular PascalCase (`Place`, `Review`, `MultiCriteriaScore`, `ReviewMedia`, `Upvote`, `Bookmark`, `Report`).
-  - Tabel: Plural snake_case (`places`, `reviews`, `multi_criteria_scores`, dll).
-  - Tipe Skor: Selalu simpan rating dalam `DECIMAL(2,1)` untuk skor kriteria dan `DECIMAL(3,2)` untuk skor agregat total. Jangan pernah gunakan `FLOAT`.
-- **Intent-Revealing Names**:
-  - Variabel harus ekspresif (hindari variabel 1 huruf seperti `$p`, `$r`). Gunakan `$place`, `$review`, `$criteriaScores`.
-  - Method boolean wajib berawalan predikat tanya: `isVerified()`, `hasReceipt()`, `canBeEditedBy($user)`.
-- **Enums & Roles**:
-  - Role User: Gunakan PHP 8.2 native enum atau strict value (`guest`, `member`, `admin`).
-  - Verification Status: (`unverified`, `pending`, `verified`).
-- **Clean Code (YAGNI & Anti-Overengineering)**:
-  - Jangan buat abstraksi interface jika implementasinya hanya satu.
-  - Hindari package pihak ketiga yang berlebihan jika fitur native Laravel 11 sudah menyediakannya.
+### C. Keamanan, Tipe Data, Penamaan & YAGNI
+- **Wajib `DECIMAL`:** Kriteria & `overall_rating` pakai `DECIMAL(2,1)`, `avg_rating` pakai `DECIMAL(3,2)`. **Dilarang `FLOAT` / `double` di migrasi.**
+- **Otorisasi Ketat:** Gunakan middleware `auth`/`admin` dan cek kepemilikan (`$review->user_id === auth()->id()`). Registrasi selalu memaksa `role = 'member'`.
+- **Upload Aman:** Validasi MIME (`jpg,jpeg,png,webp`) dan ukuran maksimal (`max:2048` / 2 MB) di Form Request; simpan lewat `Storage::disk('public')`.
+- **Kontrak JSON AJAX:** Endpoint `upvote` dan `bookmark` wajib mengembalikan `{ "success": bool, "count": int, "active": bool }`.
+- **Intent-Revealing Names:** Hindari variabel 1 huruf (kecuali `$q` di closure scope / `$e` di catch). Method boolean wajib berawalan predikat (`isVerified()`, `isPending()`, `isAdmin()`, `hasReceipt()`).
+- **YAGNI & Native First:** Jangan buat `interface` untuk implementasi tunggal; jangan tambah package eksternal (seperti Laravel Breeze) tanpa izin pemilik repo.
 
-### D. Frontend & UI Guidelines (Blade + Tailwind CSS + Alpine.js)
-- **Anti-Slop UI Standard**:
-  - Gunakan palet warna netral (`bg-slate-50`, card `bg-white`, border `border-slate-200`, text `text-slate-900` dan `text-slate-500`).
-  - Accent Primary: Indigo/Amber hangat modern (`#4F46E5` atau `#D97706`).
-  - Verified Badge: Emerald netral (`bg-emerald-50 text-emerald-700 border-emerald-200`).
-  - Dilarang keras memakai emoji Unicode norak (`🍔`, `🔥`, `✨ AI Insight`). Gunakan **Lucide Icons** SVG konsisten.
-  - Form Slider Kriteria: Komponen interaktif berbasis Alpine.js dengan feedback nilai skor numerik langsung saat digeser (1.0 s/d 5.0).
+### D. Standar Frontend & Anti-Slop UI (Blade + Tailwind + Alpine.js)
+- **Light Mode:** Latar `bg-slate-50` (`#FAFAFA`), kartu `bg-white`, border `border-slate-200`, teks `text-slate-900` / `text-slate-500`, aksen `#4338CA`.
+- **Dark Mode:** Latar `#080B12`, kartu `#101624`, border `#263149`, teks `#FAFAFA` / `#94A3B8`, aksen `#2563EB`.
+- **Status Badges:** Verified = Emerald (`bg-emerald-50 text-emerald-700 border-emerald-200`), Pending = Amber, Destructive = Red.
+- **Tipografi & Ikon:** `Plus Jakarta Sans` untuk teks UI, `JetBrains Mono` untuk angka skor/koordinat. Wajib **Lucide Icons SVG**; **dilarang keras emoji Unicode** (`🍔`, `🔥`, `✨`) pada kontrol/label UI.
+- **Responsivitas:** Slider 4 kriteria berbasis Alpine.js dengan feedback nilai langsung (`1.0` – `5.0`) dan layout rapi di `360x800` serta `1024x768+`.
+
+### E. Pengujian Wajib
+- Setiap fitur/PR wajib memiliki minimal **1 Feature Test** di `tests/Feature/` yang menguji **minimal 1 *happy path*** dan **1 skenario gagal/otorisasi**.
 
 ---
 
-## 3. Pembagian Modul & Batasan Fitur (Jobdesk 5 Orang)
+## 3. Batasan Kepemilikan File & Shared Files
 
-AI Agent yang bekerja pada task tertentu **HANYA** boleh memodifikasi file dalam cakupan modul terkait guna mencegah *git merge conflict*:
+AI Agent **HANYA** boleh mengubah file milik cakupan tugasnya di [**PRD.md §9.1**](./PRD.md#L246):
+- **Orang 1 (Modul 4):** Review & Pembobotan Struk (`ReviewController`, `RatingCalculationService`, `views/reviews/*`, `components/rating-slider`, `components/review-list`)
+- **Orang 2 (Modul 3):** Katalog & Filter (`CatalogController`, `CatalogFilterService`, `views/catalog/*`, `components/place-card`)
+- **Orang 3 (Modul 2):** Manajemen Tempat & Profil Detail (`Admin\PlaceController`, `PlaceDetailController`, `PlaceService`, `views/admin/places/*`, `views/places/show.blade.php`)
+- **Orang 4 (Modul 5 Admin):** Panel Moderasi & Validasi Struk (`Admin\DashboardController`, `ModerationController`, `ReportController`, `ModerationService`, `views/admin/moderation/*`, `admin/reports/*`)
+- **Orang 5 (Modul 1 & 5 Member):** Auth, Profil & Sosial Member (`AuthController`, `ProfileController`, `SocialController`, `views/auth/*`, `profile/*`, `bookmarks/*`, `components/upvote-button`, `components/report-modal`)
 
-| Modul | Domain Fitur | Controller / Service Utama | Scope View / Blade |
-| :--- | :--- | :--- | :--- |
-| **Modul 1** | Auth, Profile & Role Middleware | `AuthController`, `ProfileController` | `resources/views/auth/`, `profile/` |
-| **Modul 2** | Manajemen Tempat (Admin CRUD) | `PlaceController`, `PlaceService` | `resources/views/admin/places/`, `places/show.blade.php` |
-| **Modul 3** | Katalog & Filter Multi-Kriteria | `CatalogController`, `CatalogFilterService` | `resources/views/catalog/`, `components/place-card.blade.php` |
-| **Modul 4** | Engine Ulasan & Pembobotan Struk | `ReviewController`, `ReviewCalculationService` | `resources/views/reviews/`, `components/rating-slider.blade.php` |
-| **Modul 5** | Interaksi Sosial & Moderasi Admin | `SocialController`, `ModerationController` | `resources/views/admin/moderation/`, `components/upvote-button.blade.php` |
-
----
-
-## 4. Standar Git & Conventional Commits
-
-Setiap AI Agent atau pengembang wajib membuat commit dengan format **Conventional Commits**:
-- `feat(scope): deskripsi fitur baru`
-- `fix(scope): perbaikan bug`
-- `refactor(scope): refactor kode tanpa mengubah fungsi`
-- `test(scope): penambahan atau perbaikan unit/feature test`
-- `docs(scope): pembaruan dokumentasi`
-
-**Branching Strategy**:
-- `main`: snapshot stabil untuk demo dan laporan akhir. Dilarang direct push.
-- `production`: branch live yang ter-auto-deploy. Dilarang direct push.
-- `development`: branch integrasi bersama — semua PR fitur menargetkan branch ini.
-- `feat/nama-fitur`: branch fitur individual, dibuat dari `development` terbaru (misal: `feat/multi-criteria-slider`, `feat/receipt-verification`).
-- **Semua perubahan wajib lewat Pull Request.** Hanya pemilik repo (`@Apewww`) yang boleh men-merge; anggota lain menunggu review dan persetujuan pemilik.
+**Aturan *Shared Files*:**
+- `routes/web.php`: **Append-only** di dalam blok komentar modul sendiri (`// ==== Modul N ====`).
+- `app/Models/*.php`: Struktur dibekukan; penambahan relasi/scope wajib dicatat di deskripsi PR.
+- `database/migrations/*`, `bootstrap/app.php`, `resources/views/layouts/*`, `database/seeders/RatingLySeeder.php`: **Dilarang diubah sembarangan**; ajukan ke pemilik repo (`@Apewww`).
