@@ -4,23 +4,29 @@
 
 @section('content')
 @php
-    $review = $review ?? (object) [
-        'id' => 1,
-        'overall_rating' => 4.5,
-        'status' => 'pending',
-        'place' => (object) [
+    if (! isset($review) || ! is_object($review)) {
+        $review = (object) [
             'id' => 1,
-            'name' => 'Kopi Selasar Cimahi',
-            'slug' => 'kopi-selasar-cimahi',
-        ],
-        'receipt' => null,
-    ];
+            'overall_rating' => 4.5,
+            'status' => 'pending',
+            'place' => (object) [
+                'id' => 1,
+                'name' => 'Kopi Selasar Cimahi',
+                'slug' => 'kopi-selasar-cimahi',
+            ],
+            'receipt' => null,
+        ];
+    }
 
     $place = $review->place ?? null;
-    $uploadAction = \Illuminate\Support\Facades\Route::has('reviews.receipt') ? route('reviews.receipt', $review->id ?? $review) : '#';
+    $uploadAction = \Illuminate\Support\Facades\Route::has('reviews.receipt.store')
+        ? route('reviews.receipt.store', $review->id ?? $review)
+        : '#';
     $skipUrl = \Illuminate\Support\Facades\Route::has('places.show') && $place
         ? route('places.show', $place->slug ?? $place)
-        : (\Illuminate\Support\Facades\Route::has('preview.modul4.list') ? route('preview.modul4.list') : url('/'));
+        : (\Illuminate\Support\Facades\Route::has('places.reviews.index')
+            ? route('places.reviews.index', $place->slug ?? 1)
+            : url('/'));
 @endphp
 
 <div class="max-w-3xl mx-auto space-y-6" x-data="{

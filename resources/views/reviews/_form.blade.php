@@ -5,8 +5,10 @@
     $initWifi = (float) old('wifi_socket_score', $scores->wifi_socket_score ?? 4.0);
     $initPrice = (float) old('price_value_score', $scores->price_value_score ?? 4.0);
     $placeDetailUrl = \Illuminate\Support\Facades\Route::has('places.show') && isset($place)
-        ? route('places.show', $place)
-        : url()->previous();
+        ? route('places.show', $place->slug ?? $place)
+        : (\Illuminate\Support\Facades\Route::has('places.reviews.index')
+            ? route('places.reviews.index', $place->slug ?? 1)
+            : url('/'));
 @endphp
 
 <div x-data="{

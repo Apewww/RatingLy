@@ -32,10 +32,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/reviews/{review}/takedown', [ModerationController::class, 'takeDown'])->name('reviews.takedown');
 });
 
-// ==== Modul 4 (Preview Views Sementara - Orang 1) ====
-Route::prefix('preview/modul-4')->name('preview.modul4.')->group(function () {
-    Route::view('/create', 'reviews.create')->name('create');
-    Route::view('/edit', 'reviews.edit')->name('edit');
-    Route::view('/receipt', 'reviews.receipt')->name('receipt');
-    Route::view('/list', 'reviews.index')->name('list');
-});
+// ==== Modul 4 (Frontend Views - Orang 1) ====
+Route::view('/places/{place}/reviews', 'reviews.index')->name('places.reviews.index');
+Route::view('/places/{place}/reviews/create', 'reviews.create')->name('places.reviews.create');
+Route::view('/reviews/{review}/edit', 'reviews.edit')->name('reviews.edit');
+Route::view('/reviews/{review}/receipt', 'reviews.receipt')->name('reviews.receipt');

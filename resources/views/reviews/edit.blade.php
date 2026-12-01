@@ -4,36 +4,42 @@
 
 @section('content')
 @php
-    $review = $review ?? (object) [
-        'id' => 1,
-        'user_id' => 2,
-        'content' => 'Tempatnya cozy banget buat nugas dan WFA. Kopinya rich, Wi-Fi stabil 40 Mbps dan ada colokan di tiap meja.',
-        'overall_rating' => 4.5,
-        'status' => 'pending',
-        'place' => (object) [
+    if (! isset($review) || ! is_object($review)) {
+        $review = (object) [
             'id' => 1,
-            'name' => 'Kopi Selasar Cimahi',
-            'slug' => 'kopi-selasar-cimahi',
-            'category' => (object) ['name' => 'Coffee Shop & Cafe'],
-        ],
-        'criteriaScore' => (object) [
-            'taste_score' => 4.8,
-            'ambience_score' => 4.5,
-            'wifi_socket_score' => 4.2,
-            'price_value_score' => 4.5,
-        ],
-        'receipt' => null,
-    ];
+            'user_id' => 2,
+            'content' => 'Tempatnya cozy banget buat nugas dan WFA. Kopinya rich, Wi-Fi stabil 40 Mbps dan ada colokan di tiap meja.',
+            'overall_rating' => 4.5,
+            'status' => 'pending',
+            'place' => (object) [
+                'id' => 1,
+                'name' => 'Kopi Selasar Cimahi',
+                'slug' => 'kopi-selasar-cimahi',
+                'category' => (object) ['name' => 'Coffee Shop & Cafe'],
+            ],
+            'criteriaScore' => (object) [
+                'taste_score' => 4.8,
+                'ambience_score' => 4.5,
+                'wifi_socket_score' => 4.2,
+                'price_value_score' => 4.5,
+            ],
+            'receipt' => null,
+        ];
+    }
 
-    $place = $review->place ?? ($place ?? (object) ['id' => 1, 'name' => 'Kopi Selasar Cimahi', 'slug' => 'kopi-selasar-cimahi']);
+    $place = (isset($review->place) && is_object($review->place))
+        ? $review->place
+        : ((isset($place) && is_object($place)) ? $place : (object) ['id' => 1, 'name' => 'Kopi Selasar Cimahi', 'slug' => 'kopi-selasar-cimahi']);
     $isVerified = method_exists($review, 'isVerified') ? $review->isVerified() : (($review->status ?? '') === 'verified');
     $updateUrl = \Illuminate\Support\Facades\Route::has('reviews.update') ? route('reviews.update', $review->id ?? $review) : '#';
     $receiptUrl = \Illuminate\Support\Facades\Route::has('reviews.receipt')
-        ? route('reviews.receipt', $review->id ?? $review)
-        : (\Illuminate\Support\Facades\Route::has('preview.modul4.receipt') ? route('preview.modul4.receipt') : '#');
+        ? route('reviews.receipt', $review->id ?? 1)
+        : '#';
     $backUrl = \Illuminate\Support\Facades\Route::has('places.show')
         ? route('places.show', $place->slug ?? $place)
-        : (\Illuminate\Support\Facades\Route::has('preview.modul4.list') ? route('preview.modul4.list') : url('/'));
+        : (\Illuminate\Support\Facades\Route::has('places.reviews.index')
+            ? route('places.reviews.index', $place->slug ?? 1)
+            : url('/'));
 @endphp
 
 <div class="max-w-4xl mx-auto space-y-6">

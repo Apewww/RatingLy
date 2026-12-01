@@ -97,11 +97,11 @@
                 $reviewKey = $review->id ?? $review;
                 $editUrl = \Illuminate\Support\Facades\Route::has('reviews.edit')
                     ? route('reviews.edit', $reviewKey)
-                    : (\Illuminate\Support\Facades\Route::has('preview.modul4.edit') ? route('preview.modul4.edit') : '#');
+                    : '#';
                 $deleteUrl = \Illuminate\Support\Facades\Route::has('reviews.destroy') ? route('reviews.destroy', $reviewKey) : '#';
                 $receiptUrl = \Illuminate\Support\Facades\Route::has('reviews.receipt')
                     ? route('reviews.receipt', $reviewKey)
-                    : (\Illuminate\Support\Facades\Route::has('preview.modul4.receipt') ? route('preview.modul4.receipt') : '#');
+                    : '#';
                 $timeText = $review->created_label ?? ($review->created_at?->diffForHumans() ?? 'Baru saja');
             @endphp
 
