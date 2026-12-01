@@ -5,7 +5,12 @@ use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PlaceController;
 
+Route::get('/places', [PlaceController::class, 'index'])->name('places.index');
+Route::get('/places/filter', [PlaceController::class, 'filter'])->name('places.filter');
+Route::get('/places/{place}', [PlaceController::class, 'show'])->name('places.show');
+    
 Route::get('/', function () {
     if (auth()->check() && auth()->user()->isAdmin()) {
         return redirect()->route('admin.dashboard');
