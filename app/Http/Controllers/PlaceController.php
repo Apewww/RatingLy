@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Place;
 use App\Services\PlaceFilterService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class PlaceController extends Controller
@@ -14,6 +16,21 @@ class PlaceController extends Controller
     public function __construct(
         private readonly PlaceFilterService $placeFilterService
     ) {}
+
+    public function home(): View
+    {
+        $categories = Category::withCount('places')->get();
+        $popularPlaces = Place::with('category')
+            ->orderByDesc('avg_rating')
+            ->take(5)
+            ->get();
+
+        $bookmarkedIds = Auth::check()
+            ? Auth::user()->bookmarks()->pluck('place_id')->toArray()
+            : [];
+
+        return view('home', compact('categories', 'popularPlaces', 'bookmarkedIds'));
+    }
 
     public function index(Request $request): View
     {

@@ -66,9 +66,18 @@
                     </div>
                 </div>
 
-                {{-- Akses Cepat Login / Panel Admin --}}
+                {{-- Akses Cepat Navigasi & Akun --}}
                 <div class="hidden md:flex items-center gap-2 shrink-0">
+                    <a href="{{ url('/') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#080B12] text-xs font-medium text-slate-300 hover:text-white transition">
+                        Beranda
+                    </a>
                     @auth
+                        <a href="{{ route('bookmarks.index') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-medium text-slate-200 hover:border-[#438BFF] transition">
+                            Favorit
+                        </a>
+                        <a href="{{ route('profile.index') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-medium text-slate-200 hover:border-[#438BFF] transition">
+                            Profil
+                        </a>
                         @if(auth()->user()->isAdmin())
                             <a href="{{ route('admin.dashboard') }}" class="px-3.5 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-semibold text-white hover:border-[#438BFF] transition">
                                 Panel Admin
@@ -81,8 +90,11 @@
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-semibold text-slate-200 hover:border-[#438BFF] hover:text-white transition">
+                        <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-semibold text-slate-200 hover:border-[#438BFF] hover:text-white transition">
                             Masuk
+                        </a>
+                        <a href="{{ route('register') }}" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#438BFF] to-[#7957FF] text-xs font-semibold text-white transition">
+                            Daftar
                         </a>
                     @endauth
                 </div>

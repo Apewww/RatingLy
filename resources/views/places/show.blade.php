@@ -281,6 +281,49 @@
                                     @endforeach
                                 </div>
                             @endif
+
+                            {{-- Aksi Sosial Member (Upvote Helpful & Report Review) --}}
+                            <div class="mt-4 pt-3 border-t border-[#263149] flex flex-wrap items-center justify-between gap-2 text-xs">
+                                @auth
+                                    <form method="POST" action="{{ route('reviews.upvote', $review->id) }}">
+                                        @csrf
+                                        @php
+                                            $hasUpvoted = $review->upvotes->contains('user_id', auth()->id());
+                                        @endphp
+                                        <button type="submit"
+                                                class="px-3 py-1.5 rounded-lg border transition {{ $hasUpvoted ? 'border-[#438BFF] bg-[#438BFF]/15 text-[#438BFF]' : 'border-[#263149] text-gray-300 hover:border-[#438BFF]' }}">
+                                            Helpful ({{ $review->upvotes->count() }})
+                                        </button>
+                                    </form>
+
+                                    <details class="relative">
+                                        <summary class="list-none cursor-pointer px-3 py-1.5 rounded-lg border border-[#263149] text-gray-400 hover:text-rose-400 hover:border-rose-500/40 transition">
+                                            Laporkan Ulasan
+                                        </summary>
+                                        <form method="POST" action="{{ route('reviews.report', $review->id) }}"
+                                              class="mt-2 p-3 rounded-xl bg-[#080B12] border border-[#263149] space-y-2 w-72">
+                                            @csrf
+                                            <select name="reason" required class="w-full rounded-lg bg-[#101624] border border-[#263149] px-2.5 py-1.5 text-xs text-white">
+                                                <option value="">-- Pilih alasan --</option>
+                                                <option value="Spam atau Promosi Berlebihan">Spam atau Promosi Berlebihan</option>
+                                                <option value="Informasi Palsu atau Menyesatkan">Informasi Palsu atau Menyesatkan</option>
+                                                <option value="Ujaran Kebencian atau SARA">Ujaran Kebencian atau SARA</option>
+                                                <option value="Konten Kasar atau Tidak Pantas">Konten Kasar atau Tidak Pantas</option>
+                                                <option value="Bukti Struk Tidak Relevan">Bukti Struk Tidak Relevan</option>
+                                            </select>
+                                            <input type="text" name="notes" placeholder="Catatan opsional..."
+                                                   class="w-full rounded-lg bg-[#101624] border border-[#263149] px-2.5 py-1.5 text-xs text-white">
+                                            <button type="submit" class="w-full py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold">
+                                                Kirim Laporan
+                                            </button>
+                                        </form>
+                                    </details>
+                                @else
+                                    <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg border border-[#263149] text-gray-300 hover:border-[#438BFF]">
+                                        Helpful ({{ $review->upvotes->count() }})
+                                    </a>
+                                @endauth
+                            </div>
                         </article>
                     @empty
                         <div class="bg-[#101624] border border-[#263149] rounded-2xl p-8 text-center text-gray-400 text-sm">

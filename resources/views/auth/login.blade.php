@@ -77,6 +77,14 @@
                 </button>
             </form>
 
+            @if(\Illuminate\Support\Facades\Route::has('register'))
+                <div class="text-center">
+                    <a href="{{ route('register') }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+                        Belum punya akun? Daftar sebagai Member
+                    </a>
+                </div>
+            @endif
+
             <!-- Quick Login Shortcuts for Testing -->
             <div class="pt-4 border-t border-slate-100 space-y-2">
                 <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">

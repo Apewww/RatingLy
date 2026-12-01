@@ -20,7 +20,9 @@
             ? route('places.index')
             : (\Illuminate\Support\Facades\Route::has('catalog.index') ? route('catalog.index') : url('/'));
         $bookmarksUrl = \Illuminate\Support\Facades\Route::has('bookmarks.index') ? route('bookmarks.index') : '#';
-        $profileUrl = \Illuminate\Support\Facades\Route::has('profile.edit') ? route('profile.edit') : '#';
+        $profileUrl = \Illuminate\Support\Facades\Route::has('profile.index')
+            ? route('profile.index')
+            : (\Illuminate\Support\Facades\Route::has('profile.edit') ? route('profile.edit') : '#');
         $loginUrl = \Illuminate\Support\Facades\Route::has('login') ? route('login') : '#';
         $registerUrl = \Illuminate\Support\Facades\Route::has('register') ? route('register') : '#';
     @endphp
