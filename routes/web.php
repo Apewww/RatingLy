@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,8 +33,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/reviews/{review}/takedown', [ModerationController::class, 'takeDown'])->name('reviews.takedown');
 });
 
-// ==== Modul 4 (Frontend Views - Orang 1) ====
-Route::view('/places/{place}/reviews', 'reviews.index')->name('places.reviews.index');
-Route::view('/places/{place}/reviews/create', 'reviews.create')->name('places.reviews.create');
-Route::view('/reviews/{review}/edit', 'reviews.edit')->name('reviews.edit');
-Route::view('/reviews/{review}/receipt', 'reviews.receipt')->name('reviews.receipt');
+// ==== Modul 4 (Orang 1: Review Multi-Kriteria & Pembobotan Struk) ====
+Route::get('/places/{place}/reviews', [ReviewController::class, 'index'])->name('places.reviews.index');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/places/{place}/reviews/create', [ReviewController::class, 'create'])->name('places.reviews.create');
+    Route::post('/places/{place}/reviews', [ReviewController::class, 'store'])->name('places.reviews.store');
+    Route::get('/reviews/{review}/edit', [ReviewController::class, 'edit'])->name('reviews.edit');
+    Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+    Route::get('/reviews/{review}/receipt', [ReviewController::class, 'showReceipt'])->name('reviews.receipt');
+    Route::post('/reviews/{review}/receipt', [ReviewController::class, 'uploadReceipt'])->name('reviews.receipt.store');
+});
