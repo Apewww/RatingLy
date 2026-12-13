@@ -12,7 +12,11 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', ...defaultTheme.fontFamily.sans],
+                mono: ['"Geist Mono"', ...defaultTheme.fontFamily.mono],
+            },
+            boxShadow: {
+                xs: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
             },
         },
     },

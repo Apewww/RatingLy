@@ -72,6 +72,49 @@ class ReviewSubmissionTest extends TestCase
         $this->post("/places/{$this->place->id}/reviews", [])->assertRedirect('/login');
     }
 
+    public function test_modul_4_review_views_render_cleanly_and_enforce_receipt_authorization(): void
+    {
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Kopi enak, suasana tenang, Wi-Fi cepat dan stabil.',
+            'overall_rating' => 4.5,
+            'status' => 'unverified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $review->id,
+            'taste_score' => 4.5,
+            'ambience_score' => 4.5,
+            'wifi_socket_score' => 4.5,
+            'price_value_score' => 4.5,
+        ]);
+
+        $this->get(route('places.reviews.index', $this->place))
+            ->assertOk()
+            ->assertSee($this->place->name)
+            ->assertSee($review->content);
+
+        $this->actingAs($this->member)
+            ->get(route('places.reviews.create', $this->place))
+            ->assertOk()
+            ->assertSee('Tulis Ulasan Multi-Kriteria')
+            ->assertSee('shadcn-slider');
+
+        $this->actingAs($this->member)
+            ->get(route('reviews.edit', $review))
+            ->assertOk()
+            ->assertSee('Perbarui Skor & Ulasan Anda');
+
+        $this->actingAs($this->member)
+            ->get(route('reviews.receipt', $review))
+            ->assertOk()
+            ->assertSee('Upload Bukti Struk Pembayaran');
+
+        $this->actingAs($this->otherMember)
+            ->get(route('reviews.receipt', $review))
+            ->assertStatus(403);
+    }
+
     public function test_member_can_submit_multi_criteria_review_with_place_photos(): void
     {
         Storage::fake('public');
