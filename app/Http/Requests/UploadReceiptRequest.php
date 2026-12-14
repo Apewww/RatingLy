@@ -27,4 +27,17 @@ class UploadReceiptRequest extends FormRequest
             'receipt' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'receipt.required' => 'Silakan pilih file foto struk terlebih dahulu.',
+            'receipt.image' => 'Bukti struk harus berupa file gambar.',
+            'receipt.mimes' => 'Format foto struk harus JPG, JPEG, PNG, atau WEBP.',
+            'receipt.max' => 'Ukuran foto struk maksimal 2 MB.',
+        ];
+    }
 }

@@ -26,4 +26,20 @@ class StoreReviewRequest extends FormRequest
             'place_photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'content.required' => 'Cerita pengalaman ulasan wajib diisi.',
+            'content.min' => 'Cerita pengalaman minimal :min karakter agar informatif.',
+            'content.max' => 'Cerita pengalaman maksimal :max karakter.',
+            'place_photos.max' => 'Maksimal 4 foto tempat yang dapat diunggah sekaligus.',
+            'place_photos.*.image' => 'Setiap lampiran foto harus berupa gambar valid.',
+            'place_photos.*.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'place_photos.*.max' => 'Ukuran setiap foto maksimal 2 MB.',
+        ];
+    }
 }

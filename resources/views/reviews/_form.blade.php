@@ -25,6 +25,7 @@
         price_value_score: {{ $initPrice }}
     },
     photoPreviews: [],
+    removedMediaIds: {{ json_encode(array_map('intval', (array) old('remove_media_ids', []))) }},
     get overall() {
         const sum = Number(this.scores.taste_score)
             + Number(this.scores.ambience_score)
@@ -42,6 +43,13 @@
         this.photoPreviews = [];
         if (this.$refs.placePhotosInput) {
             this.$refs.placePhotosInput.value = '';
+        }
+    },
+    toggleRemoveMedia(id) {
+        if (this.removedMediaIds.includes(id)) {
+            this.removedMediaIds = this.removedMediaIds.filter((item) => item !== id);
+        } else {
+            this.removedMediaIds.push(id);
         }
     }
 }" class="space-y-5">
@@ -172,13 +180,28 @@
         </div>
 
         @if($existingPhotos->isNotEmpty())
-            <div class="p-3 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] space-y-2">
-                <span class="text-[11px] font-medium text-[#52525B] block">Foto Tersimpan Saat Ini</span>
-                <div class="flex flex-wrap gap-2">
+            <div class="p-3 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] space-y-2.5">
+                <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-[#52525B]">Foto Tersimpan Saat Ini</span>
+                    <span class="text-[#71717A]">Klik hapus jika ingin mengganti foto</span>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
                     @foreach($existingPhotos as $photo)
-                        <img src="{{ $photo->url }}" alt="Foto ulasan tersimpan" class="h-16 w-20 object-cover rounded-md border border-[#E4E4E7] bg-white">
+                        <div class="relative rounded-md overflow-hidden border bg-white p-1 space-y-1 transition-opacity"
+                             :class="removedMediaIds.includes({{ $photo->id }}) ? 'opacity-45 border-[#DC2626]' : 'border-[#E4E4E7]'">
+                            <img src="{{ $photo->url }}" alt="Foto ulasan tersimpan" class="h-16 w-20 object-cover rounded">
+                            <button type="button"
+                                    @click="toggleRemoveMedia({{ $photo->id }})"
+                                    class="w-full text-[10px] font-medium px-1.5 py-0.5 rounded border transition-colors cursor-pointer"
+                                    :class="removedMediaIds.includes({{ $photo->id }}) ? 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]' : 'bg-[#FAFAFA] text-[#52525B] border-[#E4E4E7] hover:text-[#DC2626]'">
+                                <span x-text="removedMediaIds.includes({{ $photo->id }}) ? 'Batal Hapus' : 'Hapus Foto'">Hapus Foto</span>
+                            </button>
+                        </div>
                     @endforeach
                 </div>
+                <template x-for="id in removedMediaIds" :key="id">
+                    <input type="hidden" name="remove_media_ids[]" :value="id">
+                </template>
             </div>
         @endif
 
@@ -191,18 +214,23 @@
     </div>
 
     <!-- Verified Receipt Info Box -->
-    <div class="p-3.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-start gap-3">
-        <i data-lucide="shield-check" class="w-4 h-4 text-[#047857] shrink-0 mt-0.5"></i>
-        <div class="text-xs space-y-0.5 leading-relaxed">
-            @if($isVerified)
-                <p class="font-semibold text-[#09090B]">Ulasan Berstatus Verified (Bobot 1.5&times;)</p>
-                <p class="text-[11px] text-[#047857]">Bukti struk transaksi untuk ulasan ini sudah tervalidasi Admin.</p>
-            @else
+    @if($isVerified)
+        <div class="p-3.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-start gap-3">
+            <i data-lucide="triangle-alert" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
+            <div class="text-xs space-y-0.5 leading-relaxed">
+                <p class="font-semibold text-[#09090B]">Ulasan Saat Ini Berstatus Verified (Bobot 1.5&times;)</p>
+                <p class="text-[11px] text-[#B45309]">Menyimpan perubahan pada ulasan terverifikasi akan mereset status untuk ditinjau ulang Admin agar bobot 1.5&times; tetap objektif.</p>
+            </div>
+        </div>
+    @else
+        <div class="p-3.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#047857] shrink-0 mt-0.5"></i>
+            <div class="text-xs space-y-0.5 leading-relaxed">
                 <p class="font-semibold text-[#09090B]">Sertakan Bukti Struk Pembayaran (Badge Verified + Bobot 1.5&times;)</p>
                 <p class="text-[11px] text-[#047857]">Setelah menyimpan ulasan ini, Anda dapat mengunggah foto struk transaksi pada langkah berikutnya agar terverifikasi Admin.</p>
-            @endif
+            </div>
         </div>
-    </div>
+    @endif
 
     <!-- Submit Footer -->
     <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-[#E4E4E7]">

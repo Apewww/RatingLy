@@ -6,8 +6,10 @@ use App\Models\Category;
 use App\Models\MultiCriteriaScore;
 use App\Models\Place;
 use App\Models\Review;
+use App\Models\ReviewMedia;
 use App\Models\User;
 use App\Services\RatingCalculationService;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -289,5 +291,215 @@ class ReviewSubmissionTest extends TestCase
                 'receipt' => UploadedFile::fake()->create('oversized.png', 2500, 'image/png'),
             ])
             ->assertSessionHasErrors('receipt');
+    }
+
+    public function test_summarize_place_scores_computes_weighted_criteria_and_excludes_pending(): void
+    {
+        $verified = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan terverifikasi berbobot 1.5x untuk hitung 4 kriteria.',
+            'overall_rating' => 4.5,
+            'status' => 'verified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $verified->id,
+            'taste_score' => 5.0,
+            'ambience_score' => 5.0,
+            'wifi_socket_score' => 4.0,
+            'price_value_score' => 4.0,
+        ]);
+
+        $unverified = Review::create([
+            'user_id' => $this->otherMember->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan reguler berbobot 1.0x untuk pembanding kriteria.',
+            'overall_rating' => 2.0,
+            'status' => 'unverified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $unverified->id,
+            'taste_score' => 2.0,
+            'ambience_score' => 2.0,
+            'wifi_socket_score' => 2.0,
+            'price_value_score' => 2.0,
+        ]);
+
+        $pending = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan pending yang tidak boleh masuk perhitungan skor.',
+            'overall_rating' => 1.0,
+            'status' => 'pending',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $pending->id,
+            'taste_score' => 1.0,
+            'ambience_score' => 1.0,
+            'wifi_socket_score' => 1.0,
+            'price_value_score' => 1.0,
+        ]);
+
+        $summary = app(RatingCalculationService::class)->summarizePlaceScores($this->place);
+
+        $this->assertEquals(3.50, $summary['overall']);
+        $this->assertEquals(3.8, $summary['criteria']['taste']);
+        $this->assertEquals(3.2, $summary['criteria']['wifi_socket']);
+        $this->assertEquals(1, $summary['verified_count']);
+        $this->assertEquals(1, $summary['unverified_count']);
+        $this->assertEquals(1, $summary['pending_count']);
+        $this->assertEquals(50, $summary['verified_pct']);
+        $this->assertEquals(2.5, $summary['total_weight']);
+    }
+
+    public function test_reviews_index_supports_filter_and_sort_without_lazy_loading(): void
+    {
+        $verified = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan verified dengan upvote terbanyak di kafe ini.',
+            'overall_rating' => 4.2,
+            'status' => 'verified',
+        ]);
+        $verified->upvotes()->create(['user_id' => $this->member->id]);
+
+        Review::create([
+            'user_id' => $this->otherMember->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan reguler belum verified tetapi rating tinggi.',
+            'overall_rating' => 4.9,
+            'status' => 'unverified',
+        ]);
+
+        Model::preventLazyLoading(true);
+        try {
+            $this->actingAs($this->member)
+                ->get(route('places.reviews.index', [$this->place, 'status' => 'verified', 'sort' => 'helpful']))
+                ->assertOk()
+                ->assertSee($verified->content)
+                ->assertDontSee('Ulasan reguler belum verified');
+
+            $this->actingAs($this->member)
+                ->get(route('places.reviews.index', [$this->place, 'sort' => 'highest']))
+                ->assertOk()
+                ->assertSeeInOrder(['Ulasan reguler belum verified', $verified->content]);
+        } finally {
+            Model::preventLazyLoading(false);
+        }
+    }
+
+    public function test_editing_verified_review_resets_status_for_reverification_and_recalculates(): void
+    {
+        $withReceipt = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan awal sudah verified lengkap dengan bukti struk.',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+            'verified_by' => $this->otherMember->id,
+            'verified_at' => now(),
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $withReceipt->id,
+            'taste_score' => 5.0,
+            'ambience_score' => 5.0,
+            'wifi_socket_score' => 5.0,
+            'price_value_score' => 5.0,
+        ]);
+        ReviewMedia::create([
+            'review_id' => $withReceipt->id,
+            'media_type' => 'receipt',
+            'file_path' => 'receipts/old-receipt.png',
+            'status' => 'verified',
+        ]);
+
+        $this->actingAs($this->member)->put("/reviews/{$withReceipt->id}", [
+            'taste_score' => 4.0,
+            'ambience_score' => 4.0,
+            'wifi_socket_score' => 4.0,
+            'price_value_score' => 4.0,
+            'content' => 'Ulasan diedit ulang setelah kunjungan kedua bersama teman.',
+        ])->assertRedirect(route('places.reviews.index', $this->place->id));
+
+        $withReceipt->refresh();
+        $this->assertEquals('pending', $withReceipt->status);
+        $this->assertNull($withReceipt->verified_by);
+        $this->assertNull($withReceipt->verified_at);
+        $this->assertDatabaseHas('review_media', [
+            'review_id' => $withReceipt->id,
+            'media_type' => 'receipt',
+            'status' => 'pending',
+        ]);
+
+        $this->place->refresh();
+        $this->assertEquals(0.00, (float) $this->place->avg_rating);
+        $this->assertEquals(0, $this->place->total_reviews);
+
+        $withoutReceipt = Review::create([
+            'user_id' => $this->otherMember->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan verified tanpa media struk untuk uji fallback.',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+        ]);
+        $this->actingAs($this->otherMember)->put("/reviews/{$withoutReceipt->id}", [
+            'taste_score' => 3.5,
+            'ambience_score' => 3.5,
+            'wifi_socket_score' => 3.5,
+            'price_value_score' => 3.5,
+            'content' => 'Edit ulasan tanpa struk harus kembali ke status unverified.',
+        ])->assertRedirect(route('places.reviews.index', $this->place->id));
+
+        $this->assertEquals('unverified', $withoutReceipt->fresh()->status);
+    }
+
+    public function test_owner_can_remove_existing_photos_and_cannot_exceed_four_photos_on_update(): void
+    {
+        Storage::fake('public');
+
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan dengan tiga foto tempat yang siap diperbarui.',
+            'overall_rating' => 4.0,
+            'status' => 'unverified',
+        ]);
+        $paths = [
+            $this->fakePngFile('p1.png')->store('place-photos', 'public'),
+            $this->fakePngFile('p2.png')->store('place-photos', 'public'),
+            $this->fakePngFile('p3.png')->store('place-photos', 'public'),
+        ];
+        $media = collect($paths)->map(fn (string $path) => ReviewMedia::create([
+            'review_id' => $review->id,
+            'media_type' => 'place_photo',
+            'file_path' => $path,
+            'status' => 'unverified',
+        ]));
+
+        // 3 existing + 2 new = 5 (> 4) must fail validation
+        $this->actingAs($this->member)->put("/reviews/{$review->id}", [
+            'taste_score' => 4.0,
+            'ambience_score' => 4.0,
+            'wifi_socket_score' => 4.0,
+            'price_value_score' => 4.0,
+            'content' => 'Mencoba upload melebihi kuota 4 foto total pada ulasan.',
+            'place_photos' => [$this->fakePngFile('n1.png'), $this->fakePngFile('n2.png')],
+        ])->assertSessionHasErrors('place_photos');
+
+        // Remove 1 existing + add 2 new = 4 total must succeed
+        $removed = $media->first();
+        $this->actingAs($this->member)->put("/reviews/{$review->id}", [
+            'taste_score' => 4.5,
+            'ambience_score' => 4.5,
+            'wifi_socket_score' => 4.5,
+            'price_value_score' => 4.5,
+            'content' => 'Foto lama dihapus satu dan ditambah dua foto baru yang jelas.',
+            'remove_media_ids' => [$removed->id],
+            'place_photos' => [$this->fakePngFile('n1.png'), $this->fakePngFile('n2.png')],
+        ])->assertRedirect(route('places.reviews.index', $this->place->id));
+
+        $this->assertDatabaseMissing('review_media', ['id' => $removed->id]);
+        Storage::disk('public')->assertMissing($removed->file_path);
+        $this->assertEquals(4, $review->media()->where('media_type', 'place_photo')->count());
     }
 }

@@ -1,6 +1,8 @@
 @props([
     'reviews' => null,
     'place' => null,
+    'activeStatus' => 'all',
+    'activeSort' => 'latest',
 ])
 
 @php
@@ -62,11 +64,12 @@
         ],
     ]);
 
+    $hasServerRoute = isset($place->id) && \Illuminate\Support\Facades\Route::has('places.reviews.index');
     $reviewCount = is_countable($displayReviews) ? count($displayReviews) : 0;
 @endphp
 
-<div x-data="{ filterStatus: 'all', zoomModal: false, selectedImage: '' }" class="space-y-4">
-    <!-- Section Header & Filter Tabs -->
+<div x-data="{ filterStatus: '{{ $hasServerRoute ? 'all' : $activeStatus }}', zoomModal: false, selectedImage: '' }" class="space-y-4">
+    <!-- Section Header, Filter Tabs & Sort -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <h2 class="text-base font-semibold text-[#09090B]">
@@ -75,25 +78,56 @@
             <p class="text-xs text-[#71717A]">Setiap ulasan berstruk sah dihitung 1.5&times; dalam skor tempat.</p>
         </div>
 
-        <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs self-start">
-            <button type="button"
-                    @click="filterStatus = 'all'"
-                    :class="filterStatus === 'all' ? 'bg-[#18181B] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
-                    class="px-2.5 py-1 rounded transition-colors cursor-pointer">
-                Semua
-            </button>
-            <button type="button"
-                    @click="filterStatus = 'verified'"
-                    :class="filterStatus === 'verified' ? 'bg-[#047857] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
-                    class="px-2.5 py-1 rounded transition-colors cursor-pointer">
-                Verified (1.5&times;)
-            </button>
-            <button type="button"
-                    @click="filterStatus = 'pending'"
-                    :class="filterStatus === 'pending' ? 'bg-[#B45309] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
-                    class="px-2.5 py-1 rounded transition-colors cursor-pointer">
-                Pending
-            </button>
+        <div class="flex flex-wrap items-center gap-2">
+            @if($hasServerRoute)
+                <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs">
+                    <a href="{{ route('places.reviews.index', [$place->id, 'status' => 'all', 'sort' => $activeSort]) }}"
+                       class="px-2.5 py-1 rounded transition-colors {{ $activeStatus === 'all' ? 'bg-[#18181B] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]' }}">
+                        Semua
+                    </a>
+                    <a href="{{ route('places.reviews.index', [$place->id, 'status' => 'verified', 'sort' => $activeSort]) }}"
+                       class="px-2.5 py-1 rounded transition-colors {{ $activeStatus === 'verified' ? 'bg-[#047857] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]' }}">
+                        Verified (1.5&times;)
+                    </a>
+                    <a href="{{ route('places.reviews.index', [$place->id, 'status' => 'pending', 'sort' => $activeSort]) }}"
+                       class="px-2.5 py-1 rounded transition-colors {{ $activeStatus === 'pending' ? 'bg-[#B45309] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]' }}">
+                        Pending
+                    </a>
+                </div>
+
+                <form method="GET" action="{{ route('places.reviews.index', $place->id) }}">
+                    <input type="hidden" name="status" value="{{ $activeStatus }}">
+                    <select name="sort"
+                            aria-label="Urutkan ulasan"
+                            onchange="this.form.submit()"
+                            class="h-8 px-2.5 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] focus:outline-none focus:border-[#18181B]">
+                        <option value="latest" {{ $activeSort === 'latest' ? 'selected' : '' }}>Terbaru</option>
+                        <option value="helpful" {{ $activeSort === 'helpful' ? 'selected' : '' }}>Paling Membantu</option>
+                        <option value="highest" {{ $activeSort === 'highest' ? 'selected' : '' }}>Skor Tertinggi</option>
+                    </select>
+                </form>
+            @else
+                <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs self-start">
+                    <button type="button"
+                            @click="filterStatus = 'all'"
+                            :class="filterStatus === 'all' ? 'bg-[#18181B] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
+                            class="px-2.5 py-1 rounded transition-colors cursor-pointer">
+                        Semua
+                    </button>
+                    <button type="button"
+                            @click="filterStatus = 'verified'"
+                            :class="filterStatus === 'verified' ? 'bg-[#047857] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
+                            class="px-2.5 py-1 rounded transition-colors cursor-pointer">
+                        Verified (1.5&times;)
+                    </button>
+                    <button type="button"
+                            @click="filterStatus = 'pending'"
+                            :class="filterStatus === 'pending' ? 'bg-[#B45309] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]'"
+                            class="px-2.5 py-1 rounded transition-colors cursor-pointer">
+                        Pending
+                    </button>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -112,7 +146,7 @@
                 $authorName = $review->user->name ?? 'Pengguna';
             @endphp
 
-            <article x-show="filterStatus === 'all' || filterStatus === '{{ $review->status }}'"
+            <article @if(! $hasServerRoute) x-show="filterStatus === 'all' || filterStatus === '{{ $review->status }}'" @endif
                      class="bg-white border border-[#E4E4E7] rounded-lg p-4 sm:p-5 space-y-3.5">
                 <!-- Card Header -->
                 <div class="flex flex-wrap items-start justify-between gap-2.5">
@@ -172,7 +206,7 @@
                     {{ $review->content }}
                 </p>
 
-                <!-- Rejection Reason (if applicable) -->
+                <!-- Rejection Reason -->
                 @if($review->status === 'unverified' && !empty($review->rejection_reason))
                     <div class="text-xs text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-3 py-2 flex items-start gap-2">
                         <i data-lucide="circle-x" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
@@ -241,7 +275,7 @@
         @empty
             <div class="bg-white border border-[#E4E4E7] rounded-lg p-10 text-center space-y-2">
                 <i data-lucide="message-square-text" class="w-6 h-6 text-[#71717A] mx-auto" data-stroke-width="1.5"></i>
-                <p class="text-sm font-semibold text-[#09090B]">Belum ada ulasan untuk tempat ini</p>
+                <p class="text-sm font-semibold text-[#09090B]">Belum ada ulasan untuk filter ini</p>
                 <p class="text-xs text-[#71717A]">Jadilah yang pertama membagikan skor rasa, suasana, Wi-Fi, dan nilai harga.</p>
             </div>
         @endforelse
