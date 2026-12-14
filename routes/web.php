@@ -57,11 +57,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('places', AdminPlaceController::class)->except(['show']);
 
     Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');
-    Route::get('/moderation/{review}', [ModerationController::class, 'show'])->name('moderation.show');
+    Route::get('/moderation/{review}', [ModerationController::class, 'show'])->withTrashed()->name('moderation.show');
     Route::post('/moderation/{review}/approve', [ModerationController::class, 'approve'])->name('moderation.approve');
     Route::post('/moderation/{review}/reject', [ModerationController::class, 'reject'])->name('moderation.reject');
 
+    Route::get('/reviews', [ModerationController::class, 'reviews'])->name('reviews.index');
+    Route::post('/reviews/{review}/takedown', [ModerationController::class, 'takeDown'])->name('reviews.takedown');
+    Route::post('/reviews/{review}/restore', [ModerationController::class, 'restore'])->withTrashed()->name('reviews.restore');
+
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::post('/reports/{report}/dismiss', [ReportController::class, 'dismiss'])->name('reports.dismiss');
-    Route::post('/reviews/{review}/takedown', [ModerationController::class, 'takeDown'])->name('reviews.takedown');
 });

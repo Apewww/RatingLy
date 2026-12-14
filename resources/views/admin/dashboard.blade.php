@@ -4,117 +4,170 @@
 @section('page_title', 'Ringkasan & Dashboard Moderasi')
 
 @section('content')
-<div class="space-y-8">
-    <!-- 5 Statistics Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="space-y-6">
+    <!-- Editorial Intro Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[#B84A27] font-semibold">Ikhtisar Moderasi</p>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#09090B] mt-0.5">
+                Kontrol Kualitas &amp; Validasi Ulasan
+            </h2>
+            <p class="text-sm text-[#71717A] mt-1">
+                Pantau antrean verifikasi bukti struk, laporan komunitas, dan status publikasi ulasan secara terpusat.
+            </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <a href="{{ route('admin.reviews.index') }}"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white hover:bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7] transition-colors">
+                <i data-lucide="message-square-text" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                Semua Ulasan
+            </a>
+            <a href="{{ route('admin.moderation.index', ['status' => 'pending']) }}"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#B84A27] hover:bg-[#9E3E20] text-white transition-colors">
+                <i data-lucide="receipt-text" class="w-3.5 h-3.5"></i>
+                Periksa Antrean
+            </a>
+        </div>
+    </div>
+
+    <!-- 6 Minimalist Statistics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <!-- 1. Total Tempat -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <a href="{{ route('admin.places.index') }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-[#09090B]/30 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tempat Kuliner</span>
-                <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Tempat Kuliner</span>
+                <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#09090B] flex items-center justify-center">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </span>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-bold text-slate-900">{{ $stats['total_places'] }}</div>
-                <p class="text-xs text-slate-500 mt-1">Cimahi &amp; Bandung</p>
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['total_places'] }}</div>
+                <p class="text-xs text-[#71717A] mt-1">Cimahi &amp; Bandung</p>
             </div>
-        </div>
+        </a>
 
         <!-- 2. Pending Reviews -->
-        <a href="{{ route('admin.moderation.index', ['status' => 'pending']) }}" class="group bg-white p-5 rounded-2xl border border-amber-200 shadow-sm hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between">
+        <a href="{{ route('admin.moderation.index', ['status' => 'pending']) }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-amber-400 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Validasi Pending</span>
-                <span class="p-2 rounded-xl bg-amber-50 text-amber-600 group-hover:scale-110 transition-transform">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Validasi Pending</span>
+                <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200/70 flex items-center justify-center">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
                 </span>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-bold text-amber-900">{{ $stats['pending_reviews'] }}</div>
-                <p class="text-xs text-amber-700 font-medium mt-1">Memerlukan verifikasi struk &rarr;</p>
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['pending_reviews'] }}</div>
+                <p class="text-xs text-amber-700 font-medium mt-1 flex items-center gap-1">
+                    <span>Menunggu struk</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
+                </p>
             </div>
         </a>
 
         <!-- 3. Active Reports -->
-        <a href="{{ route('admin.reports.index', ['status' => 'pending']) }}" class="group bg-white p-5 rounded-2xl border border-rose-200 shadow-sm hover:border-rose-400 hover:shadow-md transition-all flex flex-col justify-between">
+        <a href="{{ route('admin.reports.index', ['status' => 'pending']) }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-red-300 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-rose-700">Laporan Aktif</span>
-                <span class="p-2 rounded-xl bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-red-700">Laporan Aktif</span>
+                <span class="w-8 h-8 rounded-lg bg-red-50 text-red-700 border border-red-200/70 flex items-center justify-center">
+                    <i data-lucide="flag" class="w-4 h-4"></i>
                 </span>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-bold text-rose-900">{{ $stats['active_reports'] }}</div>
-                <p class="text-xs text-rose-700 font-medium mt-1">Keluhan pelanggaran &rarr;</p>
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['active_reports'] }}</div>
+                <p class="text-xs text-red-700 font-medium mt-1 flex items-center gap-1">
+                    <span>Perlu tinjauan</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
+                </p>
             </div>
         </a>
 
         <!-- 4. Verified Reviews -->
-        <a href="{{ route('admin.moderation.index', ['status' => 'verified']) }}" class="group bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm hover:border-emerald-400 transition-all flex flex-col justify-between">
+        <a href="{{ route('admin.reviews.index', ['status' => 'verified']) }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-emerald-300 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Ulasan Verified</span>
-                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Ulasan Verified</span>
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center">
+                    <i data-lucide="badge-check" class="w-4 h-4"></i>
                 </span>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-bold text-emerald-900">{{ $stats['verified_reviews'] }}</div>
-                <p class="text-xs text-emerald-700 font-medium mt-1">Bobot 2x dalam agregat</p>
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['verified_reviews'] }}</div>
+                <p class="text-xs text-emerald-700 font-medium mt-1">Bobot 1.5x dalam agregat</p>
             </div>
         </a>
 
         <!-- 5. Unverified Reviews -->
-        <a href="{{ route('admin.moderation.index', ['status' => 'unverified']) }}" class="group bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-slate-300 transition-all flex flex-col justify-between">
+        <a href="{{ route('admin.reviews.index', ['status' => 'unverified']) }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-[#09090B]/30 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ulasan Unverified</span>
-                <span class="p-2 rounded-xl bg-slate-100 text-slate-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Unverified</span>
+                <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#52525B] flex items-center justify-center">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
                 </span>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-bold text-slate-900">{{ $stats['unverified_reviews'] }}</div>
-                <p class="text-xs text-slate-500 font-medium mt-1">Bobot 1x standar</p>
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['unverified_reviews'] }}</div>
+                <p class="text-xs text-[#71717A] mt-1">Bobot 1.0x standar</p>
+            </div>
+        </a>
+
+        <!-- 6. Hidden / Takedown Reviews -->
+        <a href="{{ route('admin.reviews.index', ['status' => 'hidden']) }}" class="group bg-white p-4 rounded-xl border border-[#E4E4E7] hover:border-red-300 transition-colors flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Disembunyikan</span>
+                <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#52525B] flex items-center justify-center">
+                    <i data-lucide="eye-off" class="w-4 h-4"></i>
+                </span>
+            </div>
+            <div class="mt-4">
+                <div class="font-mono text-2xl font-semibold text-[#09090B]">{{ $stats['hidden_reviews'] ?? 0 }}</div>
+                <p class="text-xs text-[#71717A] mt-1">Dapat dipulihkan</p>
             </div>
         </a>
     </div>
 
     <!-- Rating Weighting Algorithm Explainer Card -->
-    <div class="p-5 bg-gradient-to-r from-indigo-900 to-slate-900 rounded-2xl text-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="space-y-1">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
-                    Kaidah Algoritma RatingLy
+    <div class="p-6 bg-[#09090B] rounded-xl border border-[#27272A] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[#B84A27]/20 text-[#F3B099] border border-[#B84A27]/40">
+                    <i data-lucide="scale" class="w-3 h-3"></i>
+                    Algoritma Pembobotan Struk
                 </span>
-                <span class="text-xs text-slate-300">Modul 4 &bull; Engine Pembobotan Struk</span>
+                <span class="text-xs text-[#A1A1AA]">PRD &sect;5.4 &bull; RatingCalculationService</span>
             </div>
-            <h3 class="text-base font-semibold">Rumus Agregat Rating: Verified Review Bernilai 2x Lebih Tinggi</h3>
-            <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
-                Rating total dihitung otomatis oleh <code class="text-indigo-300 bg-slate-800/80 px-1 py-0.5 rounded">RatingCalculationService</code> setiap kali Admin menyetujui, menolak, atau men-take down ulasan dengan rumus: 
-                <span class="font-mono text-indigo-200 font-medium">Rating = &sum;(Skor &times; Bobot) / &sum;Bobot</span>. Ulasan berstruk terverifikasi mencegah manipulasi ulasan palsu (anti-spam).
+            <h3 class="text-base font-semibold tracking-tight text-white">
+                Rumus Agregat Rating: Verified Review Bernilai 1.5x Lebih Tinggi
+            </h3>
+            <p class="text-xs text-[#A1A1AA] max-w-2xl leading-relaxed">
+                Skor rata-rata tempat diperbarui otomatis oleh <code class="text-[#FAFAFA] bg-white/10 px-1.5 py-0.5 rounded">RatingCalculationService</code> setiap kali ulasan disetujui, ditolak, di-takedown, atau dipulihkan:
+                <span class="font-mono text-[#FAFAFA] font-medium">avg_rating = &sum;(overall_rating &times; bobot) / &sum;(bobot)</span>
+                (Verified <span class="font-mono text-emerald-400">1.5x</span> vs Unverified <span class="font-mono text-[#FAFAFA]">1.0x</span>; Pending tidak dihitung).
             </p>
         </div>
-        <a href="{{ route('admin.moderation.index') }}" class="shrink-0 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors">
-            Validasi Antrean Sekarang &rarr;
+        <a href="{{ route('admin.moderation.index') }}"
+           class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#B84A27] hover:bg-[#9E3E20] text-white rounded-lg text-xs font-medium transition-colors">
+            <span>Validasi Antrean Sekarang</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
     </div>
 
     <!-- Tables Section: 2 Columns on Desktop -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Antrean Validasi Struk Terbaru -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div class="bg-white rounded-xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                    <h2 class="text-sm font-bold text-slate-900">Antrean Validasi Struk Terbaru</h2>
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <h2 class="text-sm font-semibold text-[#09090B]">Antrean Validasi Struk Terbaru</h2>
                 </div>
-                <a href="{{ route('admin.moderation.index', ['status' => 'pending']) }}" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">
-                    Lihat Semua &rarr;
+                <a href="{{ route('admin.moderation.index', ['status' => 'pending']) }}"
+                   class="inline-flex items-center gap-1 text-xs font-medium text-[#B84A27] hover:text-[#9E3E20]">
+                    <span>Lihat Semua</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
                 </a>
             </div>
 
             <div class="flex-1 overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                    <thead class="bg-[#FAFAFA] text-[#71717A] text-[11px] font-semibold uppercase tracking-wider border-b border-[#E4E4E7]">
                         <tr>
                             <th class="px-4 py-3">Pengguna</th>
                             <th class="px-4 py-3">Tempat</th>
@@ -122,37 +175,42 @@
                             <th class="px-4 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[#E4E4E7]">
                         @forelse($stats['recent_pending'] as $review)
-                            <tr class="hover:bg-slate-50/80 transition-colors">
+                            <tr class="hover:bg-[#FAFAFA] transition-colors">
                                 <td class="px-4 py-3">
-                                    <div class="font-medium text-slate-900">{{ $review->user->name }}</div>
-                                    <div class="text-xs text-slate-400">{{ $review->created_at->diffForHumans() }}</div>
+                                    <div class="font-medium text-[#09090B] text-xs sm:text-sm">{{ $review->user->name }}</div>
+                                    <div class="font-mono text-[11px] text-[#71717A]">{{ $review->created_at->diffForHumans() }}</div>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <div class="font-medium text-slate-800">{{ $review->place->name }}</div>
-                                    <div class="flex items-center gap-1 text-xs text-amber-600 font-semibold">
-                                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <div class="font-medium text-[#09090B] text-xs sm:text-sm">{{ $review->place->name }}</div>
+                                    <div class="inline-flex items-center gap-1 font-mono text-xs text-amber-700 font-semibold mt-0.5">
+                                        <i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i>
                                         {{ number_format($review->overall_rating, 1) }}
                                     </div>
                                 </td>
                                 <td class="px-4 py-3">
                                     @if($review->receipt)
-                                        <img src="{{ $review->receipt->url }}" alt="Struk" class="w-10 h-10 object-cover rounded-lg border border-slate-200">
+                                        <img src="{{ $review->receipt->url }}" alt="Struk" class="w-10 h-10 object-cover rounded-lg border border-[#E4E4E7]">
                                     @else
-                                        <span class="text-xs text-slate-400">Tidak ada</span>
+                                        <span class="text-xs text-[#71717A]">Tidak ada</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <a href="{{ route('admin.moderation.show', $review) }}" class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+                                    <a href="{{ route('admin.moderation.show', $review) }}"
+                                       class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#FAFAFA] hover:bg-[#B84A27] text-[#09090B] hover:text-white border border-[#E4E4E7] hover:border-[#B84A27] transition-colors">
                                         Periksa
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-8 text-center text-slate-400 text-xs">
-                                    Tidak ada ulasan pending yang menunggu validasi.
+                                <td colspan="4" class="px-4 py-10 text-center">
+                                    <div class="flex flex-col items-center gap-2 text-[#71717A]">
+                                        <i data-lucide="inbox" class="w-8 h-8 text-[#D4D4D8]"></i>
+                                        <p class="text-xs font-medium text-[#52525B]">Antrean validasi kosong</p>
+                                        <p class="text-[11px]">Tidak ada ulasan pending yang menunggu verifikasi struk.</p>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse
@@ -162,20 +220,22 @@
         </div>
 
         <!-- Laporan Ulasan Terbaru -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div class="bg-white rounded-xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                    <h2 class="text-sm font-bold text-slate-900">Laporan Pelanggaran Terbaru</h2>
+                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                    <h2 class="text-sm font-semibold text-[#09090B]">Laporan Pelanggaran Terbaru</h2>
                 </div>
-                <a href="{{ route('admin.reports.index') }}" class="text-xs font-medium text-rose-600 hover:text-rose-800">
-                    Lihat Semua &rarr;
+                <a href="{{ route('admin.reports.index') }}"
+                   class="inline-flex items-center gap-1 text-xs font-medium text-[#B84A27] hover:text-[#9E3E20]">
+                    <span>Lihat Semua</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
                 </a>
             </div>
 
             <div class="flex-1 overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                    <thead class="bg-[#FAFAFA] text-[#71717A] text-[11px] font-semibold uppercase tracking-wider border-b border-[#E4E4E7]">
                         <tr>
                             <th class="px-4 py-3">Pelapor</th>
                             <th class="px-4 py-3">Ulasan Dilaporkan</th>
@@ -183,32 +243,37 @@
                             <th class="px-4 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-[#E4E4E7]">
                         @forelse($stats['recent_reports'] as $report)
-                            <tr class="hover:bg-slate-50/80 transition-colors">
+                            <tr class="hover:bg-[#FAFAFA] transition-colors">
                                 <td class="px-4 py-3">
-                                    <div class="font-medium text-slate-900">{{ $report->reporter->name ?? 'User' }}</div>
-                                    <div class="text-xs text-slate-400">{{ $report->created_at->diffForHumans() }}</div>
+                                    <div class="font-medium text-[#09090B] text-xs sm:text-sm">{{ $report->reporter->name ?? 'User' }}</div>
+                                    <div class="font-mono text-[11px] text-[#71717A]">{{ $report->created_at->diffForHumans() }}</div>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <div class="font-medium text-slate-800">{{ $report->review->place->name ?? 'Tempat' }}</div>
-                                    <div class="text-xs text-slate-500 line-clamp-1 italic">"{{ $report->review->content ?? '-' }}"</div>
+                                    <div class="font-medium text-[#09090B] text-xs sm:text-sm">{{ $report->review->place->name ?? 'Tempat' }}</div>
+                                    <div class="text-xs text-[#71717A] line-clamp-1 italic">"{{ $report->review->content ?? '-' }}"</div>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 max-w-[180px] truncate">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-red-50 text-red-700 border border-red-200 max-w-[160px] truncate">
                                         {{ $report->reason }}
                                     </span>
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <a href="{{ route('admin.reports.index') }}" class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">
+                                    <a href="{{ route('admin.reports.index') }}"
+                                       class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 transition-colors">
                                         Moderasi
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-8 text-center text-slate-400 text-xs">
-                                    Tidak ada laporan pelanggaran yang aktif.
+                                <td colspan="4" class="px-4 py-10 text-center">
+                                    <div class="flex flex-col items-center gap-2 text-[#71717A]">
+                                        <i data-lucide="shield-check" class="w-8 h-8 text-[#D4D4D8]"></i>
+                                        <p class="text-xs font-medium text-[#52525B]">Tidak ada laporan aktif</p>
+                                        <p class="text-[11px]">Seluruh laporan komunitas telah selesai ditangani.</p>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse

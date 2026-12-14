@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Place;
 use App\Models\Report;
 use App\Models\Review;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -14,14 +15,24 @@ class ModerationService
         protected RatingCalculationService $ratingService
     ) {}
 
+    public function getSidebarCounts(): array
+    {
+        return [
+            'pending_reviews' => Review::pending()->count(),
+            'pending_reports' => Report::pending()->count(),
+        ];
+    }
+
     public function getDashboardStats(): array
     {
         return [
             'total_places' => Place::count(),
-            'pending_reviews' => Review::where('status', 'pending')->count(),
-            'active_reports' => Report::where('status', 'pending')->count(),
-            'verified_reviews' => Review::where('status', 'verified')->count(),
-            'unverified_reviews' => Review::where('status', 'unverified')->count(),
+            'pending_reviews' => Review::pending()->count(),
+            'active_reports' => Report::pending()->count(),
+            'verified_reviews' => Review::verified()->count(),
+            'unverified_reviews' => Review::unverified()->count(),
+            'hidden_reviews' => Review::onlyTrashed()->count(),
+            'total_reviews' => Review::withTrashed()->count(),
             'recent_pending' => Review::with(['user', 'place', 'receipt'])
                 ->pending()
                 ->latest()
@@ -35,13 +46,69 @@ class ModerationService
         ];
     }
 
+    public function getModerationQueue(string $status, ?string $search = null): LengthAwarePaginator
+    {
+        $query = Review::with(['user', 'place', 'receipt'])
+            ->withReceipt()
+            ->search($search);
+
+        if (in_array($status, ['pending', 'verified', 'unverified'], true)) {
+            $query->where('status', $status);
+        }
+
+        return $query->latest()->paginate(10)->withQueryString();
+    }
+
+    public function getAllReviews(string $status, ?string $search = null): LengthAwarePaginator
+    {
+        $query = match ($status) {
+            'verified' => Review::verified(),
+            'pending' => Review::pending(),
+            'unverified' => Review::unverified(),
+            'hidden', 'trashed', 'disembunyikan' => Review::onlyTrashed(),
+            default => Review::withTrashed(),
+        };
+
+        return $query->with(['user', 'place', 'receipt'])
+            ->search($search)
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+    }
+
+    public function getReviewStatusCounts(): array
+    {
+        return [
+            'all' => Review::withTrashed()->count(),
+            'verified' => Review::verified()->count(),
+            'pending' => Review::pending()->count(),
+            'unverified' => Review::unverified()->count(),
+            'hidden' => Review::onlyTrashed()->count(),
+        ];
+    }
+
+    public function getReports(string $status, ?string $search = null): LengthAwarePaginator
+    {
+        $query = Report::with([
+            'reporter',
+            'moderator',
+            'review' => fn ($q) => $q->withTrashed()->with(['user', 'place']),
+        ])->search($search);
+
+        if (in_array($status, ['pending', 'resolved', 'dismissed'], true)) {
+            $query->where('status', $status);
+        }
+
+        return $query->latest()->paginate(10)->withQueryString();
+    }
+
     public function approveReview(Review $review, int $adminId): void
     {
         if (! $review->isPending()) {
             throw new InvalidArgumentException('Hanya ulasan berstatus pending yang dapat disetujui.');
         }
 
-        if (! $review->receipt()->exists()) {
+        if (! $review->hasReceipt()) {
             throw new InvalidArgumentException('Ulasan tidak memiliki bukti struk pembayaran.');
         }
 
@@ -53,10 +120,7 @@ class ModerationService
                 'rejection_reason' => null,
             ]);
 
-            $review->media()->where('media_type', 'receipt')->update([
-                'status' => 'verified',
-            ]);
-
+            $review->media()->where('media_type', 'receipt')->update(['status' => 'verified']);
             $this->ratingService->recalculatePlaceRating($review->place);
         });
     }
@@ -75,35 +139,51 @@ class ModerationService
                 'rejection_reason' => $reason ?? 'Bukti struk pembayaran tidak valid atau tidak terbaca.',
             ]);
 
-            $review->media()->where('media_type', 'receipt')->update([
-                'status' => 'unverified',
-            ]);
-
+            $review->media()->where('media_type', 'receipt')->update(['status' => 'unverified']);
             $this->ratingService->recalculatePlaceRating($review->place);
         });
     }
 
     public function takeDownReview(Review $review, int $adminId, ?string $reason = null): void
     {
+        if ($review->trashed()) {
+            throw new InvalidArgumentException('Ulasan ini sudah disembunyikan sebelumnya.');
+        }
+
         DB::transaction(function () use ($review, $adminId, $reason) {
             $note = $reason ?? 'Pelanggaran pedoman komunitas ulasan RatingLy.';
 
             $review->reports()->where('status', 'pending')->update([
                 'status' => 'resolved',
-                'action_taken' => 'Ulasan di-takedown oleh Admin. Alasan: ' . $note,
+                'action_taken' => 'Ulasan di-takedown oleh Admin. Alasan: '.$note,
                 'moderated_by' => $adminId,
                 'moderated_at' => now(),
             ]);
 
             $place = $review->place;
             $review->delete();
-
             $this->ratingService->recalculatePlaceRating($place);
+        });
+    }
+
+    public function restoreReview(Review $review, int $adminId): void
+    {
+        if (! $review->trashed()) {
+            throw new InvalidArgumentException('Ulasan tidak sedang dalam status disembunyikan.');
+        }
+
+        DB::transaction(function () use ($review) {
+            $review->restore();
+            $this->ratingService->recalculatePlaceRating($review->place);
         });
     }
 
     public function dismissReport(Report $report, int $adminId, ?string $reason = null): void
     {
+        if (! $report->isPending()) {
+            throw new InvalidArgumentException('Hanya laporan berstatus pending yang dapat diabaikan.');
+        }
+
         $report->update([
             'status' => 'dismissed',
             'action_taken' => $reason ?? 'Laporan ulasan ditolak setelah verifikasi Admin.',

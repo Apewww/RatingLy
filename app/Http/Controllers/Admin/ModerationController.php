@@ -20,31 +20,27 @@ class ModerationController extends Controller
 
     public function index(Request $request): View
     {
-        $status = $request->query('status', 'pending');
+        $status = (string) $request->query('status', 'pending');
         $search = $request->query('q');
-
-        $query = Review::with(['user', 'place', 'receipt'])
-            ->withReceipt();
-
-        if (in_array($status, ['pending', 'verified', 'unverified'])) {
-            $query->where('status', $status);
-        }
-
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->whereHas('user', fn ($u) => $u->where('name', 'like', "%{$search}%"))
-                    ->orWhereHas('place', fn ($p) => $p->where('name', 'like', "%{$search}%"));
-            });
-        }
-
-        $reviews = $query->latest()->paginate(10)->withQueryString();
+        $reviews = $this->moderationService->getModerationQueue($status, $search);
 
         return view('admin.moderation.index', compact('reviews', 'status', 'search'));
     }
 
+    public function reviews(Request $request): View
+    {
+        $status = (string) $request->query('status', 'all');
+        $search = $request->query('q');
+        $reviews = $this->moderationService->getAllReviews($status, $search);
+        $counts = $this->moderationService->getReviewStatusCounts();
+
+        return view('admin.reviews.index', compact('reviews', 'status', 'search', 'counts'));
+    }
+
     public function show(Review $review): View
     {
-        $review->load(['user', 'place.category', 'criteriaScore', 'media', 'verifier']);
+        $review->load(['user', 'place.category', 'criteriaScore', 'media', 'receipt', 'verifier']);
+        $review->user?->loadCount('reviews');
 
         return view('admin.moderation.show', compact('review'));
     }
@@ -80,6 +76,18 @@ class ModerationController extends Controller
 
             return redirect()->back()
                 ->with('success', "Ulasan #{$review->id} berhasil di-take down dari publik.");
+        } catch (Throwable $e) {
+            return back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function restore(Review $review): RedirectResponse
+    {
+        try {
+            $this->moderationService->restoreReview($review, auth()->id());
+
+            return redirect()->back()
+                ->with('success', "Ulasan #{$review->id} berhasil dipulihkan dengan status {$review->status}.");
         } catch (Throwable $e) {
             return back()->with('error', $e->getMessage());
         }

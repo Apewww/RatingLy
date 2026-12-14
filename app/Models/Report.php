@@ -49,4 +49,27 @@ class Report extends Model
     {
         return $query->where('status', 'pending');
     }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $keyword = trim((string) $term);
+
+        if ($keyword === '') {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($keyword) {
+            $q->where('reason', 'like', "%{$keyword}%")
+                ->orWhere('action_taken', 'like', "%{$keyword}%")
+                ->orWhereHas('reporter', fn (Builder $u) => $u->where(function (Builder $sub) use ($keyword) {
+                    $sub->where('name', 'like', "%{$keyword}%")
+                        ->orWhere('email', 'like', "%{$keyword}%");
+                }))
+                ->orWhereHas('review', fn (Builder $r) => $r->withTrashed()->where(function (Builder $sub) use ($keyword) {
+                    $sub->where('content', 'like', "%{$keyword}%")
+                        ->orWhereHas('user', fn (Builder $u) => $u->where('name', 'like', "%{$keyword}%"))
+                        ->orWhereHas('place', fn (Builder $p) => $p->where('name', 'like', "%{$keyword}%"));
+                }));
+        });
+    }
 }

@@ -4,129 +4,196 @@
 @section('page_title', 'Moderasi Laporan Pelanggaran Ulasan')
 
 @section('content')
-<div x-data="{ 
-    takeDownModal: false, 
-    dismissModal: false, 
-    activeReviewId: null, 
-    activeReportId: null,
-    targetPlace: '',
-    targetReviewContent: ''
-}" class="space-y-6">
+<div
+    x-data="{
+        takeDownModal: false,
+        dismissModal: false,
+        submitting: false,
+        activeReviewId: null,
+        activeReportId: null,
+        targetPlace: '',
+        targetReviewContent: ''
+    }"
+    @keydown.escape.window="takeDownModal = false; dismissModal = false"
+    class="space-y-6"
+>
+    <!-- Header Filter & Search Bar -->
+    <div class="bg-white p-4 sm:p-5 rounded-xl border border-[#E4E4E7] space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Status Filter Tabs -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+                <a href="{{ route('admin.reports.index', ['status' => 'pending', 'q' => $search]) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors {{ $status === 'pending' ? 'bg-[#B84A27] text-white' : 'bg-[#FAFAFA] text-[#52525B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#09090B]' }}">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    Pending
+                </a>
+                <a href="{{ route('admin.reports.index', ['status' => 'resolved', 'q' => $search]) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors {{ $status === 'resolved' ? 'bg-[#09090B] text-white' : 'bg-[#FAFAFA] text-[#52525B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#09090B]' }}">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    Resolved (Takedown)
+                </a>
+                <a href="{{ route('admin.reports.index', ['status' => 'dismissed', 'q' => $search]) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors {{ $status === 'dismissed' ? 'bg-[#09090B] text-white' : 'bg-[#FAFAFA] text-[#52525B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#09090B]' }}">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                    Dismissed
+                </a>
+                <a href="{{ route('admin.reports.index', ['status' => 'all', 'q' => $search]) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors {{ $status === 'all' ? 'bg-[#09090B] text-white' : 'bg-[#FAFAFA] text-[#52525B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:text-[#09090B]' }}">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    Semua Laporan
+                </a>
+            </div>
 
-    <!-- Header Filter Bar -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <!-- Status Filter Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-            <a href="{{ route('admin.reports.index', ['status' => 'pending']) }}"
-               class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors {{ $status === 'pending' ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                Menunggu Tindakan (Pending)
-            </a>
-            <a href="{{ route('admin.reports.index', ['status' => 'resolved']) }}"
-               class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors {{ $status === 'resolved' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                Telah Di-Takedown (Resolved)
-            </a>
-            <a href="{{ route('admin.reports.index', ['status' => 'dismissed']) }}"
-               class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors {{ $status === 'dismissed' ? 'bg-slate-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                Laporan Ditolak (Dismissed)
-            </a>
-            <a href="{{ route('admin.reports.index', ['status' => 'all']) }}"
-               class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors {{ $status === 'all' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                Semua Laporan
-            </a>
+            <!-- Search Bar -->
+            <form method="GET" action="{{ route('admin.reports.index') }}" class="flex items-center gap-2 w-full lg:w-auto">
+                <input type="hidden" name="status" value="{{ $status }}">
+                <div class="relative flex-1 lg:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-[#71717A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ $search }}"
+                        placeholder="Cari pelapor, penulis, tempat, alasan..."
+                        class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:bg-white focus:border-[#B84A27] focus:ring-2 focus:ring-[#B84A27]/15 transition-colors"
+                    >
+                </div>
+                <button type="submit" class="px-3.5 py-2 bg-[#09090B] hover:bg-[#27272A] text-white rounded-lg text-xs font-medium transition-colors shrink-0">
+                    Cari
+                </button>
+                @if($search)
+                    <a href="{{ route('admin.reports.index', ['status' => $status]) }}"
+                       class="px-2.5 py-2 rounded-lg text-xs font-medium text-[#71717A] hover:text-[#09090B] hover:bg-[#F4F4F5] transition-colors shrink-0">
+                        Reset
+                    </a>
+                @endif
+            </form>
         </div>
 
-        <div class="text-xs text-slate-500">
-            Menampilkan <strong>{{ $reports->total() }}</strong> total laporan
+        <div class="flex items-center justify-between pt-3 border-t border-[#E4E4E7] text-xs text-[#71717A]">
+            <span>
+                Menampilkan <strong class="font-mono text-[#09090B]">{{ $reports->total() }}</strong> laporan
+                @if($search)
+                    untuk kata kunci <strong class="text-[#09090B]">"{{ $search }}"</strong>
+                @endif
+            </span>
         </div>
     </div>
 
     <!-- Table of Reported Reviews -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl border border-[#E4E4E7] overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                <thead class="bg-[#FAFAFA] text-[#71717A] text-[11px] font-semibold uppercase tracking-wider border-b border-[#E4E4E7]">
                     <tr>
-                        <th class="px-6 py-4">Pelapor</th>
-                        <th class="px-6 py-4">Tempat &amp; Pembuat Ulasan</th>
-                        <th class="px-6 py-4">Isi Ulasan yang Dilaporkan</th>
-                        <th class="px-6 py-4">Alasan Pelanggaran</th>
-                        <th class="px-6 py-4">Status</th>
-                        <th class="px-6 py-4 text-right">Tindakan Moderasi</th>
+                        <th class="px-5 py-3.5">Pelapor</th>
+                        <th class="px-5 py-3.5">Tempat &amp; Penulis</th>
+                        <th class="px-5 py-3.5">Isi Ulasan</th>
+                        <th class="px-5 py-3.5">Alasan Pelanggaran</th>
+                        <th class="px-5 py-3.5">Status</th>
+                        <th class="px-5 py-3.5 text-right">Tindakan</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-[#E4E4E7]">
                     @forelse($reports as $report)
-                        <tr class="hover:bg-slate-50/70 transition-colors">
-                            <td class="px-6 py-4">
-                                <div class="font-semibold text-slate-900">{{ $report->reporter->name ?? 'User' }}</div>
-                                <div class="text-xs text-slate-500">{{ $report->reporter->email ?? '-' }}</div>
-                                <div class="text-xs text-slate-400 mt-1">{{ $report->created_at->format('d M Y, H:i') }} WIB</div>
+                        <tr class="hover:bg-[#FAFAFA] transition-colors">
+                            <td class="px-5 py-3.5">
+                                <div class="font-medium text-[#09090B]">{{ $report->reporter->name ?? 'User' }}</div>
+                                <div class="text-xs text-[#71717A]">{{ $report->reporter->email ?? '-' }}</div>
+                                <div class="font-mono text-[11px] text-[#71717A] mt-1">{{ $report->created_at->format('d M Y, H:i') }} WIB</div>
                             </td>
-                            <td class="px-6 py-4">
-                                <div class="font-semibold text-slate-800">{{ $report->review->place->name ?? 'Tempat' }}</div>
-                                <div class="text-xs text-slate-500">Ulasan oleh: <strong class="text-slate-700">{{ $report->review->user->name ?? 'User' }}</strong></div>
+                            <td class="px-5 py-3.5">
+                                <div class="font-medium text-[#09090B]">{{ $report->review->place->name ?? 'Tempat' }}</div>
+                                <div class="text-xs text-[#71717A]">
+                                    Oleh: <strong class="text-[#09090B]">{{ $report->review->user->name ?? 'User' }}</strong>
+                                </div>
                             </td>
-                            <td class="px-6 py-4 max-w-xs">
-                                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-700 italic">
+                            <td class="px-5 py-3.5 max-w-xs">
+                                <div class="p-3 bg-[#FAFAFA] rounded-lg border border-[#E4E4E7] text-xs text-[#52525B] italic">
                                     "{{ $report->review->content ?? '[Ulasan telah dihapus]' }}"
                                 </div>
                                 @if($report->review && $report->review->trashed())
-                                    <span class="inline-block mt-1 text-[11px] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                        Status: Ulasan Telah Di-Take Down
+                                    <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-medium text-red-700 bg-red-50 px-2 py-0.5 rounded-md border border-red-200">
+                                        <i data-lucide="eye-off" class="w-3 h-3"></i>
+                                        Disembunyikan (Takedown)
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 max-w-xs">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200">
+                            <td class="px-5 py-3.5 max-w-xs">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-red-50 text-red-700 border border-red-200">
                                     {{ $report->reason }}
                                 </span>
                                 @if($report->action_taken)
-                                    <p class="text-xs text-slate-500 mt-1.5"><strong class="text-slate-700">Tindakan:</strong> {{ $report->action_taken }}</p>
+                                    <p class="text-xs text-[#71717A] mt-1.5">
+                                        <strong class="text-[#09090B]">Tindakan:</strong> {{ $report->action_taken }}
+                                    </p>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-5 py-3.5 whitespace-nowrap">
                                 @if($report->status === 'pending')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 animate-pulse">
-                                        Pending Action
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                        <i data-lucide="clock" class="w-3 h-3"></i>
+                                        Pending
                                     </span>
                                 @elseif($report->status === 'resolved')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                        Resolved (Takedown)
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                                        Resolved
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]">
+                                        <i data-lucide="x-circle" class="w-3 h-3"></i>
                                         Dismissed
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 text-right">
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                 @if($report->isPending())
-                                    <div class="flex items-center justify-end gap-2">
-                                        <button type="button" 
-                                                @click="activeReportId = {{ $report->id }}; dismissModal = true" 
-                                                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                                    <div class="inline-flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            @click="activeReportId = {{ $report->id }}; dismissModal = true"
+                                            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7] transition-colors"
+                                        >
                                             Abaikan
                                         </button>
                                         @if($report->review && ! $report->review->trashed())
-                                            <button type="button" 
-                                                    @click="activeReviewId = {{ $report->review->id }}; targetPlace = '{{ addslashes($report->review->place->name ?? '') }}'; targetReviewContent = '{{ addslashes($report->review->content ?? '') }}'; takeDownModal = true" 
-                                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">
+                                            <button
+                                                type="button"
+                                                @click="
+                                                    activeReviewId = {{ $report->review->id }};
+                                                    targetPlace = @js($report->review->place->name ?? '');
+                                                    targetReviewContent = @js($report->review->content ?? '');
+                                                    takeDownModal = true;
+                                                "
+                                                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-600 hover:bg-red-700 text-white transition-colors"
+                                            >
                                                 Take Down
                                             </button>
                                         @endif
                                     </div>
                                 @else
-                                    <span class="text-xs text-slate-400">Selesai dimoderasi</span>
+                                    <div class="inline-flex items-center gap-2">
+                                        @if($report->review)
+                                            <a href="{{ route('admin.moderation.show', $report->review) }}"
+                                               class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7] transition-colors">
+                                                Detail Ulasan
+                                            </a>
+                                        @endif
+                                    </div>
                                 @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-12 text-center text-slate-400">
-                                <div class="max-w-sm mx-auto space-y-2">
-                                    <svg class="w-12 h-12 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                    <p class="font-medium text-slate-600">Tidak ada laporan pelanggaran</p>
-                                    <p class="text-xs text-slate-400">Semua laporan dari pengguna dengan status ini telah ditangani.</p>
+                            <td colspan="6" class="px-6 py-14 text-center">
+                                <div class="max-w-sm mx-auto flex flex-col items-center gap-2 text-[#71717A]">
+                                    <div class="w-11 h-11 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center">
+                                        <i data-lucide="shield-check" class="w-5 h-5 text-[#71717A]"></i>
+                                    </div>
+                                    <p class="text-sm font-semibold text-[#09090B]">Tidak ada laporan ditemukan</p>
+                                    <p class="text-xs text-[#71717A]">
+                                        Tidak ada tiket laporan yang cocok dengan filter status atau kata kunci pencarian saat ini.
+                                    </p>
                                 </div>
                             </td>
                         </tr>
@@ -136,41 +203,47 @@
         </div>
 
         @if($reports->hasPages())
-            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50">
+            <div class="px-5 py-3.5 border-t border-[#E4E4E7] bg-[#FAFAFA]">
                 {{ $reports->links() }}
             </div>
         @endif
     </div>
 
     <!-- MODAL 1: TAKE DOWN FROM REPORT -->
-    <div x-show="takeDownModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4"
-         @click.self="takeDownModal = false">
-        <div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+    <div x-show="takeDownModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto bg-[#09090B]/60 backdrop-blur-[2px] flex items-center justify-center p-4" @click.self="takeDownModal = false">
+        <div class="relative bg-white rounded-xl border border-[#E4E4E7] max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-red-50 text-red-700 border border-red-200 flex items-center justify-center shrink-0">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Take Down Ulasan Melanggar?</h3>
-                    <p class="text-xs text-slate-500">Tempat: <span class="font-semibold text-slate-700" x-text="targetPlace"></span></p>
+                    <h3 class="text-sm font-semibold text-[#09090B]">Take Down Ulasan Melanggar?</h3>
+                    <p class="text-xs text-[#52525B] mt-0.5">Tempat: <strong class="text-[#09090B]" x-text="targetPlace"></strong></p>
                 </div>
             </div>
 
-            <p class="text-xs text-slate-600 p-3 bg-slate-50 rounded-xl border border-slate-100 italic" x-text="targetReviewContent"></p>
+            <p class="text-xs text-[#52525B] p-3 bg-[#FAFAFA] rounded-lg border border-[#E4E4E7] italic">"<span x-text="targetReviewContent"></span>"</p>
 
-            <form :action="'/admin/reviews/' + activeReviewId + '/takedown'" method="POST" class="space-y-3">
+            <form :action="'/admin/reviews/' + activeReviewId + '/takedown'" method="POST" @submit="submitting = true" class="space-y-3">
                 @csrf
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Take Down &amp; Catatan Moderasi</label>
-                    <textarea name="reason" rows="3" placeholder="Masukkan alasan take down (contoh: terbukti melanggar aturan komunitas)..."
-                              class="w-full text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 bg-slate-50" required></textarea>
+                    <label class="block text-xs font-medium text-[#09090B] mb-1.5">Alasan Take Down &amp; Catatan Moderasi</label>
+                    <textarea
+                        name="reason"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Masukkan alasan take down (contoh: terbukti melanggar pedoman komunitas)..."
+                        class="w-full text-xs p-3 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:bg-white focus:border-[#B84A27] focus:ring-2 focus:ring-[#B84A27]/15"
+                        required
+                    ></textarea>
                 </div>
-                <div class="flex items-center gap-3 pt-2">
-                    <button type="button" @click="takeDownModal = false" class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl">
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button type="button" @click="takeDownModal = false" class="flex-1 px-4 py-2 bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7] text-xs font-medium rounded-lg">
                         Batal
                     </button>
-                    <button type="submit" class="flex-1 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl shadow-sm">
-                        Ya, Take Down Ulasan
+                    <button type="submit" :disabled="submitting" class="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs font-medium rounded-lg">
+                        <span x-show="!submitting">Ya, Take Down Ulasan</span>
+                        <span x-show="submitting">Memproses...</span>
                     </button>
                 </div>
             </form>
@@ -178,37 +251,41 @@
     </div>
 
     <!-- MODAL 2: DISMISS REPORT -->
-    <div x-show="dismissModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4"
-         @click.self="dismissModal = false">
-        <div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    <div x-show="dismissModal" x-cloak class="fixed inset-0 z-50 overflow-y-auto bg-[#09090B]/60 backdrop-blur-[2px] flex items-center justify-center p-4" @click.self="dismissModal = false">
+        <div class="relative bg-white rounded-xl border border-[#E4E4E7] max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7] flex items-center justify-center shrink-0">
+                    <i data-lucide="x-circle" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Abaikan Laporan Ini?</h3>
-                    <p class="text-xs text-slate-500">Laporan akan ditandai sebagai <strong>Dismissed</strong> tanpa mengubah ulasan.</p>
+                    <h3 class="text-sm font-semibold text-[#09090B]">Abaikan Laporan Ini?</h3>
+                    <p class="text-xs text-[#52525B] mt-0.5">Laporan akan ditandai <strong class="text-[#09090B]">Dismissed</strong> tanpa mengubah ulasan.</p>
                 </div>
             </div>
 
-            <form :action="'/admin/reports/' + activeReportId + '/dismiss'" method="POST" class="space-y-3">
+            <form :action="'/admin/reports/' + activeReportId + '/dismiss'" method="POST" @submit="submitting = true" class="space-y-3">
                 @csrf
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Penolakan Laporan (Opsional)</label>
-                    <input type="text" name="reason" placeholder="Contoh: Ulasan tidak terbukti melanggar aturan..."
-                           class="w-full text-xs p-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
+                    <label class="block text-xs font-medium text-[#09090B] mb-1.5">Alasan Penolakan Laporan (Opsional)</label>
+                    <input
+                        type="text"
+                        name="reason"
+                        maxlength="500"
+                        placeholder="Contoh: Ulasan tidak terbukti melanggar aturan..."
+                        class="w-full text-xs p-3 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:bg-white focus:border-[#B84A27] focus:ring-2 focus:ring-[#B84A27]/15"
+                    >
                 </div>
-                <div class="flex items-center gap-3 pt-2">
-                    <button type="button" @click="dismissModal = false" class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl">
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button type="button" @click="dismissModal = false" class="flex-1 px-4 py-2 bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7] text-xs font-medium rounded-lg">
                         Batal
                     </button>
-                    <button type="submit" class="flex-1 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl shadow-sm">
-                        Ya, Abaikan Laporan
+                    <button type="submit" :disabled="submitting" class="flex-1 px-4 py-2 bg-[#09090B] hover:bg-[#27272A] disabled:opacity-60 text-white text-xs font-medium rounded-lg">
+                        <span x-show="!submitting">Ya, Abaikan Laporan</span>
+                        <span x-show="submitting">Memproses...</span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
-
 </div>
 @endsection
