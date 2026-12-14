@@ -35,22 +35,17 @@ class ModerationService
             'unverified_reviews' => Review::unverified()->count(),
             'hidden_reviews' => Review::onlyTrashed()->count(),
             'total_reviews' => Review::withTrashed()->count(),
-            'recent_pending' => Review::with(['user', 'place', 'receipt'])
-                ->pending()
-                ->latest()
-                ->take(5)
-                ->get(),
-            'recent_reports' => Report::with(['reporter', 'review.place', 'review.user'])
-                ->pending()
-                ->latest()
-                ->take(5)
-                ->get(),
+            'recent_pending' => Review::with(['user', 'place', 'receipt'])->pending()->latest()->take(5)->get(),
+            'recent_reports' => Report::with(['reporter', 'review.place', 'review.user'])->pending()->latest()->take(5)->get(),
+            'top_places' => Place::withCount([
+                'reviews as verified_reviews_count' => fn ($q) => $q->where('status', 'verified'),
+            ])->orderByDesc('avg_rating')->take(5)->get(),
         ];
     }
 
     public function getModerationQueue(string $status, ?string $search = null): LengthAwarePaginator
     {
-        $query = Review::with(['user', 'place', 'receipt'])
+        $query = Review::with(['user', 'place.category', 'receipt', 'criteriaScore', 'verifier'])
             ->withReceipt()
             ->search($search);
 

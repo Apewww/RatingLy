@@ -23,8 +23,11 @@ class ModerationController extends Controller
         $status = (string) $request->query('status', 'pending');
         $search = $request->query('q');
         $reviews = $this->moderationService->getModerationQueue($status, $search);
+        $selectedId = (int) $request->query('selected', 0);
+        $selectedReview = $reviews->getCollection()->firstWhere('id', $selectedId)
+            ?? $reviews->getCollection()->first();
 
-        return view('admin.moderation.index', compact('reviews', 'status', 'search'));
+        return view('admin.moderation.index', compact('reviews', 'status', 'search', 'selectedReview'));
     }
 
     public function reviews(Request $request): View

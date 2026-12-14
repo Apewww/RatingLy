@@ -116,12 +116,12 @@
                         Struk 1.5x
                     </span>
                     <a
-                        href="{{ route('admin.moderation.index') }}"
+                        href="{{ route('admin.places.create') }}"
                         class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] transition-colors"
                     >
-                        <i data-lucide="receipt-text" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Validasi Struk</span>
-                        <span class="sm:hidden">Validasi</span>
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Tambah Tempat</span>
+                        <span class="sm:hidden">Tempat</span>
                     </a>
                 </div>
             </header>
