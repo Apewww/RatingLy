@@ -20,6 +20,8 @@ class ModerationService
         return [
             'pending_reviews' => Review::pending()->count(),
             'pending_reports' => Report::pending()->count(),
+            'total_places' => Place::count(),
+            'total_reviews' => Review::withTrashed()->count(),
         ];
     }
 

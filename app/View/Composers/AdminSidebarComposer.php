@@ -18,6 +18,8 @@ class AdminSidebarComposer
         $view->with([
             'sidebarPendingReviewsCount' => $counts['pending_reviews'],
             'sidebarPendingReportsCount' => $counts['pending_reports'],
+            'sidebarTotalPlacesCount' => $counts['total_places'],
+            'sidebarTotalReviewsCount' => $counts['total_reviews'],
         ]);
     }
 }
