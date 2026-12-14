@@ -9,6 +9,7 @@ use App\Models\Place;
 use App\Models\Review;
 use App\Services\RatingCalculationService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ReviewController extends Controller
@@ -17,16 +18,19 @@ class ReviewController extends Controller
         protected RatingCalculationService $ratingService
     ) {}
 
-    public function index(Place $place): View
+    public function index(Request $request, Place $place): View
     {
         $place->load('category');
-        $reviews = $place->reviews()
-            ->with(['user', 'criteriaScore', 'media'])
-            ->withCount('upvotes')
-            ->latest()
-            ->get();
+        $activeStatus = (string) $request->query('status', 'all');
+        $activeSort = (string) $request->query('sort', 'latest');
+        $reviews = $this->ratingService->listPlaceReviews(
+            $place,
+            ['status' => $activeStatus, 'sort' => $activeSort],
+            auth()->id()
+        );
+        $summary = $this->ratingService->summarizePlaceScores($place);
 
-        return view('reviews.index', compact('place', 'reviews'));
+        return view('reviews.index', compact('place', 'reviews', 'summary', 'activeStatus', 'activeSort'));
     }
 
     public function create(Place $place): View
@@ -58,10 +62,13 @@ class ReviewController extends Controller
 
     public function update(UpdateReviewRequest $request, Review $review): RedirectResponse
     {
-        $this->ratingService->updateReview($review, $request->validated());
+        $wasVerified = $review->isVerified();
+        $updated = $this->ratingService->updateReview($review, $request->validated());
+        $message = $wasVerified
+            ? 'Ulasan diperbarui dan status verifikasi direset untuk tinjauan ulang Admin.'
+            : 'Ulasan berhasil diperbarui dan skor tempat dihitung ulang.';
 
-        return redirect()->route('places.reviews.index', $review->place_id)
-            ->with('success', 'Ulasan berhasil diperbarui dan skor tempat dihitung ulang.');
+        return redirect()->route('places.reviews.index', $updated->place_id)->with('success', $message);
     }
 
     public function destroy(Review $review): RedirectResponse
