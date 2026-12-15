@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\PlaceDetailController;
 use App\Models\Category;
 use App\Models\MultiCriteriaScore;
 use App\Models\Place;
@@ -17,7 +18,9 @@ class PlaceModuleTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $member;
+
     protected Category $category;
 
     protected function setUp(): void
@@ -181,5 +184,220 @@ class PlaceModuleTest extends TestCase
             'user_id' => $this->member->id,
             'place_id' => $place->id,
         ]);
+    }
+
+    public function test_non_admin_cannot_access_admin_place_management(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Place Guard',
+            'slug' => 'place-guard',
+            'address' => 'Jl. Guard',
+            'city' => 'Cimahi',
+        ]);
+
+        $this->actingAs($this->member)->get('/admin/places')->assertStatus(403);
+        $this->actingAs($this->member)->post('/admin/places', [])->assertStatus(403);
+        $this->actingAs($this->member)->put("/admin/places/{$place->id}", [])->assertStatus(403);
+        $this->actingAs($this->member)->delete("/admin/places/{$place->id}")->assertStatus(403);
+    }
+
+    public function test_admin_can_update_place_replace_cover_and_remove_gallery_photos(): void
+    {
+        $oldCover = UploadedFile::fake()->create('old-cover.jpg', 100, 'image/jpeg')->store('places/covers', 'public');
+        $keepGallery = UploadedFile::fake()->create('keep.jpg', 100, 'image/jpeg')->store('places/gallery', 'public');
+        $removeGallery = UploadedFile::fake()->create('remove.jpg', 100, 'image/jpeg')->store('places/gallery', 'public');
+
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kopi Lama',
+            'slug' => 'kopi-lama',
+            'address' => 'Jl. Lama No. 1',
+            'city' => 'Bandung',
+            'price_range' => 'Rp 15.000 - 30.000',
+            'cover_image' => $oldCover,
+            'gallery' => [$keepGallery, $removeGallery],
+        ]);
+
+        $response = $this->actingAs($this->admin)->put("/admin/places/{$place->id}", [
+            'category_id' => $this->category->id,
+            'name' => 'Kopi Diperbarui',
+            'address' => 'Jl. Baru No. 2',
+            'city' => 'Cimahi',
+            'description' => 'Sudah direnovasi.',
+            'latitude' => '-6.885000',
+            'longitude' => '107.535000',
+            'price_range' => 'Rp 25.000 - 50.000',
+            'operational_hours' => '09.00 - 23.00 WIB',
+            'phone' => '081111222333',
+            'facilities' => ['Wi-Fi Cepat', 'AC'],
+            'cover_image' => UploadedFile::fake()->create('new-cover.webp', 120, 'image/webp'),
+            'remove_gallery' => [$removeGallery],
+            'gallery' => [
+                UploadedFile::fake()->create('added-gallery.png', 120, 'image/png'),
+            ],
+        ]);
+
+        $response->assertRedirect('/admin/places');
+
+        $place->refresh();
+        $this->assertEquals('Kopi Diperbarui', $place->name);
+        $this->assertEquals('09.00 - 23.00 WIB', $place->operational_hours);
+        $this->assertEquals(['Wi-Fi Cepat', 'AC'], $place->facilities);
+        $this->assertNotEquals($oldCover, $place->cover_image);
+        Storage::disk('public')->assertMissing($oldCover);
+        Storage::disk('public')->assertMissing($removeGallery);
+        Storage::disk('public')->assertExists($place->cover_image);
+        Storage::disk('public')->assertExists($keepGallery);
+        $this->assertCount(2, $place->gallery);
+        $this->assertContains($keepGallery, $place->gallery);
+    }
+
+    public function test_admin_can_delete_place_and_clean_stored_images(): void
+    {
+        $cover = UploadedFile::fake()->create('cover.jpg', 100, 'image/jpeg')->store('places/covers', 'public');
+        $gallery = UploadedFile::fake()->create('gallery.jpg', 100, 'image/jpeg')->store('places/gallery', 'public');
+
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Tempat Dihapus',
+            'slug' => 'tempat-dihapus',
+            'address' => 'Jl. Hapus No. 9',
+            'city' => 'Bandung',
+            'cover_image' => $cover,
+            'gallery' => [$gallery],
+        ]);
+
+        $this->actingAs($this->admin)
+            ->delete("/admin/places/{$place->id}")
+            ->assertRedirect('/admin/places');
+
+        $this->assertDatabaseMissing('places', ['id' => $place->id]);
+        Storage::disk('public')->assertMissing($cover);
+        Storage::disk('public')->assertMissing($gallery);
+    }
+
+    public function test_place_detail_excludes_pending_reviews_from_weighted_criteria_summary(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Detail Weighted Place',
+            'slug' => 'detail-weighted-place',
+            'address' => 'Jl. Detail No. 7',
+            'city' => 'Bandung',
+            'facilities' => ['Wi-Fi Cepat'],
+            'avg_rating' => 5.00,
+            'avg_total_score' => 5.00,
+            'total_reviews' => 1,
+        ]);
+
+        $verified = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $place->id,
+            'content' => 'Sempurna.',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $verified->id,
+            'taste_score' => 5.0,
+            'ambience_score' => 5.0,
+            'wifi_socket_score' => 5.0,
+            'price_value_score' => 5.0,
+        ]);
+
+        $pendingAuthor = User::create([
+            'name' => 'Pending User',
+            'email' => 'pending-user@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+        $pending = Review::create([
+            'user_id' => $pendingAuthor->id,
+            'place_id' => $place->id,
+            'content' => 'Masih pending.',
+            'overall_rating' => 1.0,
+            'status' => 'pending',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $pending->id,
+            'taste_score' => 1.0,
+            'ambience_score' => 1.0,
+            'wifi_socket_score' => 1.0,
+            'price_value_score' => 1.0,
+        ]);
+
+        $response = $this->get("/places/{$place->id}")->assertOk();
+        $this->assertEquals(1, $response->viewData('totalReviews'));
+        $this->assertEquals(100, $response->viewData('verifiedPercentage'));
+        $this->assertEquals(5.0, $response->viewData('criteriaAverages')['taste']);
+    }
+
+    public function test_place_detail_route_uses_place_detail_controller_and_filters_reviews(): void
+    {
+        $route = app('router')->getRoutes()->getByName('places.show');
+        $this->assertNotNull($route);
+        $this->assertEquals(PlaceDetailController::class, $route->getControllerClass());
+
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kafe Remaster UI',
+            'slug' => 'kafe-remaster-ui',
+            'address' => 'Jl. Remaster No. 3',
+            'city' => 'Bandung',
+        ]);
+
+        Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $place->id,
+            'content' => 'Ulasan verified remaster.',
+            'overall_rating' => 4.5,
+            'status' => 'verified',
+        ]);
+
+        $other = User::create([
+            'name' => 'Other User',
+            'email' => 'other@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+        Review::create([
+            'user_id' => $other->id,
+            'place_id' => $place->id,
+            'content' => 'Ulasan pending tersembunyi dari filter verified.',
+            'overall_rating' => 2.0,
+            'status' => 'pending',
+        ]);
+
+        $this->get("/places/{$place->id}?status=verified")
+            ->assertOk()
+            ->assertSee('Kafe Remaster UI')
+            ->assertSee('Ulasan verified remaster.')
+            ->assertDontSee('Ulasan pending tersembunyi dari filter verified.')
+            ->assertDontSee('★');
+    }
+
+    public function test_admin_places_views_render_and_reject_invalid_cover_upload(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Spot Kelola Admin',
+            'slug' => 'spot-kelola-admin',
+            'address' => 'Jl. Admin No. 5',
+            'city' => 'Cimahi',
+        ]);
+
+        $this->actingAs($this->admin)->get('/admin/places')->assertOk()->assertSee('Spot Kelola Admin');
+        $this->actingAs($this->admin)->get('/admin/places/create')->assertOk();
+        $this->actingAs($this->admin)->get("/admin/places/{$place->id}/edit")->assertOk()->assertSee('Spot Kelola Admin');
+
+        $this->actingAs($this->admin)->post('/admin/places', [
+            'category_id' => $this->category->id,
+            'name' => 'Tempat Invalid File',
+            'address' => 'Jl. Test',
+            'city' => 'Bandung',
+            'price_range' => 'Rp 20.000 - 40.000',
+            'cover_image' => UploadedFile::fake()->create('doc.pdf', 100, 'application/pdf'),
+        ])->assertSessionHasErrors('cover_image');
     }
 }

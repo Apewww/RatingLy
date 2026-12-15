@@ -9,6 +9,7 @@ use App\Http\Controllers\Member\BookmarkController;
 use App\Http\Controllers\Member\ProfileController;
 use App\Http\Controllers\Member\ReviewInteractionController;
 use App\Http\Controllers\PlaceController;
+use App\Http\Controllers\PlaceDetailController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PlaceController::class, 'home'])->name('home');
 Route::get('/places', [PlaceController::class, 'index'])->name('places.index');
 Route::get('/places/filter', [PlaceController::class, 'index'])->name('places.filter');
-Route::get('/places/{place}', [PlaceController::class, 'show'])->name('places.show');
+Route::get('/places/{place}', [PlaceDetailController::class, 'show'])->name('places.show');
 
 // ==== Modul 1: Autentikasi (Orang 5) ====
 Route::middleware('guest')->group(function () {
