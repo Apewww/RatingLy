@@ -1,28 +1,40 @@
 # RatingLy - Platform Review & Rating
 
-Tugas Besar Mata Kuliah **Industri Perangkat Lunak (IPL)** / **Rekayasa Perangkat Lunak**  
+Tugas Besar Mata Kuliah **Implementasi Perangkat Lunak (IPL)**  
 Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Jenderal Achmad Yani (Unjani)
 
 ---
 
-## 👥 Anggota Kelompok
-1. **Apew** ([@Apewww](https://github.com/Apewww))
-2. **pepvri** ([@pepvri](https://github.com/pepvri))
+## Anggota Kelompok 5
+1. **Rafly Anggara Putra** ([@Apewww](https://github.com/Apewww)) — Pemilik Repo
+2. **Febrian Firmansyah** ([@pepvri](https://github.com/pepvri))
 3. **Reqi Fauzan** ([@ReqiFauzan](https://github.com/ReqiFauzan))
-4. **Diden Diki Gustiar** ([@DidenDikiGustiar](https://github.com/DidenDikiGustiar))
-5. **Ridwan** ([@Ridwan3333](https://github.com/Ridwan3333))
+4. **Diden Diki Gustiar** ([@heauriee6367-spec](https://github.com/heauriee6367-spec))
+5. **Muhammad Ridwan Fauzi** ([@Ridwan3333](https://github.com/Ridwan3333))
 
 ---
 
-## 🚀 Persyaratan Sistem & Tech Stack
-- **Framework**: Laravel 11.x (PHP ^8.2)
-- **Database**: MySQL / MariaDB / SQLite
-- **Node.js & NPM**: ^18.x / ^20.x
-- **Dependency Manager**: Composer
+## Peta Dokumentasi (Single Source of Truth)
+
+Setiap dokumen memiliki peran terpisah agar tidak tumpang tindih:
+
+| Dokumen | Isi & Tanggung Jawab |
+| :--- | :--- |
+| [**PRD.md**](./PRD.md) | Spesifikasi produk, pembagian tugas Orang 1–5, kontrak fungsi beku (kelas/route/rumus), skema DB, dan matriks kepemilikan file |
+| [**AGENTS.md**](./AGENTS.md) | Kaidah arsitektur Laravel 11, batas Clean Code, keamanan, UI Anti-Slop, standar test, dan aturan *shared files* untuk semua AI Agent |
+| [**WORKFLOW.md**](./WORKFLOW.md) | Alur Git, penamaan branch (`feat/modul-{n}-{fitur}`), Conventional Commits, langkah verifikasi lokal, dan checklist Pull Request |
+| [**.cursorrules**](./.cursorrules) | Ringkasan cepat aturan untuk Cursor AI (merujuk penuh ke `AGENTS.md`) |
 
 ---
 
-## 🛠️ Langkah Menjalankan Project (Local Setup)
+## Persyaratan Sistem & Tech Stack
+- **Backend:** PHP 8.3 (kompatibel ^8.2), Laravel 11.x
+- **Database:** MariaDB 10.11 / MySQL / SQLite
+- **Frontend:** Blade + Tailwind CSS + Alpine.js + Vite (Node.js ^18 / ^20)
+
+---
+
+## Langkah Menjalankan Project (Local Setup)
 
 1. **Clone Repository**
    ```bash
@@ -30,42 +42,29 @@ Program Studi Teknik Informatika, Fakultas Sains dan Informatika, Universitas Je
    cd RatingLy
    ```
 
-2. **Install PHP Dependencies**
+2. **Install Dependencies**
    ```bash
    composer install
+   npm ci && npm run build
    ```
 
-3. **Install JavaScript Dependencies**
-   ```bash
-   npm install && npm run build
-   # atau untuk mode development:
-   # npm run dev
-   ```
-
-4. **Konfigurasi Environment**
+3. **Konfigurasi Environment**
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
-   *Sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) pada file `.env`.*
+   Sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) pada file `.env`.
 
-5. **Jalankan Database Migration & Seeder**
+4. **Jalankan Migrasi, Seeder & Storage Link**
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
+   php artisan storage:link
    ```
+   Seeder otomatis mengisi akun demo (`admin@ratingly.com` dan `budi@gmail.com` dengan kata sandi `password`), 4 file SVG sampel bukti struk/tempat di disk `public`, serta **100 data restoran Indonesia** (`restoran_indonesia_100.json`) lengkap dengan thumbnail lokal di `public/images/places/`.
 
-6. **Jalankan Development Server**
+5. **Jalankan Development Server**
    ```bash
    php artisan serve
+   # Opsional untuk hot-reload frontend: npm run dev
    ```
-   Aplikasi dapat diakses melalui browser di `http://127.0.0.1:8000`.
-
----
-
-## 📌 Standar Pengembangan Kelompok & AI Agentic
-- Proyek ini menggunakan standar **Clean Code & Service Layer Pattern** di Laravel 11.
-- Panduan lengkap alur kerja Git & branching tim tersedia di [**WORKFLOW.md**](./WORKFLOW.md).
-- Panduan arsitektur dan instruksi untuk AI coding tools (Antigravity, Cursor, Claude Code, dll) tersedia di [**AGENTS.md**](./AGENTS.md) dan [**.cursorrules**](./.cursorrules).
-- Gunakan format branching yang rapi (`feat/modul-{nomor}-{nama-fitur}`).
-- Buat Pull Request (PR) ke branch `development` sebelum digabungkan ke `main`.
-- Gunakan konvensi penamaan commit yang deskriptif (*Conventional Commits*).
+   Akses di `http://127.0.0.1:8000` (deploy live: [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)). Tersedia tombol **Akses Demo Cepat** (Member & Admin) di halaman `/login`.

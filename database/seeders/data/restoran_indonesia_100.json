@@ -1,0 +1,3508 @@
+{
+  "sumber": "Google Maps (13 Kota di Indonesia)",
+  "tanggal_ekstraksi": "2026-12-15",
+  "jumlah_restoran": 100,
+  "total_menu_makanan": 300,
+  "cakupan_kota": [
+    "Cimahi",
+    "Bandung",
+    "Jakarta Selatan",
+    "Jakarta Pusat",
+    "Yogyakarta",
+    "Surabaya",
+    "Semarang",
+    "Denpasar / Bali",
+    "Malang",
+    "Medan",
+    "Makassar",
+    "Solo / Surakarta",
+    "Bogor"
+  ],
+  "catatan_gambar": "Seluruh 100 thumbnail restoran diambil langsung dari foto hero Google Maps (public/images/places/thumb-XXX) beserta koordinat GPS akurat, dan foto menu lokal berada di public/images/places/.",
+  "restoran": [
+    {
+      "id": 1,
+      "kota": "Cimahi",
+      "nama_restoran": "Teras Ciseupan Cimahi",
+      "url_google_maps": "https://maps.google.com/maps?cid=3322099410789309070",
+      "foto_thumbnail": "images/places/thumb-001.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Ayam Daun Melinjo",
+          "gambar_makanan": "images/places/place-01.jpg"
+        },
+        {
+          "nama": "Tahu Cabe Garam",
+          "gambar_makanan": "images/places/place-01.jpg"
+        },
+        {
+          "nama": "Buntut Bakar",
+          "gambar_makanan": "images/places/place-02.jpg"
+        }
+      ],
+      "deskripsi": "Resto plus glamping dan playground indoor - outdoor",
+      "detail_google_maps": {
+        "alamat": "Pancanaka Hill, Jalan Sanghyang, RW.07, Cibeber, Kec. Cimahi Sel., Kota Cimahi, Jawa Barat 40531",
+        "rating": 4.6,
+        "jumlah_ulasan": 1590,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0821-1726-1054",
+        "jam_buka": [
+          "Senin: 08.00–21.00",
+          "Selasa: 08.00–21.00",
+          "Rabu: 08.00–21.00",
+          "Kamis: 08.00–21.00",
+          "Jumat: 08.00–21.00",
+          "Sabtu: 09.00–21.00",
+          "Minggu: 09.00–21.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makan di tempat",
+          "Area outdoor",
+          "Bawa pulang",
+          "Menerima reservasi",
+          "Live music",
+          "Rooftop seating",
+          "Ruang makan privat",
+          "Menu anak & kursi tinggi",
+          "Parkir gratis dan berbayar",
+          "Pembayaran kartu kredit, debit, dan NFC"
+        ]
+      },
+      "latitude": -6.8923562,
+      "longitude": 107.5165039
+    },
+    {
+      "id": 2,
+      "kota": "Cimahi",
+      "nama_restoran": "Space 56",
+      "url_google_maps": "https://maps.google.com/maps?cid=13999613502201038749",
+      "foto_thumbnail": "images/places/thumb-002.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Mie Bangladesh",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Chicken Katsu Curry",
+          "gambar_makanan": "images/places/place-05.jpg"
+        },
+        {
+          "nama": "Mie Singapore",
+          "gambar_makanan": "images/places/place-02.jpg"
+        }
+      ],
+      "deskripsi": "Space 56 adalah restoran pusat jajan yang terletak di Jl Pondok Dustira No 214 Cimahi Tengah, Jawa Barat. Restoran ini memiliki konsep sebagai tempat nongkrong yang menyajikan berbagai jenis makanan dan minuman dengan harga yang terjangkau. Ketika Anda masuk ke dalam restoran, Anda akan disambut dengan suasana yang nyaman dan hangat. Desain interior ruangan restoran yang modern dengan dinding bata dan meja kayu memberikan nuansa yang menyenangkan dan santai. Restoran ini juga dilengkapi dengan fasilitas yang lengkap untuk memaksimalkan kenyamanan pengunjungnya. Seperti adanya area smoking, WiFi gratis, colokan listrik, serta area parkir yang luas. Space 56 adalah tempat yang cocok untuk nongkrong bersama kerabat",
+      "detail_google_maps": {
+        "alamat": "Jl. Pd. Dustira No.214, Padasuka, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40526",
+        "rating": 4.9,
+        "jumlah_ulasan": 919,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": null,
+        "jam_buka": [
+          "Senin: 10.00–03.00",
+          "Selasa: 10.00–03.00",
+          "Rabu: 10.00–03.00",
+          "Kamis: 10.00–03.00",
+          "Jumat: 10.00–03.00",
+          "Sabtu: 10.00–03.00",
+          "Minggu: 10.00–03.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan halal",
+          "Makan di tempat",
+          "Area outdoor",
+          "Pesan antar",
+          "Bawa pulang",
+          "Wi-Fi gratis",
+          "Live music",
+          "Toilet akses kursi roda",
+          "Menu anak & kursi tinggi",
+          "Parkir gratis luas",
+          "Pembayaran kartu kredit, debit, dan NFC"
+        ]
+      },
+      "latitude": -6.8745314,
+      "longitude": 107.5224
+    },
+    {
+      "id": 3,
+      "kota": "Cimahi",
+      "nama_restoran": "dK resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=7821152675163383105",
+      "foto_thumbnail": "images/places/thumb-003.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sup Iga Konro Bakar",
+          "gambar_makanan": "images/places/place-07.jpg"
+        },
+        {
+          "nama": "Nasi Timbel Komplit Ayam Bakar",
+          "gambar_makanan": "images/places/place-03.webp"
+        },
+        {
+          "nama": "Steak Chicken",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": "Berdiri sejak 1998, dK resto—sebelumnya dikenal sebagai RM. dapur Kraton—merupakan restoran keluarga di Cimahi yang menyajikan beragam hidangan Indonesia, Asia, dan Barat. Berawal dari Bakso Malang dan Nasi Timbel Ayam, dK resto kini menawarkan berbagai menu favorit, termasuk olahan ayam, iga, steak, nasi timbel, serta pilihan makanan dan minuman lainnya. Dengan semangat “Kraton’s Taste, Kraton’s Service”, kami menghadirkan cita rasa yang terjaga dan pelayanan hangat untuk makan bersama keluarga, pertemuan, nasi kotak, tumpeng, serta kebutuhan katering.",
+      "detail_google_maps": {
+        "alamat": "Komplek Pondok Mas Indah, Jl. Pd. Mas Raya No.42, Leuwigajah, Kec. Cimahi Sel., Kota Cimahi, Jawa Barat 40532",
+        "rating": 4.4,
+        "jumlah_ulasan": 2786,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0878-2583-1501",
+        "jam_buka": [
+          "Senin: 09.00–21.00",
+          "Selasa: 09.00–21.00",
+          "Rabu: 09.00–21.00",
+          "Kamis: 09.00–21.00",
+          "Jumat: 09.00–21.00",
+          "Sabtu: 09.00–21.30",
+          "Minggu: 09.00–21.30"
+        ],
+        "layanan_dan_fasilitas": [
+          "Akses kursi roda (pintu masuk, parkir, tempat duduk)",
+          "Makan di tempat",
+          "Area outdoor",
+          "Pesan antar & tanpa kontak",
+          "Bawa pulang",
+          "Katering",
+          "Live music",
+          "Menerima reservasi",
+          "Menu anak",
+          "Pembayaran kartu kredit, debit, dan NFC"
+        ]
+      },
+      "latitude": -6.8969699,
+      "longitude": 107.5348635
+    },
+    {
+      "id": 4,
+      "kota": "Cimahi",
+      "nama_restoran": "Gedong55 MasakanSundaBaheula",
+      "url_google_maps": "https://maps.google.com/maps?cid=6296790090189924234",
+      "foto_thumbnail": "images/places/thumb-004.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Bakar",
+          "gambar_makanan": "images/places/place-10.jpg"
+        },
+        {
+          "nama": "Ayam Goreng Serundeng",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Cobek Ikan Nila",
+          "gambar_makanan": "images/places/place-11.jpg"
+        }
+      ],
+      "deskripsi": "Gedong55 adalah sebuah rumah makan yang menawarkan masakan Sunda baheula dalam suasana yang kental dengan arsitektur Belanda klasik dan dekorasi yang dipenuhi dengan nuansa budaya Sunda. Dengan hidangan autentik dan atmosfer yang hangat, Gedong55 mengajak para pelanggan untuk merasakan kelezatan serta kehangatan tradisi Sunda.",
+      "detail_google_maps": {
+        "alamat": "4G6M+5XJ, Jl. Jend. Sudirman No.55, Baros, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40521",
+        "rating": 4.4,
+        "jumlah_ulasan": 548,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0821-2991-6547",
+        "jam_buka": [
+          "Senin: 10.00–22.00",
+          "Selasa: 10.00–22.00",
+          "Rabu: 10.00–22.00",
+          "Kamis: 10.00–22.00",
+          "Jumat: 10.00–22.00",
+          "Sabtu: 10.00–22.00",
+          "Minggu: 10.00–22.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan khusus halal",
+          "Pilihan menu vegan & vegetarian",
+          "Makan di tempat",
+          "Area outdoor",
+          "Drive-through",
+          "Pesan antar & tanpa kontak",
+          "Bawa pulang",
+          "Katering",
+          "Ruang makan privat",
+          "Menerima reservasi",
+          "Parkir berbayar luas"
+        ]
+      },
+      "latitude": -6.8892545,
+      "longitude": 107.5349318
+    },
+    {
+      "id": 5,
+      "kota": "Cimahi",
+      "nama_restoran": "Emados - Cimahi",
+      "url_google_maps": "https://maps.google.com/maps?cid=12735760064905856030",
+      "foto_thumbnail": "images/places/thumb-005.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Paket Ayam Panggang Nasi Mandhi",
+          "gambar_makanan": "images/places/place-13.jpg"
+        },
+        {
+          "nama": "Sultan Mix",
+          "gambar_makanan": "images/places/place-12.jpg"
+        },
+        {
+          "nama": "Cheese Kunafa",
+          "gambar_makanan": "images/places/place-14.png"
+        }
+      ],
+      "deskripsi": "PT Emados Kebab Indonesia, with brand \"Emado's\" is a restaurant brand specializing in Arabian and Middle Eastern cuisine, presenting authentic Middle Eastern flavors inspired by authentic Palestinian recipes. Emados, founded by Chef Emad, is renowned for its distinctive dishes like shawarma, roasted chicken, nasi mandhi, and a diverse range of Middle Eastern foods. Emado's, a restaurant that is both modern and family-friendly, offers dine-in, takeout, online delivery, catering, and a food truck for different events like corporate events, gatherings, and private parties.Our commitment to providing a culinary experience that is both delicious and full of stories and togetherness is a testament to the spirit of 'Stick Together with Emado's'.",
+      "detail_google_maps": {
+        "alamat": "Near Polres Cimahi, Jl. Raya Cibabat No.52, Cibabat, Cimahi Tengah, Cimahi City, West Java 40522",
+        "rating": 4.7,
+        "jumlah_ulasan": 1249,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0878-0100-1053",
+        "jam_buka": [
+          "Senin: 09.00–22.00",
+          "Selasa: 09.00–22.00",
+          "Rabu: 09.00–22.00",
+          "Kamis: 09.00–22.00",
+          "Jumat: 09.00–22.00",
+          "Sabtu: 09.00–22.00",
+          "Minggu: 09.00–22.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan khusus halal",
+          "Makan di tempat",
+          "Pesan antar & tanpa kontak",
+          "Bawa pulang",
+          "Katering",
+          "Menerima reservasi",
+          "Menu anak",
+          "Parkir gratis dan berbayar",
+          "Pembayaran kartu kredit, debit, dan NFC"
+        ]
+      },
+      "latitude": -6.8845071,
+      "longitude": 107.5534251
+    },
+    {
+      "id": 6,
+      "kota": "Cimahi",
+      "nama_restoran": "Saung Otoy Seafood",
+      "url_google_maps": "https://maps.google.com/maps?cid=13137476498590595311",
+      "foto_thumbnail": "images/places/thumb-006.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Etong Ayam-Ayam",
+          "gambar_makanan": "images/places/place-15.jpg"
+        },
+        {
+          "nama": "Kakap Merah",
+          "gambar_makanan": "images/places/place-05.jpg"
+        },
+        {
+          "nama": "Cah Kangkung",
+          "gambar_makanan": "images/places/place-16.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. HMS Mintareja Sarjana Hukum, Baros, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40521",
+        "rating": 4.9,
+        "jumlah_ulasan": 1146,
+        "kisaran_harga": "Rp25.000–Rp125.000",
+        "nomor_telepon": "0812-2225-2270",
+        "jam_buka": [
+          "Senin: 17.00–23.00",
+          "Selasa: 17.00–23.00",
+          "Rabu: 17.00–23.00",
+          "Kamis: 17.00–23.00",
+          "Jumat: 17.00–23.00",
+          "Sabtu: 17.00–23.00",
+          "Minggu: 17.00–23.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan khusus halal",
+          "Makan di tempat",
+          "Area outdoor",
+          "Pesan antar",
+          "Bawa pulang",
+          "Menerima reservasi (disarankan/diperlukan)",
+          "Pembayaran NFC",
+          "Parkir berbayar"
+        ]
+      },
+      "latitude": -6.8927225,
+      "longitude": 107.5396814
+    },
+    {
+      "id": 7,
+      "kota": "Cimahi",
+      "nama_restoran": "Warung Steak Bang Jago Cimahi",
+      "url_google_maps": "https://maps.google.com/maps?cid=1234684731310407451",
+      "foto_thumbnail": "images/places/thumb-007.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Combo Sirloin Tenderloin",
+          "gambar_makanan": "images/places/place-17.jpg"
+        },
+        {
+          "nama": "Tenderloin Steak",
+          "gambar_makanan": "images/places/place-18.jpg"
+        },
+        {
+          "nama": "Kentang Goreng",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Warung Steak Bang Jago menawarkan berbagai varian steak dan pasta dan membebaskan pelanggan untuk memilih jenis karbohidrat dan saus dengan harga yang cukup terjangkau.",
+      "detail_google_maps": {
+        "alamat": "Jl. Lurah No.1, Karangmekar, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40523",
+        "rating": 4.7,
+        "jumlah_ulasan": 182,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0811-2246-677",
+        "jam_buka": [
+          "Senin: 11.30–21.00",
+          "Selasa: 11.30–21.00",
+          "Rabu: 11.30–21.00",
+          "Kamis: 11.30–21.00",
+          "Jumat: 12.30–21.00",
+          "Sabtu: 11.30–21.00",
+          "Minggu: 11.30–21.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan khusus halal",
+          "Makan di tempat",
+          "Area outdoor",
+          "Bawa pulang",
+          "Menu anak & kursi tinggi",
+          "Pembayaran kartu debit",
+          "Parkir berbayar"
+        ]
+      },
+      "latitude": -6.8783561,
+      "longitude": 107.5441615
+    },
+    {
+      "id": 8,
+      "kota": "Cimahi",
+      "nama_restoran": "Ramen Yuk! - Cimahi",
+      "url_google_maps": "https://maps.google.com/maps?cid=6950879388986778624",
+      "foto_thumbnail": "images/places/thumb-008.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ramen Soto Koya",
+          "gambar_makanan": "images/places/place-21.jpg"
+        },
+        {
+          "nama": "Odeng Tempura",
+          "gambar_makanan": "images/places/place-22.png"
+        },
+        {
+          "nama": "Mie Goreng Cakalang Asap",
+          "gambar_makanan": "images/places/place-23.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Jend H. Amir Machmud No.134, Cibabat, Kec. Cimahi Utara, Kota Cimahi, Jawa Barat 40523",
+        "rating": 4.8,
+        "jumlah_ulasan": 1738,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": null,
+        "jam_buka": [
+          "Senin: 10.00–22.00",
+          "Selasa: 10.00–22.00",
+          "Rabu: 10.00–22.00",
+          "Kamis: 10.00–22.00",
+          "Jumat: 10.00–22.00",
+          "Sabtu: 10.00–22.00",
+          "Minggu: 10.00–22.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makan di tempat",
+          "Pesan antar",
+          "Tersedia kopi",
+          "Parkir berbayar"
+        ]
+      },
+      "latitude": -6.8804245,
+      "longitude": 107.5509537
+    },
+    {
+      "id": 9,
+      "kota": "Cimahi",
+      "nama_restoran": "Jalaseafood by Golden Monkey - Cimahi",
+      "url_google_maps": "https://maps.google.com/maps?cid=11373185978722677995",
+      "foto_thumbnail": "images/places/thumb-009.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Jala Udang / Cumi Spesial",
+          "gambar_makanan": "images/places/place-24.jpg"
+        },
+        {
+          "nama": "Tumis Kangkung",
+          "gambar_makanan": "images/places/place-16.jpg"
+        },
+        {
+          "nama": "Mie Urai",
+          "gambar_makanan": "images/places/place-06.jpg"
+        }
+      ],
+      "deskripsi": "SEAFOOD VIRAL BANDUNG",
+      "detail_google_maps": {
+        "alamat": "Jl. Sangkuriang No.2B, Padasuka, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40526",
+        "rating": 4.8,
+        "jumlah_ulasan": 739,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0813-2277-2071",
+        "jam_buka": [
+          "Senin: 12.00–23.00",
+          "Selasa: 12.00–23.00",
+          "Rabu: 12.00–23.00",
+          "Kamis: 12.00–23.00",
+          "Jumat: 12.00–23.00",
+          "Sabtu: 12.00–23.00",
+          "Minggu: 12.00–23.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makanan khusus halal",
+          "Makan di tempat",
+          "Pesan antar",
+          "Bawa pulang",
+          "Menerima reservasi",
+          "Pembayaran kartu debit dan NFC",
+          "Parkir gratis dan berbayar"
+        ]
+      },
+      "latitude": -6.8691269,
+      "longitude": 107.5351182
+    },
+    {
+      "id": 10,
+      "kota": "Cimahi",
+      "nama_restoran": "Kuluban - Cimahi Baros",
+      "url_google_maps": "https://maps.google.com/maps?cid=15025327809703447749",
+      "foto_thumbnail": "images/places/thumb-010.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Pecel Madiun",
+          "gambar_makanan": "images/places/place-26.jpg"
+        },
+        {
+          "nama": "Nasi Tempong Banyuwangi",
+          "gambar_makanan": "images/places/place-27.jpg"
+        },
+        {
+          "nama": "Rawon",
+          "gambar_makanan": "images/places/place-28.jpg"
+        }
+      ],
+      "deskripsi": "Menyediakan nasi pecel Madiun dan nasi tempong Banyuwangi",
+      "detail_google_maps": {
+        "alamat": "Jl. Pd. Mas Raya No.30, Baros, Kec. Cimahi Sel., Kota Cimahi, Jawa Barat 40531",
+        "rating": 4.8,
+        "jumlah_ulasan": 276,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0811-2018-809",
+        "jam_buka": [
+          "Senin: 07.30–19.30",
+          "Selasa: 07.30–19.30",
+          "Rabu: 07.30–19.30",
+          "Kamis: 07.30–19.30",
+          "Jumat: 07.30–19.30",
+          "Sabtu: 07.30–19.30",
+          "Minggu: 10.00–19.00"
+        ],
+        "layanan_dan_fasilitas": [
+          "Makan di tempat",
+          "Pesan antar & tanpa kontak",
+          "Bawa pulang",
+          "Menerima reservasi",
+          "Menu anak",
+          "Parkir gratis dan berbayar",
+          "Pembayaran kartu kredit, debit, dan NFC"
+        ]
+      },
+      "latitude": -6.8969976,
+      "longitude": 107.5352147
+    },
+    {
+      "id": 11,
+      "kota": "Bandung",
+      "nama_restoran": "Tabulla Rasa",
+      "url_google_maps": "https://maps.google.com/maps?cid=16667337066613941761",
+      "foto_thumbnail": "images/places/thumb-011.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sate Gurame Renyes",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Ikan Pesmol",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Nasi Liwet",
+          "gambar_makanan": "images/places/place-31.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Soekarno-Hatta No.88, Wr. Muncang, Kec. Bandung Kulon, Kota Bandung 40211",
+        "rating": 4.7,
+        "jumlah_ulasan": 4680,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0812-2222-8760",
+        "jam_buka": "Senin–Minggu: 10.00–21.30"
+      },
+      "latitude": -6.9282739,
+      "longitude": 107.5759746
+    },
+    {
+      "id": 12,
+      "kota": "Bandung",
+      "nama_restoran": "Aroem Bandung Resto & Cafe",
+      "url_google_maps": "https://maps.google.com/maps?cid=12680562188558010781",
+      "foto_thumbnail": "images/places/thumb-012.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Keraton",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Mie Aceh",
+          "gambar_makanan": "images/places/place-32.jpg"
+        },
+        {
+          "nama": "Tahu Kipas",
+          "gambar_makanan": "images/places/place-01.jpg"
+        }
+      ],
+      "deskripsi": "AROEM JAGONYA NUSANTARA",
+      "detail_google_maps": {
+        "alamat": "Jl. Dago No.169, Lb. Siliwangi, Coblong, Kota Bandung 40132",
+        "rating": 4.9,
+        "jumlah_ulasan": 3654,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0823-6398-8899",
+        "jam_buka": "Senin–Jumat: 10.00–22.00; Sabtu–Minggu: 09.00–22.00"
+      },
+      "latitude": -6.8866053,
+      "longitude": 107.6133884
+    },
+    {
+      "id": 13,
+      "kota": "Bandung",
+      "nama_restoran": "Plataran Bandung",
+      "url_google_maps": "https://maps.google.com/maps?cid=5310116832574364707",
+      "foto_thumbnail": "images/places/thumb-013.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dendeng Batokok",
+          "gambar_makanan": "images/places/place-33.jpg"
+        },
+        {
+          "nama": "Cumi Bakar Sambal Plataran",
+          "gambar_makanan": "images/places/place-07.jpg"
+        },
+        {
+          "nama": "Ayam Bakar Minang",
+          "gambar_makanan": "images/places/place-10.jpg"
+        }
+      ],
+      "deskripsi": "Plataran Bandung, West Java's premium venue & dining adjacent to Gedung Sate serving curated heritage cuisines.",
+      "detail_google_maps": {
+        "alamat": "Jl. Diponegoro No.27, Citarum, Bandung Wetan, Kota Bandung 40115",
+        "rating": 4.9,
+        "jumlah_ulasan": 1352,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0811-1992-2132",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.9009228,
+      "longitude": 107.6174078
+    },
+    {
+      "id": 14,
+      "kota": "Bandung",
+      "nama_restoran": "Sadrasa Kitchen & Bar",
+      "url_google_maps": "https://maps.google.com/maps?cid=5196626175736179474",
+      "foto_thumbnail": "images/places/thumb-014.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Beef Rendang",
+          "gambar_makanan": "images/places/place-34.jpg"
+        },
+        {
+          "nama": "Pullman Beef Burger",
+          "gambar_makanan": "images/places/place-35.jpg"
+        },
+        {
+          "nama": "Beef Satay",
+          "gambar_makanan": "images/places/place-29.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan inovatif di Pullman Bandung yang menyajikan resep tradisional dengan sentuhan modern dan hidangan internasional.",
+      "detail_google_maps": {
+        "alamat": "Jl. Diponegoro No.27, Citarum, Bandung Wetan, Kota Bandung 40115",
+        "rating": 5,
+        "jumlah_ulasan": 6847,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "(022) 86038888",
+        "jam_buka": "Senin–Kamis & Minggu: 06.30–22.00; Jumat–Sabtu: 06.30–22.30"
+      },
+      "latitude": -6.8997795,
+      "longitude": 107.6175052
+    },
+    {
+      "id": 15,
+      "kota": "Bandung",
+      "nama_restoran": "Gulapadi Bandung",
+      "url_google_maps": "https://maps.google.com/maps?cid=14452277650960037459",
+      "foto_thumbnail": "images/places/thumb-015.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Kampung",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Iga Bakar",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Cumi Sambal Ijo",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": "Sampurasun Bandung",
+      "detail_google_maps": {
+        "alamat": "Jl. Asia Afrika No.49, Braga, Sumur Bandung, Kota Bandung 40111",
+        "rating": 4.7,
+        "jumlah_ulasan": 1865,
+        "kisaran_harga": null,
+        "nomor_telepon": "0811-1116-2505",
+        "jam_buka": "Senin–Minggu: 06.00–21.00"
+      },
+      "latitude": -6.9207849,
+      "longitude": 107.6061636
+    },
+    {
+      "id": 16,
+      "kota": "Bandung",
+      "nama_restoran": "Hummingbird Eatery & Space",
+      "url_google_maps": "https://maps.google.com/maps?cid=8515449702627647382",
+      "foto_thumbnail": "images/places/thumb-016.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "House Made Hummingbird Fried Chicken",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Hamburg Steak and Eggs",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Quesadilla",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Warm locale with a patio, offering classic Indonesian cuisine & Western mains, plus crepes & juices.",
+      "detail_google_maps": {
+        "alamat": "Jl. Progo No.16, Citarum, Kota Bandung 40116",
+        "rating": 4.8,
+        "jumlah_ulasan": 13294,
+        "kisaran_harga": null,
+        "nomor_telepon": "(022) 4212582",
+        "jam_buka": "Senin–Minggu: 07.00–22.00"
+      },
+      "latitude": -6.9049353,
+      "longitude": 107.6183885
+    },
+    {
+      "id": 17,
+      "kota": "Bandung",
+      "nama_restoran": "Bumi Aki Heritage Bandung - Sajian Sunda Modern, Satu Meja Tiga Generasi",
+      "url_google_maps": "https://maps.google.com/maps?cid=9629453784031863197",
+      "foto_thumbnail": "images/places/thumb-017.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sop Buntut Spesial Bumi Aki",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Sate Maranggi",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Iga Bakar Madu",
+          "gambar_makanan": "images/places/place-37.jpg"
+        }
+      ],
+      "deskripsi": "Bumi Aki Heritage menghidupkan kembali warisan kuliner Sunda yang autentik dalam suasana elegan khas Jawa Barat.",
+      "detail_google_maps": {
+        "alamat": "Jl. L.L.R.E. Martadinata No.51, Citarum, Bandung Wetan, Kota Bandung 40115",
+        "rating": 4.8,
+        "jumlah_ulasan": 3400,
+        "kisaran_harga": "Rp75.000–Rp200.000",
+        "nomor_telepon": "0811-1244-418",
+        "jam_buka": "Senin–Jumat & Minggu: 08.00–22.00; Sabtu: 06.00–23.00"
+      },
+      "latitude": -6.9061028,
+      "longitude": 107.6151231
+    },
+    {
+      "id": 18,
+      "kota": "Bandung",
+      "nama_restoran": "RM Alas Daun - Bandung",
+      "url_google_maps": "https://maps.google.com/maps?cid=15903186683864599067",
+      "foto_thumbnail": "images/places/thumb-018.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ikan Bakar",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Tumis Bunga Pepaya",
+          "gambar_makanan": "images/places/place-40.jpg"
+        },
+        {
+          "nama": "Jengkol Crispy",
+          "gambar_makanan": "images/places/place-40.jpg"
+        }
+      ],
+      "deskripsi": "RM Alas Daun sejak April 2011 menyajikan hidangan khas Nusantara dengan konsep \"Sensasi Makan Tanpa Piring\" di atas daun pisang.",
+      "detail_google_maps": {
+        "alamat": "Jl. Citarum No.34, Cihapit, Bandung Wetan, Kota Bandung 40116",
+        "rating": 4.3,
+        "jumlah_ulasan": 11106,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "(022) 7231101",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.9017291,
+      "longitude": 107.6251484
+    },
+    {
+      "id": 19,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Rumarasa Nusantara",
+      "url_google_maps": "https://maps.google.com/maps?cid=10515188526476256330",
+      "foto_thumbnail": "images/places/thumb-019.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Bebek Ubud Nasi Kecombrang",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Buntut",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Restoran di jantung kota Jakarta yang menyajikan masakan Indonesia autentik, kopi, kue, dan produk UMKM lokal.",
+      "detail_google_maps": {
+        "alamat": "Jl. Taman MPU Sendok No.45, Selong, Kby. Baru, Jakarta Selatan 12190",
+        "rating": 4.7,
+        "jumlah_ulasan": 998,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0811-1006-5589",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.2323907,
+      "longitude": 106.8124392
+    },
+    {
+      "id": 20,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Warung MJS",
+      "url_google_maps": "https://maps.google.com/maps?cid=5520842445350349531",
+      "foto_thumbnail": "images/places/thumb-020.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Bakar Abang",
+          "gambar_makanan": "images/places/place-10.jpg"
+        },
+        {
+          "nama": "Gurame Asam Manis",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Asem-Asem Daging",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan yg unik dan nyaman, menyajikan aneka hidangan khas Jawa disertai alunan lagu jawa live.",
+      "detail_google_maps": {
+        "alamat": "Jl. Setia Budi Tengah No.11, Kuningan, Setiabudi, Jakarta Selatan 12910",
+        "rating": 4.5,
+        "jumlah_ulasan": 6401,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "(021) 5252605",
+        "jam_buka": "Senin–Kamis & Minggu: 11.00–21.30; Jumat–Sabtu: 11.00–22.00"
+      },
+      "latitude": -6.2087667,
+      "longitude": 106.8267063
+    },
+    {
+      "id": 21,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Cerita Rasa Nusantara",
+      "url_google_maps": "https://maps.google.com/maps?cid=2647159060710865300",
+      "foto_thumbnail": "images/places/thumb-021.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sate Maranggi",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Kerapu Bumbu Nyonya",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Classic Indonesian fare offered in breezy, contemporary digs with outdoor seating.",
+      "detail_google_maps": {
+        "alamat": "Jl. Ampera Raya No.9, Cilandak Tim., Ps. Minggu, Jakarta Selatan 12560",
+        "rating": 4.6,
+        "jumlah_ulasan": 5048,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "(021) 78831600",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.2892193,
+      "longitude": 106.8176235
+    },
+    {
+      "id": 22,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Semesta by Remboelan",
+      "url_google_maps": "https://maps.google.com/maps?cid=6405263071544023652",
+      "foto_thumbnail": "images/places/thumb-022.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Kuning Rijsttafel",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Nasi Bakul Telor Asin Krakatau",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Sei Sapi Sambal Balado",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": "Indonesian Soul Food",
+      "detail_google_maps": {
+        "alamat": "Jl. Senopati No.83, Senayan, Kby. Baru, Jakarta Selatan 12190",
+        "rating": 4.7,
+        "jumlah_ulasan": 1014,
+        "kisaran_harga": null,
+        "nomor_telepon": null,
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.2297618,
+      "longitude": 106.8069907
+    },
+    {
+      "id": 23,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Plataran Dharmawangsa",
+      "url_google_maps": "https://maps.google.com/maps?cid=2532774522050277374",
+      "foto_thumbnail": "images/places/thumb-023.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dendeng Batokok",
+          "gambar_makanan": "images/places/place-33.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Kerapu Saus Superior",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Plataran Dharmawangsa presents authentic Indonesian cuisine within an atmosphere of Javanese royalty.",
+      "detail_google_maps": {
+        "alamat": "Jl. Dharmawangsa Raya No.6, Pulo, Kby. Baru, Jakarta Selatan 12160",
+        "rating": 4.7,
+        "jumlah_ulasan": 4321,
+        "kisaran_harga": null,
+        "nomor_telepon": "(021) 29044167",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.2544188,
+      "longitude": 106.8026785
+    },
+    {
+      "id": 24,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Noesaka",
+      "url_google_maps": "https://maps.google.com/maps?cid=9996703033412655223",
+      "foto_thumbnail": "images/places/thumb-024.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sate Sapi Campur",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Ikan Bawal Bakar Jimbaran",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Ayam Tangkap",
+          "gambar_makanan": "images/places/place-04.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "One Satrio, CBD, Jl. Mega Kuningan Barat, Setiabudi, Jakarta Selatan 12950",
+        "rating": 4.7,
+        "jumlah_ulasan": 1327,
+        "kisaran_harga": null,
+        "nomor_telepon": "0812-1010-0107",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.2259745,
+      "longitude": 106.8262173
+    },
+    {
+      "id": 25,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Kembang Goela Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=1094639050365625246",
+      "foto_thumbnail": "images/places/thumb-025.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dendeng Balado",
+          "gambar_makanan": "images/places/place-33.jpg"
+        },
+        {
+          "nama": "Iga Bakar Cabe Idjo",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Soup Boentoet Nyonya Besar",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Sophisticated venue with a stylish interior specializing in satay & refined Indonesian cuisine.",
+      "detail_google_maps": {
+        "alamat": "Jl. Garnisun No.47-48, Karet Semanggi, Setiabudi, Jakarta Selatan 12920",
+        "rating": 4.6,
+        "jumlah_ulasan": 2339,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0811-1948-520",
+        "jam_buka": "Senin–Kamis: 11.00–22.00; Jumat–Minggu: 11.00–21.00"
+      },
+      "latitude": -6.2169256,
+      "longitude": 106.8163407
+    },
+    {
+      "id": 26,
+      "kota": "Jakarta Selatan",
+      "nama_restoran": "Le Quartier",
+      "url_google_maps": "https://maps.google.com/maps?cid=1660350328105229442",
+      "foto_thumbnail": "images/places/thumb-026.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Prime Beef Rib Eye Steak",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "White Ham & Truffle Oil Pizza",
+          "gambar_makanan": "images/places/place-42.jpg"
+        },
+        {
+          "nama": "Escargot with Mushrooms in Butter",
+          "gambar_makanan": "images/places/place-43.jpg"
+        }
+      ],
+      "deskripsi": "Classic French-influenced brasserie, with wood floor & a chandelier, for breakfast, steaks & pizzas.",
+      "detail_google_maps": {
+        "alamat": "Jl. Gunawarman No.34, Selong, Kby. Baru, Jakarta Selatan 12110",
+        "rating": 4.6,
+        "jumlah_ulasan": 3291,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "(021) 72788003",
+        "jam_buka": "Senin–Minggu: 07.00–23.00"
+      },
+      "latitude": -6.2375233,
+      "longitude": 106.8071622
+    },
+    {
+      "id": 27,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Amanaia Menteng",
+      "url_google_maps": "https://maps.google.com/maps?cid=10679176190008246820",
+      "foto_thumbnail": "images/places/thumb-027.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Gurame Goreng Terbang",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Cumi Goreng Tepung",
+          "gambar_makanan": "images/places/place-07.jpg"
+        }
+      ],
+      "deskripsi": "Sebelumnya dikenal sebagai Talaga Sampireun, Amanaia menyajikan warisan kuliner Indonesia autentik di tepi danau.",
+      "detail_google_maps": {
+        "alamat": "Prapatan No.12, Kwitang, Senen, Jakarta Pusat 10410",
+        "rating": 4.7,
+        "jumlah_ulasan": 7951,
+        "kisaran_harga": null,
+        "nomor_telepon": "0811-8880-3611",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.1790083,
+      "longitude": 106.8404712
+    },
+    {
+      "id": 28,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "SEMAJA",
+      "url_google_maps": "https://maps.google.com/maps?cid=10029776730797168817",
+      "foto_thumbnail": "images/places/thumb-028.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sate Maranggi",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Soto Betawi",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Udang Bakar Bumbu Rujak",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": "A tribute to Indonesia's rich heritage, reimagining familiar archipelago tastes with modern finesse.",
+      "detail_google_maps": {
+        "alamat": "Jl. Gereja Theresia No.41, Gondangdia, Menteng, Jakarta Pusat 10350",
+        "rating": 4.8,
+        "jumlah_ulasan": 3261,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0811-272-723",
+        "jam_buka": "Senin–Minggu: 11.00–23.00"
+      },
+      "latitude": -6.190737,
+      "longitude": 106.8282665
+    },
+    {
+      "id": 29,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Social House Grand Indonesia",
+      "url_google_maps": "https://maps.google.com/maps?cid=7289675080238461861",
+      "foto_thumbnail": "images/places/thumb-029.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Wagyu Soto Betawi",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Rahang Tuna Bakar",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Pepperoni and Ricotta Pizza",
+          "gambar_makanan": "images/places/place-42.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan dengan nuansa asri seperti di teras menyajikan 300 wine pilihan dan international menu.",
+      "detail_google_maps": {
+        "alamat": "East Mall Grand Indonesia Lt. 1, Jl. M.H. Thamrin No.1, Menteng, Jakarta Pusat 10310",
+        "rating": 4.8,
+        "jumlah_ulasan": 8835,
+        "kisaran_harga": null,
+        "nomor_telepon": "0858-1771-0002",
+        "jam_buka": "Senin–Kamis & Minggu: 11.00–00.00; Jumat–Sabtu: 11.00–01.00"
+      },
+      "latitude": -6.1966347,
+      "longitude": 106.8225149
+    },
+    {
+      "id": 30,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Aroem Resto & Cafe Jakarta",
+      "url_google_maps": "https://maps.google.com/maps?cid=5068824630912741195",
+      "foto_thumbnail": "images/places/thumb-030.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Soto Semarang",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Gurame Kuah Tom Yam",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Udang Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": "Aroem restorant",
+      "detail_google_maps": {
+        "alamat": "Jl. Abdul Muis No.14, Petojo Sel., Gambir, Jakarta Pusat 10160",
+        "rating": 4.8,
+        "jumlah_ulasan": 5890,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "0812-1142-8899",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.1719929,
+      "longitude": 106.8211332
+    },
+    {
+      "id": 31,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Seribu Rasa Menteng",
+      "url_google_maps": "https://maps.google.com/maps?cid=2475497441655702942",
+      "foto_thumbnail": "images/places/thumb-031.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Goreng Lengkuas",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Beef Satay Kota Gede",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Seafood Fried Rice Sunda Kelapa",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. H. Agus Salim No.128, Menteng, Jakarta Pusat 10310",
+        "rating": 4.6,
+        "jumlah_ulasan": 5568,
+        "kisaran_harga": null,
+        "nomor_telepon": "(021) 3928892",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.1954892,
+      "longitude": 106.8247941
+    },
+    {
+      "id": 32,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Plataran Menteng",
+      "url_google_maps": "https://maps.google.com/maps?cid=685464459623750616",
+      "foto_thumbnail": "images/places/thumb-032.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dendeng Batokok",
+          "gambar_makanan": "images/places/place-33.jpg"
+        },
+        {
+          "nama": "Ayam Dharmawangsa",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Mie Panjang Umur",
+          "gambar_makanan": "images/places/place-32.jpg"
+        }
+      ],
+      "deskripsi": "Plataran Menteng is the place to see and be seen for Jakarta's most discerning diners.",
+      "detail_google_maps": {
+        "alamat": "Jl. HOS. Cokroaminoto No.42, Gondangdia, Menteng, Jakarta Pusat 10350",
+        "rating": 4.7,
+        "jumlah_ulasan": 5386,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "(021) 29627771",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.1919015,
+      "longitude": 106.8285812
+    },
+    {
+      "id": 33,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "The Acre",
+      "url_google_maps": "https://maps.google.com/maps?cid=8290474265834800919",
+      "foto_thumbnail": "images/places/thumb-033.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Crispy Duck Nasi Kecombrang",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Truffled Mushroom Ravioli",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Double Truffle Burger and Fries",
+          "gambar_makanan": "images/places/place-35.jpg"
+        }
+      ],
+      "deskripsi": "The Acre is a modern Indonesian restaurant located in Menteng, Jakarta with a tropical garden ambience.",
+      "detail_google_maps": {
+        "alamat": "Jl. HOS. Cokroaminoto No.100, Menteng, Jakarta Pusat 10310",
+        "rating": 4.6,
+        "jumlah_ulasan": 3448,
+        "kisaran_harga": null,
+        "nomor_telepon": "0811-3813-8138",
+        "jam_buka": "Senin–Kamis: 08.00–22.00; Jumat–Minggu: 07.00–23.00"
+      },
+      "latitude": -6.1985912,
+      "longitude": 106.8282199
+    },
+    {
+      "id": 34,
+      "kota": "Jakarta Pusat",
+      "nama_restoran": "Pondok Laguna",
+      "url_google_maps": "https://maps.google.com/maps?cid=9274579820456513119",
+      "foto_thumbnail": "images/places/thumb-034.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gulai Kepala Ikan",
+          "gambar_makanan": "images/places/place-46.jpg"
+        },
+        {
+          "nama": "Gurame Goreng Terbang",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Udang Pancet Bakar",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": "Fashionable, roomy dining room popular for an array of elevated seafood dishes & classic cuisine.",
+      "detail_google_maps": {
+        "alamat": "Jl. Batu Tulis Raya No.45, Kb. Klp., Gambir, Jakarta Pusat 10120",
+        "rating": 4.5,
+        "jumlah_ulasan": 8494,
+        "kisaran_harga": null,
+        "nomor_telepon": "(021) 3459991",
+        "jam_buka": "Senin–Minggu: 11.00–21.00"
+      },
+      "latitude": -6.1627084,
+      "longitude": 106.8253057
+    },
+    {
+      "id": 35,
+      "kota": "Yogyakarta",
+      "nama_restoran": "The House Of Raminten",
+      "url_google_maps": "https://maps.google.com/maps?cid=13803910542526629379",
+      "foto_thumbnail": "images/places/thumb-035.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Koteka",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Mie Goreng Jawa",
+          "gambar_makanan": "images/places/place-32.jpg"
+        },
+        {
+          "nama": "Tempe Mendoan",
+          "gambar_makanan": "images/places/place-01.jpg"
+        }
+      ],
+      "deskripsi": "Bustling, late-night kitchen serving classic Javanese fare in vintage digs with traditional decor.",
+      "detail_google_maps": {
+        "alamat": "Jl. F.M. Noto No.7, Kotabaru, Gondokusuman, Kota Yogyakarta 55224",
+        "rating": 4.5,
+        "jumlah_ulasan": 21558,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "(0274) 547315",
+        "jam_buka": "Buka 24 jam"
+      },
+      "latitude": -7.7851643,
+      "longitude": 110.3713574
+    },
+    {
+      "id": 36,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Mediterranea Restaurant by Kamil",
+      "url_google_maps": "https://maps.google.com/maps?cid=10482932962706298683",
+      "foto_thumbnail": "images/places/thumb-036.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "La Tortilla",
+          "gambar_makanan": "images/places/place-19.png"
+        },
+        {
+          "nama": "Mediterranea Breakfast",
+          "gambar_makanan": "images/places/place-43.jpg"
+        },
+        {
+          "nama": "Steak",
+          "gambar_makanan": "images/places/place-38.jpg"
+        }
+      ],
+      "deskripsi": "Kafe dengan interiornya yg minimalis dan menggunakan wood, menyajikan menu French dan Mediterranean.",
+      "detail_google_maps": {
+        "alamat": "Jl. Tirtodipuran No.24A, Mantrijeron, Kota Yogyakarta 55143",
+        "rating": 4.7,
+        "jumlah_ulasan": 10387,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "(0274) 371052",
+        "jam_buka": "Senin–Minggu: 08.00–23.00"
+      },
+      "latitude": -7.818465,
+      "longitude": 110.3645308
+    },
+    {
+      "id": 37,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Roaster And Bear Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=8918741858923031323",
+      "foto_thumbnail": "images/places/thumb-037.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sapi Lada Hitam",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Fish & Chips",
+          "gambar_makanan": "images/places/place-09.jpg"
+        },
+        {
+          "nama": "Crispy Duck Sambal Matah",
+          "gambar_makanan": "images/places/place-41.jpg"
+        }
+      ],
+      "deskripsi": "Location: 2nd Floor of Harper Hotel.",
+      "detail_google_maps": {
+        "alamat": "Jl. P. Mangkubumi No.52, Gowongan, Jetis, Kota Yogyakarta 55233",
+        "rating": 4.7,
+        "jumlah_ulasan": 7809,
+        "kisaran_harga": "Rp75.000–Rp200.000",
+        "nomor_telepon": "(0274) 2920027",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -7.7844682,
+      "longitude": 110.3670658
+    },
+    {
+      "id": 38,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Bale Raos - The Sultan's Dishes",
+      "url_google_maps": "https://maps.google.com/maps?cid=5313653385593762892",
+      "foto_thumbnail": "images/places/thumb-038.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gudeg Manggar",
+          "gambar_makanan": "images/places/place-47.png"
+        },
+        {
+          "nama": "Bestik Lidah",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Garang Asem",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Casual restaurant in a museum complex serving Javanese classics also eaten by the royal family.",
+      "detail_google_maps": {
+        "alamat": "Jl. Magangan Kulon No.1, Panembahan, Kraton, Kota Yogyakarta 55131",
+        "rating": 4.5,
+        "jumlah_ulasan": 6546,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0813-9326-5505",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -7.8084895,
+      "longitude": 110.3630646
+    },
+    {
+      "id": 39,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Restaurant Sekar Kedhaton Yogyakarta",
+      "url_google_maps": "https://maps.google.com/maps?cid=120797674106092932",
+      "foto_thumbnail": "images/places/thumb-039.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Krengseng Daging",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Ayam Panggang Lembaran",
+          "gambar_makanan": "images/places/place-10.jpg"
+        },
+        {
+          "nama": "Spaghetti Bolognese",
+          "gambar_makanan": "images/places/place-45.jpg"
+        }
+      ],
+      "deskripsi": "Salah satu restoran terkenal di Yogya yang menyajikan suasana dan makanan khas ala Kerajaan Mataram Islam.",
+      "detail_google_maps": {
+        "alamat": "Jl. Tegal Gendu No.28, Prenggan, Kotagede, Kota Yogyakarta 55173",
+        "rating": 4.5,
+        "jumlah_ulasan": 3003,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "(0274) 386868",
+        "jam_buka": "Senin–Minggu: 11.00–21.00"
+      },
+      "latitude": -7.8270391,
+      "longitude": 110.3927971
+    },
+    {
+      "id": 40,
+      "kota": "Yogyakarta",
+      "nama_restoran": "The Tree Restaurant Yogyakarta",
+      "url_google_maps": "https://maps.google.com/maps?cid=7822271067524249729",
+      "foto_thumbnail": "images/places/thumb-040.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Iga Prambanan",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Tuna Bakar Sambal Luat",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "The Tree Restaurant by Amaranta Prambanan on Boko Prambanan Hill offering views of Merapi and Prambanan Temple with Asian & Continental cuisines.",
+      "detail_google_maps": {
+        "alamat": "Dawangsari 02/03 No.45, Sambirejo, Prambanan, Sleman, DIY 55572",
+        "rating": 4.8,
+        "jumlah_ulasan": 143,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0811-2558-890",
+        "jam_buka": "Senin–Minggu: 06.30–21.00"
+      },
+      "latitude": -7.7694738,
+      "longitude": 110.5041159
+    },
+    {
+      "id": 41,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Lukisan Bumi Yogyakarta - Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=16532716988229349300",
+      "foto_thumbnail": "images/places/thumb-041.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Rawon Nusaraya",
+          "gambar_makanan": "images/places/place-48.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Lidah",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Bakwan Jagung",
+          "gambar_makanan": "images/places/place-01.jpg"
+        }
+      ],
+      "deskripsi": "Lukisan Bumi adalah restoran keluarga & kafe bernuansa alam di Yogyakarta yang menyajikan kuliner nusantara dan kopi pilihan.",
+      "detail_google_maps": {
+        "alamat": "Karangmloko, Jl. Shinta, Sariharjo, Ngaglik, Sleman, DIY 55581",
+        "rating": 4.6,
+        "jumlah_ulasan": 1278,
+        "kisaran_harga": "Rp25.000–Rp125.000",
+        "nomor_telepon": "0812-9243-2418",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -7.7309353,
+      "longitude": 110.3762483
+    },
+    {
+      "id": 42,
+      "kota": "Yogyakarta",
+      "nama_restoran": "Gubug Makan Mang Engking Soragan Castle",
+      "url_google_maps": "https://maps.google.com/maps?cid=18150295495431026137",
+      "foto_thumbnail": "images/places/thumb-042.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Gurame Bumbu Cobek",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Iga Bakar Madu",
+          "gambar_makanan": "images/places/place-37.jpg"
+        }
+      ],
+      "deskripsi": "Rumah makan yang menyediakan menu andalan Udang Bakar Madu, Gurame Bumbu Cobek, kepiting lada hitam, dan aneka masakan Sunda.",
+      "detail_google_maps": {
+        "alamat": "Jl. Soragan Jl. Kembang No.13, Ngestiharjo, Kasihan, Bantul, DIY 55182",
+        "rating": 4.5,
+        "jumlah_ulasan": 8608,
+        "kisaran_harga": "Rp25.000–Rp150.000",
+        "nomor_telepon": "(0274) 622972",
+        "jam_buka": "Senin–Rabu & Jumat–Minggu: 10.00–21.00; Kamis: 10.00–20.00"
+      },
+      "latitude": -7.7830916,
+      "longitude": 110.3501837
+    },
+    {
+      "id": 43,
+      "kota": "Surabaya",
+      "nama_restoran": "Kahyangan Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=7308375416584400927",
+      "foto_thumbnail": "images/places/thumb-043.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Kahyangan",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Rawon Iga",
+          "gambar_makanan": "images/places/place-48.jpg"
+        },
+        {
+          "nama": "Gurami Goreng Kribo",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Traditional cuisine served in an old-fashioned restaurant with a family-friendly vibe.",
+      "detail_google_maps": {
+        "alamat": "Jl. Puri Widya Kencana LL, Lidah Kulon, Lakarsantri, Surabaya 60213",
+        "rating": 4.7,
+        "jumlah_ulasan": 3643,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "(031) 7411999",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -7.2926497,
+      "longitude": 112.6545787
+    },
+    {
+      "id": 44,
+      "kota": "Surabaya",
+      "nama_restoran": "Sky 36 Rooftop Dining",
+      "url_google_maps": "https://maps.google.com/maps?cid=9569767222127879617",
+      "foto_thumbnail": "images/places/thumb-044.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sirloin Steak",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Cream Mushroom Soup",
+          "gambar_makanan": "images/places/place-43.jpg"
+        },
+        {
+          "nama": "Mushroom Pizza",
+          "gambar_makanan": "images/places/place-42.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan yg cozy dan elegan dengan pemandangan kota Surabaya, menyajikan menu yg fancy dan unik.",
+      "detail_google_maps": {
+        "alamat": "Jl. Sumatera No.36, Gubeng, Surabaya 60281",
+        "rating": 4.6,
+        "jumlah_ulasan": 750,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0821-4197-3636",
+        "jam_buka": "Senin–Minggu: 16.00–22.00"
+      },
+      "latitude": -7.269212,
+      "longitude": 112.749755
+    },
+    {
+      "id": 45,
+      "kota": "Surabaya",
+      "nama_restoran": "de Soematra 1910",
+      "url_google_maps": "https://maps.google.com/maps?cid=17706905711430953147",
+      "foto_thumbnail": "images/places/thumb-045.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Grilled Wagyu Beef Fillet in Truffle",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Pan-Fried Norwegian Salmon",
+          "gambar_makanan": "images/places/place-49.jpg"
+        },
+        {
+          "nama": "Classic Mushrooms Soup",
+          "gambar_makanan": "images/places/place-43.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Sumatera No.75, Gubeng, Surabaya 60281",
+        "rating": 4.7,
+        "jumlah_ulasan": 845,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "(031) 5010666",
+        "jam_buka": "Senin–Minggu: 11.30–21.00"
+      },
+      "latitude": -7.2715355,
+      "longitude": 112.7473151
+    },
+    {
+      "id": 46,
+      "kota": "Surabaya",
+      "nama_restoran": "Domicile Kitchen And Lounge",
+      "url_google_maps": "https://maps.google.com/maps?cid=9017300362091833750",
+      "foto_thumbnail": "images/places/thumb-046.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Domicile Signature Baby Back Pork Ribs",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Black Ink Fettuccine Seafood",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Iga Bakar Pedas Kecap",
+          "gambar_makanan": "images/places/place-37.jpg"
+        }
+      ],
+      "deskripsi": "Stylish, relaxed hangout prepping Western-Eastern fusion cuisine & cocktails, with a garden & pond.",
+      "detail_google_maps": {
+        "alamat": "Jl. Sumatera No.35, Gubeng, Surabaya 60281",
+        "rating": 4.6,
+        "jumlah_ulasan": 3920,
+        "kisaran_harga": null,
+        "nomor_telepon": "(031) 5016900",
+        "jam_buka": "Senin–Kamis & Minggu: 11.00–23.00; Jumat–Sabtu: 11.00–00.00"
+      },
+      "latitude": -7.2692707,
+      "longitude": 112.7501173
+    },
+    {
+      "id": 47,
+      "kota": "Surabaya",
+      "nama_restoran": "Arumanis Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=9610266122420330150",
+      "foto_thumbnail": "images/places/thumb-047.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Teppanyaki",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Salmon Sashimi",
+          "gambar_makanan": "images/places/place-49.jpg"
+        },
+        {
+          "nama": "Tempura",
+          "gambar_makanan": "images/places/place-22.png"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Jenderal Basuki Rachmat No.106-128, Genteng, Surabaya 60271",
+        "rating": 4.6,
+        "jumlah_ulasan": 2411,
+        "kisaran_harga": null,
+        "nomor_telepon": "(031) 5326301",
+        "jam_buka": "Senin–Minggu: 06.00–22.00"
+      },
+      "latitude": -7.2619702,
+      "longitude": 112.7403725
+    },
+    {
+      "id": 48,
+      "kota": "Surabaya",
+      "nama_restoran": "Makan Kitchen Surabaya",
+      "url_google_maps": "https://maps.google.com/maps?cid=2728817921536546038",
+      "foto_thumbnail": "images/places/thumb-048.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sushi & Sashimi",
+          "gambar_makanan": "images/places/place-49.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Jawa",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Bubur Ayam",
+          "gambar_makanan": "images/places/place-31.jpg"
+        }
+      ],
+      "deskripsi": "An all-day dining restaurant offering three types of cuisine.",
+      "detail_google_maps": {
+        "alamat": "Jl. Tunjungan No.12, Genteng, Surabaya 60275",
+        "rating": 4.6,
+        "jumlah_ulasan": 174,
+        "kisaran_harga": "Rp75.000–Rp100.000",
+        "nomor_telepon": "0811-3200-5300",
+        "jam_buka": "Senin–Minggu: 06.00–22.00"
+      },
+      "latitude": -7.2569375,
+      "longitude": 112.7365341
+    },
+    {
+      "id": 49,
+      "kota": "Surabaya",
+      "nama_restoran": "Bon Ami Restaurant - Dr. Soetomo",
+      "url_google_maps": "https://maps.google.com/maps?cid=8882350939209404827",
+      "foto_thumbnail": "images/places/thumb-049.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Tenderloin Steak",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Nasi Campur Surabaya",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Rujak Cingur",
+          "gambar_makanan": "images/places/place-40.jpg"
+        }
+      ],
+      "deskripsi": "Family Restaurant",
+      "detail_google_maps": {
+        "alamat": "Jl. Dr. Soetomo No.94, Tegalsari, Surabaya 60264",
+        "rating": 4.6,
+        "jumlah_ulasan": 6574,
+        "kisaran_harga": "Rp50.000–Rp200.000",
+        "nomor_telepon": "0852-3249-5950",
+        "jam_buka": "Senin–Minggu: 07.00–22.00"
+      },
+      "latitude": -7.2833237,
+      "longitude": 112.7353172
+    },
+    {
+      "id": 50,
+      "kota": "Surabaya",
+      "nama_restoran": "Rumah Makan Layar Seafood Manyar",
+      "url_google_maps": "https://maps.google.com/maps?cid=11205776788174690970",
+      "foto_thumbnail": "images/places/thumb-050.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ikan Pari Bakar Taliwang",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Kepiting Soka Telur Asin",
+          "gambar_makanan": "images/places/place-50.jpg"
+        },
+        {
+          "nama": "Kerapu Steam",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Dimulai sejak 1999, menyajikan hasil laut terbaik dengan racikan bumbu otentik Indonesia.",
+      "detail_google_maps": {
+        "alamat": "Jl. Manyar Kertoarjo No.23-25, Mojo, Gubeng, Surabaya 60285",
+        "rating": 4.7,
+        "jumlah_ulasan": 4727,
+        "kisaran_harga": null,
+        "nomor_telepon": "(031) 5947666",
+        "jam_buka": "Senin–Minggu: 11.00–21.30"
+      },
+      "latitude": -7.2794916,
+      "longitude": 112.7665996
+    },
+    {
+      "id": 51,
+      "kota": "Semarang",
+      "nama_restoran": "Pesta Keboen Restoran",
+      "url_google_maps": "https://maps.google.com/maps?cid=10423006306491133534",
+      "foto_thumbnail": "images/places/thumb-051.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ayam Asap Pesta Keboen",
+          "gambar_makanan": "images/places/place-04.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Mie Goreng Spesial",
+          "gambar_makanan": "images/places/place-32.jpg"
+        }
+      ],
+      "deskripsi": "Straightforward restaurant serving classic Javanese dishes amid bright, traditional decor.",
+      "detail_google_maps": {
+        "alamat": "Jl. Veteran No.29, Lempongsari, Gajahmungkur, Semarang 50231",
+        "rating": 4.5,
+        "jumlah_ulasan": 4071,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "0888-2588-825",
+        "jam_buka": "Senin–Minggu: 10.00–21.00"
+      },
+      "latitude": -6.9966364,
+      "longitude": 110.4154197
+    },
+    {
+      "id": 52,
+      "kota": "Semarang",
+      "nama_restoran": "Aroem Resto & Cafe Semarang",
+      "url_google_maps": "https://maps.google.com/maps?cid=2662049469582532648",
+      "foto_thumbnail": "images/places/thumb-052.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gurami Telor Asin",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Udang Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Soto Daging Betawi",
+          "gambar_makanan": "images/places/place-44.jpg"
+        }
+      ],
+      "deskripsi": "Restoran keluarga, cafe, dan ballroom di Semarang dengan sajian lengkap khas Nusantara.",
+      "detail_google_maps": {
+        "alamat": "Jl. Dr. Wahidin No.213, Kaliwiru, Candisari, Semarang 50253",
+        "rating": 4.8,
+        "jumlah_ulasan": 8060,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0821-3192-8899",
+        "jam_buka": "Senin–Jumat: 10.00–22.00; Sabtu–Minggu: 09.00–22.00"
+      },
+      "latitude": -7.0230191,
+      "longitude": 110.4208542
+    },
+    {
+      "id": 53,
+      "kota": "Semarang",
+      "nama_restoran": "Openaire Resto Bar Market Semarang",
+      "url_google_maps": "https://maps.google.com/maps?cid=703477596184589135",
+      "foto_thumbnail": "images/places/thumb-053.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Grilled Beef Ribs with Rice",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Le Crème Carbonara",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Ikan Bakar Jimbaran",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Fashionable, airy hangout serving global dishes in plant-filled surrounds with a bar & gift shop.",
+      "detail_google_maps": {
+        "alamat": "Jl. Marina Raya No.88, Kota Semarang 50144",
+        "rating": 4.8,
+        "jumlah_ulasan": 3590,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0819-9354-8888",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -6.9547964,
+      "longitude": 110.3916075
+    },
+    {
+      "id": 54,
+      "kota": "Semarang",
+      "nama_restoran": "Restoran Kampung Laut Semarang",
+      "url_google_maps": "https://maps.google.com/maps?cid=3812260419599780652",
+      "foto_thumbnail": "images/places/thumb-054.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Bandeng Goreng",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Seafood",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Gurame Asam Manis",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Local seafood & classic Indonesian dishes served in airy digs with music & water views.",
+      "detail_google_maps": {
+        "alamat": "Puri Maerokoco Tawang Mas, Jl. Puri Anjasmoro Raya, Semarang Barat 50144",
+        "rating": 4.4,
+        "jumlah_ulasan": 20674,
+        "kisaran_harga": "Rp50.000–Rp200.000",
+        "nomor_telepon": "(024) 76330800",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -6.9621341,
+      "longitude": 110.386061
+    },
+    {
+      "id": 55,
+      "kota": "Semarang",
+      "nama_restoran": "SILVERSPOON Restaurant & Bar Kota Lama",
+      "url_google_maps": "https://maps.google.com/maps?cid=8415739647016727060",
+      "foto_thumbnail": "images/places/thumb-055.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Spaghetti Allo Scoglio",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Signature Sulawesi Crispy Duck",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Manado Cakalang",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": "SAVOR. SIP. SOCIALIZE only at Kota Lama, Semarang.",
+      "detail_google_maps": {
+        "alamat": "Jl. K.H. Agus Salim No.2-4, Kauman, Semarang Tengah 50138",
+        "rating": 5,
+        "jumlah_ulasan": 866,
+        "kisaran_harga": null,
+        "nomor_telepon": "0811-2881-977",
+        "jam_buka": "Selasa–Kamis & Minggu: 11.00–00.00; Jumat–Sabtu: 11.00–01.00; Senin: Tutup"
+      },
+      "latitude": -6.9711662,
+      "longitude": 110.4235972
+    },
+    {
+      "id": 56,
+      "kota": "Semarang",
+      "nama_restoran": "Spiegel All Day Bar & Dining",
+      "url_google_maps": "https://maps.google.com/maps?cid=13937312074485955540",
+      "foto_thumbnail": "images/places/thumb-056.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Spaghetti Carbonara Alla Romana",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Tagliatelle Di Manzo",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Semarang Chicken Rice",
+          "gambar_makanan": "images/places/place-04.jpg"
+        }
+      ],
+      "deskripsi": "Laid-back restaurant offering pizza & roasted chicken dishes, plus burgers with french fries.",
+      "detail_google_maps": {
+        "alamat": "Jl. Letjen Suprapto No.34, Tj. Mas, Semarang Utara 50174",
+        "rating": 4.6,
+        "jumlah_ulasan": 8637,
+        "kisaran_harga": null,
+        "nomor_telepon": "0812-2806-8785",
+        "jam_buka": "Senin–Minggu: 10.00–01.00"
+      },
+      "latitude": -6.9681654,
+      "longitude": 110.4284847
+    },
+    {
+      "id": 57,
+      "kota": "Semarang",
+      "nama_restoran": "Bowery Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=7773614783302162604",
+      "foto_thumbnail": "images/places/thumb-057.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Bowery Roast Chicken",
+          "gambar_makanan": "images/places/place-10.jpg"
+        },
+        {
+          "nama": "Bowery Wagyu Burger",
+          "gambar_makanan": "images/places/place-35.jpg"
+        },
+        {
+          "nama": "Wagyu Pho",
+          "gambar_makanan": "images/places/place-44.jpg"
+        }
+      ],
+      "deskripsi": "Brasserie restaurant in the heart of Semarang serving Mediterranean cuisine with modern open kitchen & gin bar.",
+      "detail_google_maps": {
+        "alamat": "Jl. Ahmad Yani No.140, Karangkidul, Semarang Tengah 50136",
+        "rating": 4.6,
+        "jumlah_ulasan": 2818,
+        "kisaran_harga": null,
+        "nomor_telepon": "(024) 8310855",
+        "jam_buka": "Senin–Minggu: 11.00–00.00"
+      },
+      "latitude": -6.9913467,
+      "longitude": 110.4264932
+    },
+    {
+      "id": 58,
+      "kota": "Semarang",
+      "nama_restoran": "Kedai Beringin",
+      "url_google_maps": "https://maps.google.com/maps?cid=15008726035477715117",
+      "foto_thumbnail": "images/places/thumb-058.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dimsum Siomay",
+          "gambar_makanan": "images/places/place-51.jpg"
+        },
+        {
+          "nama": "Nasi Hainan Bebek Panggang",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Udang Mayonaise",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": "Local Chinese Food",
+      "detail_google_maps": {
+        "alamat": "Jl. Imam Bonjol No.114A, Sekayu, Semarang Tengah 50132",
+        "rating": 4.6,
+        "jumlah_ulasan": 13430,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0812-2772-742",
+        "jam_buka": "Senin–Minggu: 08.00–22.00"
+      },
+      "latitude": -6.973944,
+      "longitude": 110.4148959
+    },
+    {
+      "id": 59,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Bale Udang Kuta",
+      "url_google_maps": "https://maps.google.com/maps?cid=880390137387062409",
+      "foto_thumbnail": "images/places/thumb-059.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Bale Udang",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Indonesian Seafood Feast",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan yg unik memiliki gubug-gubug diatas kolam ikan menyajikan menu khas Indonesia.",
+      "detail_google_maps": {
+        "alamat": "Jl. Nakula No.88, Pemecutan Klod, Denpasar Barat, Bali 80119",
+        "rating": 4.8,
+        "jumlah_ulasan": 27212,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0817-6780-001",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -8.6998929,
+      "longitude": 115.1827884
+    },
+    {
+      "id": 60,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "The Brass Bali",
+      "url_google_maps": "https://maps.google.com/maps?cid=13381964149640310411",
+      "foto_thumbnail": "images/places/thumb-060.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Rib Eye Steak",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Prawn Aglio E Olio",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Tinta Cumi",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": "Luxe bar & Western-style restaurant in an on-trend, plant-filled setting with ample outdoor seating.",
+      "detail_google_maps": {
+        "alamat": "Jl. Prof. Moh. Yamin No.99X, Renon, Denpasar, Bali 80239",
+        "rating": 4.8,
+        "jumlah_ulasan": 3984,
+        "kisaran_harga": "Rp100.000–Rp250.000",
+        "nomor_telepon": "0811-3881-5599",
+        "jam_buka": "Senin–Kamis & Minggu: 11.00–23.00; Jumat–Sabtu: 11.00–00.00"
+      },
+      "latitude": -8.6686389,
+      "longitude": 115.2388678
+    },
+    {
+      "id": 61,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Warung Mak Beng",
+      "url_google_maps": "https://maps.google.com/maps?cid=17042352545328762182",
+      "foto_thumbnail": "images/places/thumb-061.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sop Kepala Ikan",
+          "gambar_makanan": "images/places/place-46.jpg"
+        },
+        {
+          "nama": "Ikan Goreng Sambal",
+          "gambar_makanan": "images/places/place-05.jpg"
+        },
+        {
+          "nama": "Ikan Bakar",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Hang Tuah No.45, Sanur Kaja, Denpasar Selatan, Bali 80227",
+        "rating": 4.6,
+        "jumlah_ulasan": 23112,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "(0361) 282633",
+        "jam_buka": "Senin–Minggu: 08.00–22.00"
+      },
+      "latitude": -8.6736666,
+      "longitude": 115.2629784
+    },
+    {
+      "id": 62,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Warung Joglo Tepi Sawah Prasmanan",
+      "url_google_maps": "https://maps.google.com/maps?cid=4686738531286355838",
+      "foto_thumbnail": "images/places/thumb-062.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Soto Ayam",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Nasi Campur Prasmanan",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Tempe Tahu Bacem",
+          "gambar_makanan": "images/places/place-01.jpg"
+        }
+      ],
+      "deskripsi": "Menyajikan aneka masakan prasmanan rumahan khas Jawa bernuansa tradisional di tengah Kota Denpasar.",
+      "detail_google_maps": {
+        "alamat": "Jl. Teuku Umar Barat No.348, Padangsambian, Denpasar Barat, Bali 80113",
+        "rating": 4.5,
+        "jumlah_ulasan": 1740,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0823-5905-5761",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -8.6790554,
+      "longitude": 115.1871103
+    },
+    {
+      "id": 63,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Goemerot Restaurant - Renon",
+      "url_google_maps": "https://maps.google.com/maps?cid=4469310794798583995",
+      "foto_thumbnail": "images/places/thumb-063.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Kambing",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Bebek Goreng Lengkuas",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Spaghetti Carbonara",
+          "gambar_makanan": "images/places/place-45.jpg"
+        }
+      ],
+      "deskripsi": "Regional fare such as spiced chicken plates served at this relaxed eatery that has a playground.",
+      "detail_google_maps": {
+        "alamat": "Jl. Tukad Gangga No.8, Dauh Puri Klod, Denpasar Selatan, Bali 80234",
+        "rating": 4.5,
+        "jumlah_ulasan": 4979,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0859-5417-8778",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -8.6754064,
+      "longitude": 115.2279881
+    },
+    {
+      "id": 64,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Bandar Nelayan Seafood",
+      "url_google_maps": "https://maps.google.com/maps?cid=8144865114897656021",
+      "foto_thumbnail": "images/places/thumb-064.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Hong Kong Steamed Fish",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Salted Egg Squid",
+          "gambar_makanan": "images/places/place-07.jpg"
+        },
+        {
+          "nama": "Crab in Padang Sauce",
+          "gambar_makanan": "images/places/place-50.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Bypass Ngurah Rai Suwung Kauh No.659, Pemogan, Denpasar Selatan, Bali 80228",
+        "rating": 4.9,
+        "jumlah_ulasan": 4069,
+        "kisaran_harga": null,
+        "nomor_telepon": "0878-9517-5962",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -8.7212506,
+      "longitude": 115.1944981
+    },
+    {
+      "id": 65,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Naughty Nuri's Warung Seminyak",
+      "url_google_maps": "https://maps.google.com/maps?cid=312932031516420111",
+      "foto_thumbnail": "images/places/thumb-065.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Pork Chop",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Mac N Cheese",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Nachos",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Lively, popular chain outlet with understated decor & a terrace serving ribs & cocktails.",
+      "detail_google_maps": {
+        "alamat": "Jl. Mertanadi No.62, Kerobokan Kelod, Kuta Utara, Badung, Bali 80361",
+        "rating": 4.7,
+        "jumlah_ulasan": 14860,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "(0361) 8476783",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -8.6775526,
+      "longitude": 115.1676799
+    },
+    {
+      "id": 66,
+      "kota": "Denpasar / Bali",
+      "nama_restoran": "Soul On The Beach",
+      "url_google_maps": "https://maps.google.com/maps?cid=493980142845779355",
+      "foto_thumbnail": "images/places/thumb-066.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Campur",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Fish and Chips",
+          "gambar_makanan": "images/places/place-09.jpg"
+        },
+        {
+          "nama": "Duck Laksa",
+          "gambar_makanan": "images/places/place-44.jpg"
+        }
+      ],
+      "deskripsi": "Beachside restaurant in Sanur offering views of Mount Agung & Nusa Penida with Indonesian, Asian, and Western dishes.",
+      "detail_google_maps": {
+        "alamat": "Jl. Pantai Sindhu, Sanur, Denpasar Selatan, Bali 80228",
+        "rating": 4.6,
+        "jumlah_ulasan": 3710,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0813-3975-1932",
+        "jam_buka": "Senin–Minggu: 07.00–23.00"
+      },
+      "latitude": -8.6852298,
+      "longitude": 115.2644609
+    },
+    {
+      "id": 67,
+      "kota": "Malang",
+      "nama_restoran": "Javanine Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=13576197991172321370",
+      "foto_thumbnail": "images/places/thumb-067.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Kambing",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Nasi Iga Bakar Madu",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Rujak Cingur",
+          "gambar_makanan": "images/places/place-40.jpg"
+        }
+      ],
+      "deskripsi": "Restoran kuliner Jawa autentik dan modern di jantung Kota Malang.",
+      "detail_google_maps": {
+        "alamat": "Jl. Pahlawan Trip No.5 Blok A, Oro-oro Dowo, Klojen, Malang 65119",
+        "rating": 4.6,
+        "jumlah_ulasan": 5168,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0812-1612-3178",
+        "jam_buka": "Senin–Minggu: 07.00–22.00"
+      },
+      "latitude": -7.9670678,
+      "longitude": 112.6209939
+    },
+    {
+      "id": 68,
+      "kota": "Malang",
+      "nama_restoran": "Taman Indie Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=8229378627869972271",
+      "foto_thumbnail": "images/places/thumb-068.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Timbel Mangkunegaran",
+          "gambar_makanan": "images/places/place-03.webp"
+        },
+        {
+          "nama": "Ayam Taliwang",
+          "gambar_makanan": "images/places/place-10.jpg"
+        },
+        {
+          "nama": "Gado-Gado Kayutangan",
+          "gambar_makanan": "images/places/place-40.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Araya Megah No.9, Pandanwangi, Blimbing, Kota Malang",
+        "rating": 4.5,
+        "jumlah_ulasan": 7019,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "(0341) 417777",
+        "jam_buka": "Selasa–Minggu: 11.00–20.30; Senin: Tutup"
+      },
+      "latitude": -7.940017,
+      "longitude": 112.6642681
+    },
+    {
+      "id": 69,
+      "kota": "Malang",
+      "nama_restoran": "Madame Wang Secret Garden",
+      "url_google_maps": "https://maps.google.com/maps?cid=3299666887550889643",
+      "foto_thumbnail": "images/places/thumb-069.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Lemak",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Lasagna",
+          "gambar_makanan": "images/places/place-45.jpg"
+        },
+        {
+          "nama": "Pizza Diabla",
+          "gambar_makanan": "images/places/place-42.jpg"
+        }
+      ],
+      "deskripsi": "Quaint cafe serving Indonesian & Western vegetarian fare in intimate confines with vintage decor.",
+      "detail_google_maps": {
+        "alamat": "Jl. Telomoyo No.12, Gading Kasri, Klojen, Kota Malang 65115",
+        "rating": 4.5,
+        "jumlah_ulasan": 3772,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0813-3080-6663",
+        "jam_buka": "Senin–Kamis & Minggu: 10.00–21.00; Jumat: 09.00–17.00; Sabtu: 18.00–22.00"
+      },
+      "latitude": -7.9728399,
+      "longitude": 112.6189956
+    },
+    {
+      "id": 70,
+      "kota": "Malang",
+      "nama_restoran": "Nine House Kitchen Alfresco",
+      "url_google_maps": "https://maps.google.com/maps?cid=12279736906122794905",
+      "foto_thumbnail": "images/places/thumb-070.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "The 9 Churrasco Mixed Grilled",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Komplit",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Asian & European-style meals are served at this relaxed, Romanesque restaurant with outdoor areas.",
+      "detail_google_maps": {
+        "alamat": "Jl. Tangkuban Perahu No.9, Kauman, Klojen, Kota Malang 65119",
+        "rating": 4.6,
+        "jumlah_ulasan": 1096,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "0812-1777-5858",
+        "jam_buka": "Senin–Kamis & Minggu: 12.00–23.00; Jumat–Sabtu: 12.00–00.00"
+      },
+      "latitude": -7.976228,
+      "longitude": 112.62566
+    },
+    {
+      "id": 71,
+      "kota": "Malang",
+      "nama_restoran": "Harmoni Cafe & Resto l Since 2010",
+      "url_google_maps": "https://maps.google.com/maps?cid=11765771381060702935",
+      "foto_thumbnail": "images/places/thumb-071.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gurami Telur Asin",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Nasi Liwet Solo",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Iga Bakar Special Sup",
+          "gambar_makanan": "images/places/place-37.jpg"
+        }
+      ],
+      "deskripsi": "Relaxed, airy eatery serving regional fare such as noodles & rice dishes, plus juices & shakes.",
+      "detail_google_maps": {
+        "alamat": "Jl. Bromo No.44, Oro-oro Dowo, Klojen, Kota Malang 65119",
+        "rating": 4.5,
+        "jumlah_ulasan": 5706,
+        "kisaran_harga": "Rp25.000–Rp75.000",
+        "nomor_telepon": "0899-9949-911",
+        "jam_buka": "Senin–Sabtu: 06.00–21.30; Minggu: 09.30–21.30"
+      },
+      "latitude": -7.9744753,
+      "longitude": 112.6275379
+    },
+    {
+      "id": 72,
+      "kota": "Malang",
+      "nama_restoran": "Cocari Malang",
+      "url_google_maps": "https://maps.google.com/maps?cid=6793608764362672722",
+      "foto_thumbnail": "images/places/thumb-072.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Dimsum Mentai",
+          "gambar_makanan": "images/places/place-51.jpg"
+        },
+        {
+          "nama": "Takoyaki",
+          "gambar_makanan": "images/places/place-22.png"
+        },
+        {
+          "nama": "Odeng",
+          "gambar_makanan": "images/places/place-22.png"
+        }
+      ],
+      "deskripsi": "Modern Japanese eatery serving hot pot & sushi in a light, serene space with tabletop grills.",
+      "detail_google_maps": {
+        "alamat": "Jl. Dieng No.11, Gading Kasri, Klojen, Kota Malang 65115",
+        "rating": 4.9,
+        "jumlah_ulasan": 3223,
+        "kisaran_harga": "Rp175.000–Rp200.000",
+        "nomor_telepon": "(0341) 564797",
+        "jam_buka": "Senin–Jumat & Minggu: 11.00–21.30; Sabtu: 11.00–22.00"
+      },
+      "latitude": -7.9736448,
+      "longitude": 112.6145303
+    },
+    {
+      "id": 73,
+      "kota": "Malang",
+      "nama_restoran": "Melati Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=1151759410405994519",
+      "foto_thumbnail": "images/places/thumb-073.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Bang Samin",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Bebek Panggang Tugu",
+          "gambar_makanan": "images/places/place-41.jpg"
+        },
+        {
+          "nama": "Mushroom Cream Soup",
+          "gambar_makanan": "images/places/place-43.jpg"
+        }
+      ],
+      "deskripsi": "Classic romantic Malang Tempo Doeloe restaurant at Hotel Tugu famous for Indonesian, Peranakan, and steaks, open 24 hours.",
+      "detail_google_maps": {
+        "alamat": "Hotel Tugu Malang, Jl. Kahuripan No.3, Klojen, Kota Malang 65119",
+        "rating": 4.7,
+        "jumlah_ulasan": 1340,
+        "kisaran_harga": "Rp75.000–Rp200.000",
+        "nomor_telepon": "0822-3126-3723",
+        "jam_buka": "Buka 24 jam"
+      },
+      "latitude": -7.9770541,
+      "longitude": 112.6328693
+    },
+    {
+      "id": 74,
+      "kota": "Malang",
+      "nama_restoran": "Resto 52",
+      "url_google_maps": "https://maps.google.com/maps?cid=17225125972477632030",
+      "foto_thumbnail": "images/places/thumb-074.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Chicken Biryani",
+          "gambar_makanan": "images/places/place-52.jpg"
+        },
+        {
+          "nama": "Chicken Tikka Masala",
+          "gambar_makanan": "images/places/place-52.jpg"
+        },
+        {
+          "nama": "Gurami Bakar Kecap",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Restoran keluarga halal dekat Kayutangan Heritage Malang yang menyajikan menu Indonesian, Indian, dan Oriental.",
+      "detail_google_maps": {
+        "alamat": "Jl. KH. Agus Salim No.11, Kiduldalem, Klojen, Kota Malang 65119",
+        "rating": 4.5,
+        "jumlah_ulasan": 2810,
+        "kisaran_harga": "Rp25.000–Rp100.000",
+        "nomor_telepon": "0816-511-052",
+        "jam_buka": "Senin–Minggu: 10.00–21.30"
+      },
+      "latitude": -7.9839649,
+      "longitude": 112.6330882
+    },
+    {
+      "id": 75,
+      "kota": "Medan",
+      "nama_restoran": "Restoran Koki Sunda",
+      "url_google_maps": "https://maps.google.com/maps?cid=4874835408307680170",
+      "foto_thumbnail": "images/places/thumb-075.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gurami Bakar Ciamis",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Nasi Liwet Daun Pisang",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Laid-back eatery with a terrace serving classic meat dishes, curries, fish & desserts, plus drinks.",
+      "detail_google_maps": {
+        "alamat": "Jl. Hasanuddin No.1, Petisah Hulu, Medan Baru, Kota Medan 20152",
+        "rating": 4.8,
+        "jumlah_ulasan": 11190,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "(061) 4534302",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": 3.5826873,
+      "longitude": 98.6666044
+    },
+    {
+      "id": 76,
+      "kota": "Medan",
+      "nama_restoran": "Lembur Kuring",
+      "url_google_maps": "https://maps.google.com/maps?cid=2294922721324513912",
+      "foto_thumbnail": "images/places/thumb-076.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Sate Ayam Bumbu Kacang",
+          "gambar_makanan": "images/places/place-29.jpg"
+        },
+        {
+          "nama": "Kepiting Saus Padang",
+          "gambar_makanan": "images/places/place-50.jpg"
+        },
+        {
+          "nama": "Ikan Gurame Bakar",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Expansive restaurant offering classic Javanese, Sundanese & seafood dishes, plus a garden & a pond.",
+      "detail_google_maps": {
+        "alamat": "Jl. T. Amir Hamzah No.85, Helvetia Tim., Medan Helvetia, Kota Medan 20124",
+        "rating": 4.6,
+        "jumlah_ulasan": 8473,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "(061) 8465515",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": 3.6085046,
+      "longitude": 98.6530564
+    },
+    {
+      "id": 77,
+      "kota": "Medan",
+      "nama_restoran": "Wajir Seafood",
+      "url_google_maps": "https://maps.google.com/maps?cid=8411340562199915511",
+      "foto_thumbnail": "images/places/thumb-077.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Telur Asin",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Tomyam Seafood Soup",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Kepiting Lunak Lada Hitam",
+          "gambar_makanan": "images/places/place-50.jpg"
+        }
+      ],
+      "deskripsi": "Traditional seafood specialties in a lively restaurant offering unpretentious outdoor dining.",
+      "detail_google_maps": {
+        "alamat": "Jl. Kol. Sugiono No.3i, A U R, Medan Maimun, Kota Medan 20151",
+        "rating": 4.6,
+        "jumlah_ulasan": 13559,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0813-3835-6088",
+        "jam_buka": "Senin–Sabtu: 16.00–22.30; Minggu: 11.00–22.30"
+      },
+      "latitude": 3.5836214,
+      "longitude": 98.680479
+    },
+    {
+      "id": 78,
+      "kota": "Medan",
+      "nama_restoran": "Penthouse on 19th - Restaurant & Rooftop Bar Medan",
+      "url_google_maps": "https://maps.google.com/maps?cid=4156461910664305198",
+      "foto_thumbnail": "images/places/thumb-078.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Indonesian Beef Ribs Aglio Olio",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Spanish Wagyu Nachos",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Truffle Fries",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Fine dining dan rooftop bar di lantai 19 Medan dengan hidangan premium dan pemandangan kota.",
+      "detail_google_maps": {
+        "alamat": "Grand Jati Junction, Soho Tower Lvl. 19, Jl. Perintis Kemerdekaan No.3A, Medan Timur 20218",
+        "rating": 4.8,
+        "jumlah_ulasan": 1037,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0811-6060-0190",
+        "jam_buka": "Senin–Kamis: 14.00–01.00; Jumat–Minggu: 14.00–02.00"
+      },
+      "latitude": 3.5965588,
+      "longitude": 98.6794131
+    },
+    {
+      "id": 79,
+      "kota": "Medan",
+      "nama_restoran": "Budaya Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=12140586251340249565",
+      "foto_thumbnail": "images/places/thumb-079.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Kampoeng",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Ikan Gurami Saos Telur Asin",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Nasi Bakar Si Mbok",
+          "gambar_makanan": "images/places/place-31.jpg"
+        }
+      ],
+      "deskripsi": "Sophisticated, relaxed venue with outdoor seating serving cocktails & updated local classics.",
+      "detail_google_maps": {
+        "alamat": "Jl. Medan - Pematang Siantar, Ujung Serdang, Tj. Morawa, Deli Serdang 20362",
+        "rating": 4.4,
+        "jumlah_ulasan": 6539,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "(061) 7944333",
+        "jam_buka": "Senin–Minggu: 11.00–21.00"
+      },
+      "latitude": 3.5261285,
+      "longitude": 98.7591073
+    },
+    {
+      "id": 80,
+      "kota": "Medan",
+      "nama_restoran": "Tip Top Restaurant",
+      "url_google_maps": "https://maps.google.com/maps?cid=12929238101265473138",
+      "foto_thumbnail": "images/places/thumb-080.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Beef Steak Lidah",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Steak Ikan",
+          "gambar_makanan": "images/places/place-05.jpg"
+        },
+        {
+          "nama": "Bitterballen",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Relaxed, enduring bakery & restaurant featuring Western & Asian dishes.",
+      "detail_google_maps": {
+        "alamat": "Jl. Jend. Ahmad Yani No.92 A-B, Kesawan, Medan Barat, Kota Medan 20212",
+        "rating": 4.4,
+        "jumlah_ulasan": 6004,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "(061) 4514442",
+        "jam_buka": "Senin–Minggu: 08.00–21.30"
+      },
+      "latitude": 3.5859036,
+      "longitude": 98.6797125
+    },
+    {
+      "id": 81,
+      "kota": "Medan",
+      "nama_restoran": "Palm Beach Seafood Medan",
+      "url_google_maps": "https://maps.google.com/maps?cid=16809252192829385126",
+      "foto_thumbnail": "images/places/thumb-081.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Palm Beach Signature Chilli Crab",
+          "gambar_makanan": "images/places/place-50.jpg"
+        },
+        {
+          "nama": "Blackpepper Crab",
+          "gambar_makanan": "images/places/place-50.jpg"
+        },
+        {
+          "nama": "Crispy Fragrant Duck",
+          "gambar_makanan": "images/places/place-41.jpg"
+        }
+      ],
+      "deskripsi": "Singapore's Authentic Seafood Restaurant since 1956 presenting authentic Singaporean dining experience.",
+      "detail_google_maps": {
+        "alamat": "Jl. Teuku Daud No.3, Madras Hulu, Medan Polonia, Kota Medan 20151",
+        "rating": 4.9,
+        "jumlah_ulasan": 665,
+        "kisaran_harga": "Rp250.000+",
+        "nomor_telepon": "0811-6078-277",
+        "jam_buka": "Senin–Minggu: 11.30–15.00 & 17.30–22.30"
+      },
+      "latitude": 3.582306,
+      "longitude": 98.674969
+    },
+    {
+      "id": 82,
+      "kota": "Medan",
+      "nama_restoran": "Restoran Miramar",
+      "url_google_maps": "https://maps.google.com/maps?cid=1575408522254611728",
+      "foto_thumbnail": "images/places/thumb-082.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Rendang Sapi",
+          "gambar_makanan": "images/places/place-34.jpg"
+        },
+        {
+          "nama": "Gulai Kambing",
+          "gambar_makanan": "images/places/place-46.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "RESTORAN KAYA AKAN CITA RASA INDONESIA",
+      "detail_google_maps": {
+        "alamat": "Jl. Pemuda No.11 ABC, A U R, Medan Maimun, Kota Medan 20212",
+        "rating": 4.4,
+        "jumlah_ulasan": 1686,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "(061) 4555691",
+        "jam_buka": "Senin–Minggu: 10.00–20.30"
+      },
+      "latitude": 3.5825398,
+      "longitude": 98.6820433
+    },
+    {
+      "id": 83,
+      "kota": "Makassar",
+      "nama_restoran": "Plataran Makassar",
+      "url_google_maps": "https://maps.google.com/maps?cid=5608653779821941846",
+      "foto_thumbnail": "images/places/thumb-083.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Bakar Jimbaran",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Laksa Udang Sunda Kelapa",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Mie Cakalang Rica-Rica",
+          "gambar_makanan": "images/places/place-32.jpg"
+        }
+      ],
+      "deskripsi": "Plataran Summarecon Mutiara Makassar offers iconic refined Indonesian dining and event venue in South Sulawesi.",
+      "detail_google_maps": {
+        "alamat": "Jl. Mutiara Boulevard, Bulurokeng, Biringkanaya, Kota Makassar 90243",
+        "rating": 4.9,
+        "jumlah_ulasan": 921,
+        "kisaran_harga": null,
+        "nomor_telepon": "(0411) 3008888",
+        "jam_buka": "Senin–Jumat & Minggu: 11.00–22.00; Sabtu: 07.00–22.00"
+      },
+      "latitude": -5.0781105,
+      "longitude": 119.502832
+    },
+    {
+      "id": 84,
+      "kota": "Makassar",
+      "nama_restoran": "Pallubasa Serigala",
+      "url_google_maps": "https://maps.google.com/maps?cid=10220813440288344618",
+      "foto_thumbnail": "images/places/thumb-084.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Pallubasa Serigala",
+          "gambar_makanan": "images/places/place-53.jpg"
+        },
+        {
+          "nama": "Pallubasa Dengan Telur Mentah",
+          "gambar_makanan": "images/places/place-53.jpg"
+        },
+        {
+          "nama": "Coto Makassar",
+          "gambar_makanan": "images/places/place-53.jpg"
+        }
+      ],
+      "deskripsi": "Rumah makan legendaris khas Makassar sejak 1987 yang menyajikan pallubasa berkuah rempah dengan kelapa sangrai.",
+      "detail_google_maps": {
+        "alamat": "Jl. Serigala No.56, Mamajang Dalam, Mamajang, Kota Makassar 90132",
+        "rating": 4.7,
+        "jumlah_ulasan": 18598,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0853-4208-6888",
+        "jam_buka": "Senin–Minggu: 08.00–23.30"
+      },
+      "latitude": -5.1593586,
+      "longitude": 119.4212885
+    },
+    {
+      "id": 85,
+      "kota": "Makassar",
+      "nama_restoran": "Rumah Makan & Catering Ulu Juku'",
+      "url_google_maps": "https://maps.google.com/maps?cid=18005541203322452362",
+      "foto_thumbnail": "images/places/thumb-085.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gulai Kepala Kakap",
+          "gambar_makanan": "images/places/place-46.jpg"
+        },
+        {
+          "nama": "Konro Bakar",
+          "gambar_makanan": "images/places/place-07.jpg"
+        },
+        {
+          "nama": "Ikan Bakar Bandeng Tanpa Tulang",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan yg menyajikan aneka hidangan khas Makassar, aneka kue traditional, dan minuman.",
+      "detail_google_maps": {
+        "alamat": "Jl. Prof. Abdurahman Basalamah No.99A, Karampuang, Panakkukang, Makassar 90231",
+        "rating": 4.5,
+        "jumlah_ulasan": 3771,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "(0411) 421414",
+        "jam_buka": "Senin–Minggu: 09.00–22.00"
+      },
+      "latitude": -5.1450656,
+      "longitude": 119.4524521
+    },
+    {
+      "id": 86,
+      "kota": "Makassar",
+      "nama_restoran": "R.M Nelayan",
+      "url_google_maps": "https://maps.google.com/maps?cid=6891639062294171504",
+      "foto_thumbnail": "images/places/thumb-086.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Ikan Bakar Rica Rica",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Ikan Kudu-Kudu Goreng",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Cumi Teropong Goreng Asam",
+          "gambar_makanan": "images/places/place-07.jpg"
+        }
+      ],
+      "deskripsi": "RM. Nelayan menyajikan aneka olahan seafood segar dan rica-rica khas Makassar dengan cita rasa autentik.",
+      "detail_google_maps": {
+        "alamat": "Jl. Ali Malaka No.25, Maloku, Makassar 90112",
+        "rating": 4.6,
+        "jumlah_ulasan": 3784,
+        "kisaran_harga": null,
+        "nomor_telepon": "(0411) 3610523",
+        "jam_buka": "Senin–Minggu: 11.00–21.00"
+      },
+      "latitude": -5.140777,
+      "longitude": 119.4079165
+    },
+    {
+      "id": 87,
+      "kota": "Makassar",
+      "nama_restoran": "Ratu Gurih Seafood Market & Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=17147229407082254687",
+      "foto_thumbnail": "images/places/thumb-087.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Telur Asin",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Ikan Bakar Rica",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Udang Goreng Gandum",
+          "gambar_makanan": "images/places/place-08.jpg"
+        }
+      ],
+      "deskripsi": null,
+      "detail_google_maps": {
+        "alamat": "Jl. Lamaddukelleng No.9, Losari, Ujung Pandang, Makassar 90112",
+        "rating": 4.5,
+        "jumlah_ulasan": 2755,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "0851-0006-5363",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -5.1466937,
+      "longitude": 119.4112549
+    },
+    {
+      "id": 88,
+      "kota": "Makassar",
+      "nama_restoran": "RM Apong Seafood",
+      "url_google_maps": "https://maps.google.com/maps?cid=3848321187520048798",
+      "foto_thumbnail": "images/places/thumb-088.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Udang Kipas Bakar Madu",
+          "gambar_makanan": "images/places/place-08.jpg"
+        },
+        {
+          "nama": "Kepiting Saus Padang",
+          "gambar_makanan": "images/places/place-50.jpg"
+        },
+        {
+          "nama": "Ikan Kudukudu Goreng",
+          "gambar_makanan": "images/places/place-30.jpg"
+        }
+      ],
+      "deskripsi": "Casual seafood joint serving Indonesian-style grilled fish, crab, clams & more in bright, cozy digs.",
+      "detail_google_maps": {
+        "alamat": "Jl. Boulevard No.52, Masale, Panakkukang, Makassar 90231",
+        "rating": 4.5,
+        "jumlah_ulasan": 4292,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0822-1717-1519",
+        "jam_buka": "Senin–Minggu: 11.00–22.00"
+      },
+      "latitude": -5.1566529,
+      "longitude": 119.4446106
+    },
+    {
+      "id": 89,
+      "kota": "Makassar",
+      "nama_restoran": "Rumah Makan Muda Mudi",
+      "url_google_maps": "https://maps.google.com/maps?cid=2646253382264355303",
+      "foto_thumbnail": "images/places/thumb-089.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Mie Titi",
+          "gambar_makanan": "images/places/place-32.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Merah",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Jalangkote",
+          "gambar_makanan": "images/places/place-19.png"
+        }
+      ],
+      "deskripsi": "Popular choice for homey Makassar dishes like mixed rice in unpretentious surroundings.",
+      "detail_google_maps": {
+        "alamat": "Jl. Rusa No.45 A, Maricaya, Makassar 90142",
+        "rating": 4.5,
+        "jumlah_ulasan": 3345,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0851-0533-1588",
+        "jam_buka": "Senin–Minggu: 08.00–22.00"
+      },
+      "latitude": -5.1508775,
+      "longitude": 119.4219834
+    },
+    {
+      "id": 90,
+      "kota": "Makassar",
+      "nama_restoran": "Kyouchii",
+      "url_google_maps": "https://maps.google.com/maps?cid=3874213115515760904",
+      "foto_thumbnail": "images/places/thumb-090.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Inari Salmon Volcano",
+          "gambar_makanan": "images/places/place-49.jpg"
+        },
+        {
+          "nama": "Salmon Salad Gunkan",
+          "gambar_makanan": "images/places/place-49.jpg"
+        },
+        {
+          "nama": "Beef Floss Gunkan",
+          "gambar_makanan": "images/places/place-49.jpg"
+        }
+      ],
+      "deskripsi": "Bright, airy cafe with cheerful colors popular for photos, Asian food & creative desserts.",
+      "detail_google_maps": {
+        "alamat": "Living Plaza Latanete, Jl. Sungai Saddang Lama No.15, Ujung Pandang, Makassar 90141",
+        "rating": 4.8,
+        "jumlah_ulasan": 2510,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "(0411) 3616200",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -5.1456699,
+      "longitude": 119.4197769
+    },
+    {
+      "id": 91,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Canting Londo Kitchen",
+      "url_google_maps": "https://maps.google.com/maps?cid=2420915409641370028",
+      "foto_thumbnail": "images/places/thumb-091.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Goreng Londo",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Fish N Chips",
+          "gambar_makanan": "images/places/place-09.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Restoran bergaya kolonial di Kampung Batik Laweyan yang menyajikan hidangan Italia, Jepang, Chinese, Barat, dan Nusantara.",
+      "detail_google_maps": {
+        "alamat": "Jl. Dr. Rajiman No.525, Laweyan, Surakarta 57148",
+        "rating": 4.8,
+        "jumlah_ulasan": 4249,
+        "kisaran_harga": "Rp50.000–Rp150.000",
+        "nomor_telepon": "(0271) 7470999",
+        "jam_buka": "Senin–Kamis & Minggu: 10.00–22.00; Jumat–Sabtu: 10.00–23.00"
+      },
+      "latitude": -7.5696252,
+      "longitude": 110.7960494
+    },
+    {
+      "id": 92,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Kampung kecil Solo",
+      "url_google_maps": "https://maps.google.com/maps?cid=12757997112409965318",
+      "foto_thumbnail": "images/places/thumb-092.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Gurame Goreng Telur Asin",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Iga Bakar Madu",
+          "gambar_makanan": "images/places/place-37.jpg"
+        },
+        {
+          "nama": "Bebek Goreng",
+          "gambar_makanan": "images/places/place-41.jpg"
+        }
+      ],
+      "deskripsi": "Kampung Kecil Solo",
+      "detail_google_maps": {
+        "alamat": "Jl. Walter Monginsidi No.14, Tegalrejo, Jebres, Surakarta 57128",
+        "rating": 4.9,
+        "jumlah_ulasan": 14350,
+        "kisaran_harga": "Rp25.000–Rp75.000",
+        "nomor_telepon": "0811-1386-989",
+        "jam_buka": "Senin–Minggu: 10.00–22.00"
+      },
+      "latitude": -7.5598846,
+      "longitude": 110.8329175
+    },
+    {
+      "id": 93,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Pracimasana Mangkunegaran",
+      "url_google_maps": "https://maps.google.com/maps?cid=8362482033540238506",
+      "foto_thumbnail": "images/places/thumb-093.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Lidah Gongso",
+          "gambar_makanan": "images/places/place-38.jpg"
+        },
+        {
+          "nama": "Dendeng Age",
+          "gambar_makanan": "images/places/place-33.jpg"
+        },
+        {
+          "nama": "Bebek Asap Asem Jawi",
+          "gambar_makanan": "images/places/place-41.jpg"
+        }
+      ],
+      "deskripsi": "Restoran di kawasan bersejarah Mangkunegaran dengan santapan mewah bernuansa kerajaan Jawa.",
+      "detail_google_maps": {
+        "alamat": "Jl. RA Kartini, Timuran, Banjarsari, Surakarta 57131",
+        "rating": 4.8,
+        "jumlah_ulasan": 3586,
+        "kisaran_harga": null,
+        "nomor_telepon": "0813-2615-9199",
+        "jam_buka": "Senin–Kamis: 12.00–20.30; Jumat–Sabtu: 10.00–22.00; Minggu: 10.00–20.00"
+      },
+      "latitude": -7.5653666,
+      "longitude": 110.8220057
+    },
+    {
+      "id": 94,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Alamama Resto",
+      "url_google_maps": "https://maps.google.com/maps?cid=4650735961147283718",
+      "foto_thumbnail": "images/places/thumb-094.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Soto Betawi Bang Rojali",
+          "gambar_makanan": "images/places/place-44.jpg"
+        },
+        {
+          "nama": "Nasi Langgi",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Ayam Goreng Sambal Kecombrang",
+          "gambar_makanan": "images/places/place-04.jpg"
+        }
+      ],
+      "deskripsi": "Restoran keluarga dengan menu nusantara, western, dan fusion di bangunan heritage bernuansa homy.",
+      "detail_google_maps": {
+        "alamat": "Jl. Gajahmada No.42, Timuran, Banjarsari, Surakarta 57131",
+        "rating": 4.7,
+        "jumlah_ulasan": 2090,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "0851-1365-3975",
+        "jam_buka": "Senin–Jumat & Minggu: 10.00–22.00; Sabtu: 10.00–23.00"
+      },
+      "latitude": -7.5677995,
+      "longitude": 110.8176833
+    },
+    {
+      "id": 95,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Adem Ayem Resto Slamet Riyadi",
+      "url_google_maps": "https://maps.google.com/maps?cid=12149839147994927188",
+      "foto_thumbnail": "images/places/thumb-095.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Gudeg Istimewa",
+          "gambar_makanan": "images/places/place-47.png"
+        },
+        {
+          "nama": "Nasi Liwet",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Rawon",
+          "gambar_makanan": "images/places/place-48.jpg"
+        }
+      ],
+      "deskripsi": "Enduring restaurant offering classic fried chicken & rice dishes, plus shared plates & drinks.",
+      "detail_google_maps": {
+        "alamat": "Jl. Slamet Riyadi No.342, Penumping, Laweyan, Surakarta 57141",
+        "rating": 4.5,
+        "jumlah_ulasan": 12784,
+        "kisaran_harga": "Rp50.000–Rp75.000",
+        "nomor_telepon": "(0271) 712891",
+        "jam_buka": "Senin–Minggu: 06.00–21.00"
+      },
+      "latitude": -7.5660391,
+      "longitude": 110.809115
+    },
+    {
+      "id": 96,
+      "kota": "Solo / Surakarta",
+      "nama_restoran": "Dapur Solo Hj. Indrat (Edutorium UMS)",
+      "url_google_maps": "https://maps.google.com/maps?cid=13593024782276106081",
+      "foto_thumbnail": "images/places/thumb-096.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Tengkleng Kambing",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Ayam Bakar",
+          "gambar_makanan": "images/places/place-10.jpg"
+        }
+      ],
+      "deskripsi": "Keagungan Citarasa Tradisi",
+      "detail_google_maps": {
+        "alamat": "Jl. Adi Sucipto, Karangasem, Laweyan, Surakarta 57145",
+        "rating": 4.6,
+        "jumlah_ulasan": 5180,
+        "kisaran_harga": "Rp25.000–Rp50.000",
+        "nomor_telepon": "0815-6760-0100",
+        "jam_buka": "Senin–Minggu: 07.00–21.00"
+      },
+      "latitude": -7.5458668,
+      "longitude": 110.7728385
+    },
+    {
+      "id": 97,
+      "kota": "Bogor",
+      "nama_restoran": "PASIR ANGIN PAS",
+      "url_google_maps": "https://maps.google.com/maps?cid=279338417071406811",
+      "foto_thumbnail": "images/places/thumb-097.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Tempong Empal",
+          "gambar_makanan": "images/places/place-27.jpg"
+        },
+        {
+          "nama": "Sop Buntut",
+          "gambar_makanan": "images/places/place-39.jpg"
+        },
+        {
+          "nama": "Nasi Goreng Tuna",
+          "gambar_makanan": "images/places/place-36.jpg"
+        }
+      ],
+      "deskripsi": "Fusion dishes served in a casual cafe set in a sprawling forest with a terrace & mountain views.",
+      "detail_google_maps": {
+        "alamat": "Jl. Haji Sobari Raya, Pasir Angin, Megamendung, Kab. Bogor 16770",
+        "rating": 4.7,
+        "jumlah_ulasan": 11036,
+        "kisaran_harga": "Rp50.000–Rp100.000",
+        "nomor_telepon": "0811-1182-991",
+        "jam_buka": "Senin–Minggu: 08.00–21.00"
+      },
+      "latitude": -6.6450657,
+      "longitude": 106.8667755
+    },
+    {
+      "id": 98,
+      "kota": "Bogor",
+      "nama_restoran": "Gurih 7 Bogor - Saung Lesehan & Kuliner Sunda",
+      "url_google_maps": "https://maps.google.com/maps?cid=10740527188575408927",
+      "foto_thumbnail": "images/places/thumb-098.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Liwet",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Cumi Goreng Tepung",
+          "gambar_makanan": "images/places/place-07.jpg"
+        },
+        {
+          "nama": "Sayur Asem",
+          "gambar_makanan": "images/places/place-40.jpg"
+        }
+      ],
+      "deskripsi": "Casual open-air restaurant presenting family-style Indonesian fare & Sundanese specialties.",
+      "detail_google_maps": {
+        "alamat": "Jl. Raya Pajajaran No.102, Bantarjati, Bogor Utara, Kota Bogor 16153",
+        "rating": 4.7,
+        "jumlah_ulasan": 41596,
+        "kisaran_harga": "Rp50.000–Rp175.000",
+        "nomor_telepon": "(0251) 8317889",
+        "jam_buka": "Senin–Kamis & Minggu: 09.00–21.00; Jumat–Sabtu: 09.00–22.00"
+      },
+      "latitude": -6.5738623,
+      "longitude": 106.8075457
+    },
+    {
+      "id": 99,
+      "kota": "Bogor",
+      "nama_restoran": "Kluwih Sunda Authentic",
+      "url_google_maps": "https://maps.google.com/maps?cid=11965950319380810554",
+      "foto_thumbnail": "images/places/thumb-099.jpg",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Paket Nasi Tutug Oncom Ayam Bakar",
+          "gambar_makanan": "images/places/place-03.webp"
+        },
+        {
+          "nama": "Nasi Goreng Kambing",
+          "gambar_makanan": "images/places/place-36.jpg"
+        },
+        {
+          "nama": "Soto Bogor",
+          "gambar_makanan": "images/places/place-44.jpg"
+        }
+      ],
+      "deskripsi": "Easygoing restaurant serving traditional Sundanese fare in a light-filled space with a terrace.",
+      "detail_google_maps": {
+        "alamat": "Jl. Bina Marga No.12, Baranangsiang, Bogor Timur, Kota Bogor 16143",
+        "rating": 4.5,
+        "jumlah_ulasan": 12550,
+        "kisaran_harga": "Rp50.000–Rp125.000",
+        "nomor_telepon": "0815-1913-5912",
+        "jam_buka": "Senin–Jumat: 11.00–21.00; Sabtu–Minggu: 10.00–21.00"
+      },
+      "latitude": -6.6029521,
+      "longitude": 106.8109593
+    },
+    {
+      "id": 100,
+      "kota": "Bogor",
+      "nama_restoran": "Bumi Aki Bogor - Restoran Keluarga",
+      "url_google_maps": "https://maps.google.com/maps?cid=7269096409712078318",
+      "foto_thumbnail": "images/places/thumb-100.png",
+      "tipe_thumbnail": "foto_google_maps",
+      "menu_makanan": [
+        {
+          "nama": "Nasi Liwet",
+          "gambar_makanan": "images/places/place-31.jpg"
+        },
+        {
+          "nama": "Gurame Mak Combrang",
+          "gambar_makanan": "images/places/place-30.jpg"
+        },
+        {
+          "nama": "Sop Buntut Spesial",
+          "gambar_makanan": "images/places/place-39.jpg"
+        }
+      ],
+      "deskripsi": "Tempat makan khas Sunda & lainnya yg bernuansa alam dan nyaman, plus parkir dan tempat main anak2.",
+      "detail_google_maps": {
+        "alamat": "Jl. Raya Pajajaran No.51, Bantarjati, Bogor Utara, Kota Bogor 16153",
+        "rating": 4.7,
+        "jumlah_ulasan": 21630,
+        "kisaran_harga": "Rp75.000–Rp225.000",
+        "nomor_telepon": "0811-1558-518",
+        "jam_buka": "Senin–Jumat & Minggu: 07.00–22.00; Sabtu: 07.00–23.00"
+      },
+      "latitude": -6.5839572,
+      "longitude": 106.8057975
+    }
+  ]
+}
