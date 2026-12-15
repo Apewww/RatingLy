@@ -38,6 +38,32 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
+    public function showRegister(): View
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => 'member',
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/')->with('info', "Selamat datang, {$user->name}! Akun Member Anda berhasil dibuat.");
+    }
+
     public function quickLogin(Request $request): RedirectResponse
     {
         $role = $request->input('role', 'admin');

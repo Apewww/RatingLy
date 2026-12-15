@@ -121,12 +121,12 @@ class AdminModerationTest extends TestCase
         $this->assertEquals($this->admin->id, $reviewA->verified_by);
         $this->assertNotNull($reviewA->verified_at);
 
-        // Weighted calculation:
-        // Review A (verified): 5.0 * 2 = 10.0
-        // Review B (unverified): 3.0 * 1 = 3.0
-        // Total = 13.0 / 3 = 4.33
+        // Weighted calculation (PRD §5.4):
+        // Review A (verified): 5.0 * 1.5 = 7.5
+        // Review B (unverified): 3.0 * 1.0 = 3.0
+        // Total = 10.5 / 2.5 = 4.20
         $this->place->refresh();
-        $this->assertEquals(4.33, (float) $this->place->avg_rating);
+        $this->assertEquals(4.20, (float) $this->place->avg_rating);
         $this->assertEquals(2, $this->place->total_reviews);
     }
 

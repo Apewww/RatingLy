@@ -1,121 +1,126 @@
 # RatingLy Git & Development Workflow Guide
 
-Panduan alur kerja (*development workflow*) standar untuk seluruh pengembang kelompok dan AI Agent (Antigravity, Cursor, Claude Code, GitHub Copilot) pada repositori **RatingLy (Laravel 11)**.
+Panduan alur kerja standar untuk seluruh pengembang kelompok (**Rafly, Febrian, Diden, Reqi, Ridwan**) dan seluruh AI Coding Agent (Antigravity, Cursor, Claude Code, Codex, GitHub Copilot, Windsurf) pada repositori **RatingLy (Laravel 11)**.
 
 ---
 
 ## 1. Skema Percabangan (Branching Model)
 
-Proyek ini menerapkan model branching terstruktur dengan tiga tingkatan branch:
-
 ```text
-main (Production Release / Demo Kampus)
+production (Live auto-deploy ke ratingly.raflylabs.com)
   ▲
-  │ (Pull Request teruji & disetujui)
+main (Snapshot Stabil / Demo Kampus & Laporan)
+  ▲
+  │ (Pull Request teruji & disetujui pemilik repo)
 development (Integrasi Bersama / Staging)
   ▲
-  │ (Pull Request per fitur)
-feat/modul-{nomor}-{nama-fitur} (Branch Pengembang / AI Agent)
+  │ (Pull Request per modul)
+feat/modul-{n}-{slug} (Branch Kerja Anggota / AI Agent)
 ```
 
-### Penjelasan Cabang:
-- **`main`**: Snapshot kode stabil untuk demo dan laporan kampus. **Dilarang melakukan *direct push*.** Hanya menerima Pull Request dari `development`, dan merge hanya boleh dilakukan pemilik repo (`@Apewww`).
-- **`production`**: Branch live yang ter-auto-deploy ke `ratingly.raflylabs.com`. **Dilarang melakukan *direct push*.** Hanya menerima PR dari `development`.
-- **`development`**: Cabang penggabungan aktif seluruh fitur kelompok. Semua pengujian integrasi dilakukan di sini. PR yang menargetkan branch ini pun hanya boleh di-merge oleh pemilik repo setelah disetujui.
-- **`feat/...`**: Cabang kerja spesifik untuk satu fitur. Selalu dibuat dari branch `development` terbaru.
-- **`fix/...`**: Cabang untuk perbaikan bug yang ditemukan saat tahap integrasi atau QA.
+- **`main`**: Snapshot stabil untuk demo dan laporan kampus. **Dilarang *direct push*.** Hanya menerima PR dari `development`.
+- **`production`**: Branch live auto-deploy ke `ratingly.raflylabs.com`. **Dilarang *direct push*.** Hanya menerima PR dari `development`.
+- **`development`**: Cabang integrasi seluruh modul. Semua branch fitur dibuat dari sini dan diajukan kembali ke sini lewat Pull Request.
+- **`feat/modul-{n}-{slug}` / `fix/{slug}`**: Branch kerja spesifik satu fitur/perbaikan untuk satu anggota/agent.
 
 ---
 
-## 2. Alur Kerja Harian (Step-by-Step Cycle)
+## 2. Alur Kerja Standar (Step-by-Step untuk Developer & AI Agent)
 
-Setiap anggota kelompok atau AI Agent wajib mengikuti 6 langkah berikut:
+### Langkah 0: Pre-Flight Check (Wajib bagi AI Agent sebelum mengetik kode)
+1. Baca [PRD.md](./PRD.md) (§5 kontrak beku, §6 skema tabel, §9.1 batas file) dan [AGENTS.md](./AGENTS.md).
+2. Pastikan nama **Controller, Method, Service, Request, Query Scope, dan Route** sama persis dengan tabel §5 PRD (jangan mengarang nama alias sendiri).
+3. Verifikasi tugas termasuk cakupan **Orang 1–5** yang mana agar tidak menyentuh file milik anggota lain.
 
-### Langkah 1: Sinkronisasi Branch Development Terbaru
-Sebelum memulai pekerjaan baru, pastikan branch lokal Anda sinkron:
+### Langkah 1: Sinkronisasi Branch `development` Terbaru
 ```bash
 git checkout development
 git pull origin development
 ```
 
-### Langkah 2: Buat Feature Branch Baru
-Gunakan konvensi penamaan: `feat/modul-{nomor}-{nama-fitur}` atau `fix/{isu-yang-diperbaiki}`.
+### Langkah 2: Buat Branch Kerja Baru
+Gunakan format seragam `feat/modul-{n}-{slug}` atau `fix/{slug}`:
 ```bash
-# Contoh untuk Modul 4 (Rating Multi-Kriteria)
+# Contoh Orang 1 (Modul 4)
 git checkout -b feat/modul-4-criteria-slider
 
-# Contoh untuk Modul 3 (Katalog Filter)
+# Contoh Orang 2 (Modul 3)
 git checkout -b feat/modul-3-catalog-filter
+
+# Contoh Orang 5 (Modul 1)
+git checkout -b feat/modul-1-register-profile
 ```
 
-### Langkah 3: Eksekusi Kode Sesuai Standar SDD & Clean Code
-- Terapkan **Service Layer Pattern**: controller ramping (< 80 baris), logika bisnis di `app/Services/`.
-- Validasi input form melalui **Form Requests** di `app/Http/Requests/`.
-- Gunakan komponen **Anti-Slop UI** (Tailwind CSS netral + Lucide SVG Icons, tanpa emoji norak di tombol/badge).
-- Pastikan hanya menyentuh file dalam domain modul masing-masing (lihat pembagian di [**AGENTS.md**](./AGENTS.md)).
+### Langkah 3: Implementasi Sesuai Kaidah Clean Code & Batas Modul
+- Terapkan seluruh kaidah arsitektur, batas ukuran kode, keamanan, dan UI Anti-Slop di [**AGENTS.md**](./AGENTS.md).
+- Pastikan nama kelas, method, route, dan kolom mengikuti kontrak beku di [**PRD.md §5–§6**](./PRD.md), dan hanya mengubah file milik Orang/Modul Anda ([**PRD.md §9.1**](./PRD.md#L246)).
+- Untuk `routes/web.php`, gunakan mode *append-only* di dalam blok komentar `// ==== Modul N ====`. Jangan mengedit `layouts/*`, `migrations/*`, atau `RatingLySeeder.php` tanpa izin pemilik repo.
 
-### Langkah 4: Verifikasi & Self-Check Lokal
-Sebelum melakukan commit, jalankan pengujian lokal:
+### Langkah 4: Verifikasi & Self-Audit Lokal Sebelum Commit
+Sebelum melakukan commit, developer dan AI Agent wajib memastikan semua pemeriksaan berikut bersih:
 ```bash
-# 1. Jalankan migrasi database
-php artisan migrate
+# 1. Jalankan migrasi & seeder jika menyentuh struktur/data
+php artisan migrate:fresh --seed
 
-# 2. Pastikan build aset frontend bersih
-npm run build
-
-# 3. Jalankan automated test (jika ada)
+# 2. Jalankan minimal Feature Test modul + seluruh test suite
 php artisan test
-```
 
-### Langkah 5: Commit Menggunakan Conventional Commits
-Format pesan commit:
-`<tipe>(<scope>): <penjelasan ringkas menggunakan kata kerja imperatif>`
+# 3. Cek style PSR-12 jika Laravel Pint terpasang
+vendor/bin/pint --test
+
+# 4. Pastikan build aset Tailwind/Vite bersih
+npm run build
+```
+Lakukan pula pemeriksaan cepat atas file yang diubah:
+- Tidak ada file milik Orang/Modul lain yang ikut termodifikasi (`git diff --name-only`).
+- Tidak ada `validate(` di dalam `app/Http/Controllers/`.
+- Tidak ada `::where(` / `::count(` / `DB::` di dalam `resources/views/`.
+- Skor rating menggunakan `DECIMAL(2,1)` / `DECIMAL(3,2)`, bukan `float`.
+
+### Langkah 5: Commit dengan Conventional Commits
+Gunakan format: `<tipe>(modul-{n}): <penjelasan ringkas imperatif>`
 
 | Tipe | Penggunaan | Contoh |
 | :--- | :--- | :--- |
-| **`feat`** | Penambahan fitur baru | `feat(review): implement 4-criteria interactive slider form` |
-| **`fix`** | Perbaikan bug | `fix(catalog): resolve price range query filtering mismatch` |
-| **`refactor`** | Perapihan kode tanpa ubah fungsi | `refactor(place): extract average score math into PlaceService` |
-| **`docs`** | Pembaruan dokumentasi/panduan | `docs(workflow): add pull request review checklist` |
-| **`test`** | Penambahan atau perbaikan unit test | `test(auth): add feature test for verified member role` |
+| **`feat`** | Penambahan fitur baru | `feat(modul-4): tambah form slider 4 kriteria dan upload struk` |
+| **`fix`** | Perbaikan bug | `fix(modul-3): perbaiki filter minWifiScore saat nilai kosong` |
+| **`refactor`** | Perapihan kode tanpa ubah fungsi | `refactor(modul-2): pisah logika galeri foto ke PlaceService` |
+| **`test`** | Penambahan/perbaikan test | `test(modul-1): tambah feature test registrasi dan update profil` |
+| **`docs`** | Pembaruan dokumentasi | `docs(workflow): samakan aturan clean code ai agent` |
 
 ```bash
-git add .
-git commit -m "feat(review): implement 4-criteria interactive slider form"
+git add <file-modul-sendiri>
+git commit -m "feat(modul-4): tambah form slider 4 kriteria dan upload struk"
 ```
 
-### Langkah 6: Push & Buat Pull Request (PR)
-Push cabang ke remote repository dan buka Pull Request ke branch **`development`**:
+### Langkah 6: Push & Buka Pull Request ke `development`
 ```bash
 git push -u origin feat/modul-4-criteria-slider
 ```
-Di antarmuka GitHub:
-1. Targetkan base branch ke **`development`** (BUKAN ke `main`).
-2. Isi deskripsi PR dengan ringkasan perubahan dan screenshot/bukti hasil pengujian lokal.
-3. Minta review dari rekan kelompok atau lead sebelum di-merge.
+Saat membuka PR di GitHub (target base: **`development`**, bukan `main`):
+1. Cantumkan **Modul & Orang ke berapa** yang dikerjakan.
+2. Jelaskan ringkas perubahan + daftar file yang disentuh (dan alasan bila menambah relasi/scope di Model).
+3. Lampirkan hasil `php artisan test` dan screenshot UI (Light/Dark jika menyentuh tampilan).
+4. Tunggu review & merge oleh pemilik repo (`@Apewww`).
 
 ---
 
-### 3. Checklist Sebelum Merge ke `development`
+## 3. Definition of Done & Checklist Review Sebelum Merge
 
-Setiap Pull Request harus memenuhi kriteria berikut:
-- [ ] Tidak ada konflik (*merge conflict*) dengan branch `development`.
-- [ ] Panjang method/fungsi maksimal 20–30 baris; controller maksimal 80–100 baris.
-- [ ] Parameter fungsi maksimal 3 argumen (gunakan DTO / array validated).
-- [ ] Alur fungsi menggunakan Guard Clauses / Early Return (tidak ada nested if-else piramida).
-- [ ] Logika kalkulasi bisnis berada di `app/Services/`, bukan berserakan di controller.
-- [ ] Validasi form menggunakan Form Request class.
-- [ ] Tidak ada eksekusi query database di dalam file `.blade.php`.
-- [ ] Aset gambar/struk tidak di-commit langsung ke git jika ukurannya besar (gunakan storage link atau seeder).
-- [ ] Format kode rapi sesuai PSR-12 / Laravel Pint (`vendor/bin/pint` jika tersedia).
-- [ ] UI mematuhi standar desain netral dan responsif di mobile & desktop (tanpa emoji norak).
+Setiap PR dari anggota maupun AI Agent wajib memenuhi seluruh poin berikut:
+- [ ] **Cakupan File**: Hanya menyentuh file milik Orang/Modul sendiri ([PRD.md §9.1](./PRD.md#L246)) + `routes/web.php` blok modul sendiri.
+- [ ] **Ukuran Kode**: Method ≤ 30 baris, Controller ≤ 100 baris, Service ≤ 200 baris, parameter ≤ 3, tanpa *nested if-else* > 2 level.
+- [ ] **Arsitektur Bersih**: Input tervalidasi di Form Request, logika bisnis di `app/Services/`, filter lewat Query Scope + *eager loading*, nol query DB di `.blade.php`.
+- [ ] **Konsistensi Domain**: Skor memakai `DECIMAL` (bukan `FLOAT`), bobot review lewat `RatingCalculationService` (`1.5×` vs `1.0×`), AJAX response memakai `{ "success", "count", "active" }`.
+- [ ] **UI Anti-Slop**: Responsif desktop (`1024px+`) dan mobile (`360px`), Light & Dark konsisten, memakai Lucide SVG tanpa emoji Unicode.
+- [ ] **Pengujian**: Ada minimal 1 Feature Test (`tests/Feature/`) yang menutup *happy path* + *authorization/validation failure*, dan `php artisan test` lulus 100%.
+- [ ] **Build & Lint**: `npm run build` sukses dan kode sesuai standar PSR-12 (`pint --test`).
 
 ---
 
-## 4. Rilis: `main` (demo/laporan) dan `production` (live)
+## 4. Rilis ke `main` dan `production`
 
-Rilis hanya dilakukan oleh pemilik repo (`@Apewww`) melalui Pull Request dari `development`:
-1. Pengujian integrasi menyeluruh di branch `development`.
-2. PR `development` -> `main` untuk snapshot stabil (dipakai saat demo dan laporan kampus).
-3. PR `development` -> `production` untuk memicu auto-deploy ke CT 113 Homelab (`ratingly.raflylabs.com`).
-4. Branch protection aktif di ketiga branch: PR + 1 approval dari code owner wajib, force-push dan penghapusan branch dilarang.
+Hanya dilakukan oleh pemilik repo (`@Apewww`) setelah integrasi di `development` stabil:
+1. `development` -> `main` lewat PR untuk snapshot demo dan laporan mata kuliah.
+2. `development` -> `production` lewat PR untuk memicu auto-deploy ke `ratingly.raflylabs.com`.
+3. Branch protection & `CODEOWNERS` aktif di `main`, `development`, dan `production` (PR + approval code owner wajib; dilarang force-push).
