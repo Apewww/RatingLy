@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -37,11 +36,6 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
-    public function isMember(): bool
-    {
-        return $this->role === 'member';
-    }
-
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
@@ -50,20 +44,5 @@ class User extends Authenticatable
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class);
-    }
-
-    public function bookmarks(): HasMany
-    {
-        return $this->hasMany(Bookmark::class);
-    }
-
-    public function bookmarkedPlaces(): BelongsToMany
-    {
-        return $this->belongsToMany(Place::class, 'bookmarks')->withTimestamps();
-    }
-
-    public function upvotes(): HasMany
-    {
-        return $this->hasMany(Upvote::class);
     }
 }

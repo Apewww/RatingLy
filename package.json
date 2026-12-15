@@ -15,7 +15,6 @@
         "vite": "^6.0.11"
     },
     "dependencies": {
-        "alpinejs": "^3.17.5",
-        "lucide": "^1.91.0"
+        "alpinejs": "^3.17.5"
     }
 }
