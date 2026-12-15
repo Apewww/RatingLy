@@ -2,129 +2,140 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
-use App\Models\Place;
-use App\Services\PlaceFilterService;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PlaceController extends Controller
 {
-    public function __construct(
-        private readonly PlaceFilterService $placeFilterService
-    ) {}
-
-    public function home(): View
-    {
-        $categories = Category::withCount('places')->get();
-        $popularPlaces = Place::with('category')
-            ->orderByDesc('avg_rating')
-            ->take(5)
-            ->get();
-
-        $bookmarkedIds = Auth::check()
-            ? Auth::user()->bookmarks()->pluck('place_id')->toArray()
-            : [];
-
-        return view('home', compact('categories', 'popularPlaces', 'bookmarkedIds'));
-    }
-
     public function index(Request $request): View
     {
-        $categories = [
-            (object) ['id' => 1, 'name' => 'Kafe', 'slug' => 'kafe'],
-            (object) ['id' => 2, 'name' => 'Resto', 'slug' => 'resto'],
-            (object) ['id' => 3, 'name' => 'WFC', 'slug' => 'wfc'],
-            (object) ['id' => 4, 'name' => 'Kaki Lima', 'slug' => 'kaki-lima'],
+        $categories = DB::table('categories')
+            ->select('id', 'name', 'slug')
+            ->orderBy('id')
+            ->get();
+
+        $areas = ['Semua Area', 'Cimahi', 'Dago', 'Braga', 'Ciumbuleuit', 'Riau', 'Buah Batu', 'Dipatiukur'];
+
+        $allFacilities = [
+            'Wi-Fi Cepat',
+            'Banyak Stopkontak',
+            'Ruang AC',
+            'Area Outdoor',
+            'Mushola',
+            'Parkir Luas',
         ];
 
-        $priceRanges = ['15k-40k', '25k-50k', '50k-100k', '100k+'];
+        $q = trim((string) $request->input('q', ''));
+        $area = trim((string) $request->input('area', 'Semua Area'));
+        $selectedCategories = $this->normalizeStringArray($request->input('categories', []));
+        $minWifi = (float) $request->input('min_wifi', 0);
+        $minTaste = (float) $request->input('min_taste', 0);
+        $minAmbience = (float) $request->input('min_ambience', 0);
+        $priceTier = trim((string) $request->input('price_tier', 'all'));
+        $selectedFacilities = $this->normalizeStringArray($request->input('facilities', []));
+        $onlyVerified50 = $request->boolean('only_verified_50');
+        $sort = trim((string) $request->input('sort', 'rating'));
+        $displayMode = trim((string) $request->input('view', 'grid'));
 
-        $dummyPlaces = collect([
-            (object) [
-                'id' => 1,
-                'name' => 'Titik Temu Coffee',
-                'address' => 'Jl. Jenderal Amir Machmud No. 120, Cimahi',
-                'category_id' => 1,
-                'category' => (object) ['id' => 1, 'name' => 'Kafe', 'slug' => 'kafe'],
-                'price_range' => '25k-50k',
-                'avg_total_score' => 4.75,
-                'avg_taste_score' => 4.6,
-                'avg_ambience_score' => 4.8,
-                'avg_wifi_socket_score' => 4.9,
-                'avg_price_value_score' => 4.7,
-                'cover_image' => null,
-                'created_at' => '2026-11-10',
-            ],
-            (object) [
-                'id' => 2,
-                'name' => 'Ruang Teduh WFC',
-                'address' => 'Jl. Kolonel Masturi No. 45, Cimahi',
-                'category_id' => 3,
-                'category' => (object) ['id' => 3, 'name' => 'WFC', 'slug' => 'wfc'],
-                'price_range' => '25k-50k',
-                'avg_total_score' => 4.50,
-                'avg_taste_score' => 4.2,
-                'avg_ambience_score' => 4.6,
-                'avg_wifi_socket_score' => 4.8,
-                'avg_price_value_score' => 4.4,
-                'cover_image' => null,
-                'created_at' => '2026-11-12',
-            ],
-            (object) [
-                'id' => 3,
-                'name' => 'Sae Rasa Resto',
-                'address' => 'Jl. Raya Cibabat No. 88, Cimahi',
-                'category_id' => 2,
-                'category' => (object) ['id' => 2, 'name' => 'Resto', 'slug' => 'resto'],
-                'price_range' => '50k-100k',
-                'avg_total_score' => 4.30,
-                'avg_taste_score' => 4.7,
-                'avg_ambience_score' => 4.4,
-                'avg_wifi_socket_score' => 3.5,
-                'avg_price_value_score' => 4.6,
-                'cover_image' => null,
-                'created_at' => '2026-11-15',
-            ],
-            (object) [
-                'id' => 4,
-                'name' => 'Warung Kopi & Nasi Kaki Lima',
-                'address' => 'Jl. Cihanjuang No. 19, Cimahi',
-                'category_id' => 4,
-                'category' => (object) ['id' => 4, 'name' => 'Kaki Lima', 'slug' => 'kaki-lima'],
-                'price_range' => '15k-40k',
-                'avg_total_score' => 4.10,
-                'avg_taste_score' => 4.4,
-                'avg_ambience_score' => 3.8,
-                'avg_wifi_socket_score' => 2.5,
-                'avg_price_value_score' => 4.8,
-                'cover_image' => null,
-                'created_at' => '2026-11-18',
-            ],
-        ]);
+        $rawPlaces = DB::table('places')
+            ->join('categories', 'places.category_id', '=', 'categories.id')
+            ->select(
+                'places.*',
+                'categories.name as category_name',
+                'categories.slug as category_slug'
+            )
+            ->orderBy('places.id')
+            ->get();
 
-        $filters = $request->only([
-            'q',
-            'category',
-            'price_range',
-            'min_wifi',
-            'min_score',
-        ]);
+        $totalPlacesCount = $rawPlaces->count();
+        $scoreStatsByPlace = $this->getPlaceScoreStats($rawPlaces->pluck('id'));
+        $mediaByPlace = $this->getPlaceMediaPreview($rawPlaces->pluck('id'));
 
-        $sort = (string) $request->input('sort', 'score_desc');
+        $enrichedPlaces = $rawPlaces->map(function ($place) use ($scoreStatsByPlace, $mediaByPlace) {
+            return $this->hydratePlaceRecord($place, $scoreStatsByPlace->get($place->id), $mediaByPlace->get($place->id));
+        });
 
-        $filtered = $this->placeFilterService->filterCollection($dummyPlaces, $filters);
-        $sorted = $this->placeFilterService->sortCollection($filtered, $sort)->values();
+        $filtered = $enrichedPlaces->filter(function ($place) use ($q, $area, $selectedCategories, $minWifi, $minTaste, $minAmbience, $priceTier, $selectedFacilities, $onlyVerified50) {
+            if ($q !== '') {
+                $needle = mb_strtolower($q);
+                $haystack = mb_strtolower(
+                    ($place->name ?? '') . ' ' .
+                    ($place->address ?? '') . ' ' .
+                    ($place->city ?? '') . ' ' .
+                    ($place->description ?? '') . ' ' .
+                    ($place->category_name ?? '')
+                );
+                if (!str_contains($haystack, $needle)) {
+                    return false;
+                }
+            }
 
-        $perPage = 6;
+            if ($area !== '' && $area !== 'Semua Area') {
+                $areaNeedle = mb_strtolower($area);
+                $inCity = str_contains(mb_strtolower((string) ($place->city ?? '')), $areaNeedle);
+                $inAddress = str_contains(mb_strtolower((string) ($place->address ?? '')), $areaNeedle);
+                if (!$inCity && !$inAddress) {
+                    return false;
+                }
+            }
+
+            if (count($selectedCategories) > 0) {
+                $catName = (string) ($place->category_name ?? '');
+                $catSlug = (string) ($place->category_slug ?? '');
+                if (!in_array($catName, $selectedCategories, true) && !in_array($catSlug, $selectedCategories, true)) {
+                    return false;
+                }
+            }
+
+            if ($minWifi > 0 && (float) $place->wifi_score < $minWifi) {
+                return false;
+            }
+            if ($minTaste > 0 && (float) $place->taste_score < $minTaste) {
+                return false;
+            }
+            if ($minAmbience > 0 && (float) $place->ambience_score < $minAmbience) {
+                return false;
+            }
+
+            if ($priceTier !== '' && $priceTier !== 'all') {
+                if (($place->price_tier ?? 'mid') !== $priceTier) {
+                    return false;
+                }
+            }
+
+            if (count($selectedFacilities) > 0) {
+                $placeFacilities = (array) ($place->facilities ?? []);
+                foreach ($selectedFacilities as $requiredFac) {
+                    if (!in_array($requiredFac, $placeFacilities, true)) {
+                        return false;
+                    }
+                }
+            }
+
+            if ($onlyVerified50 && (int) $place->verified_pct < 50) {
+                return false;
+            }
+
+            return true;
+        })->values();
+
+        $sorted = match ($sort) {
+            'wifi', 'wifi_desc' => $filtered->sortByDesc('wifi_score')->values(),
+            'verified' => $filtered->sortByDesc('verified_pct')->values(),
+            'price' => $filtered->sortBy('avg_price')->values(),
+            default => $filtered->sortByDesc('overall_score')->values(),
+        };
+
+        $perPage = 9;
         $currentPage = LengthAwarePaginator::resolveCurrentPage();
-        $items = $sorted->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $pageItems = $sorted->slice(($currentPage - 1) * $perPage, $perPage)->values();
 
         $places = new LengthAwarePaginator(
-            $items,
+            $pageItems,
             $sorted->count(),
             $perPage,
             $currentPage,
@@ -136,71 +147,205 @@ class PlaceController extends Controller
 
         return view('places.index', [
             'places' => $places,
-            'categories' => collect($categories),
-            'priceRanges' => $priceRanges,
+            'totalPlacesCount' => $totalPlacesCount,
+            'categories' => $categories,
+            'areas' => $areas,
+            'allFacilities' => $allFacilities,
+            'q' => $q,
+            'area' => $area,
+            'selectedCategories' => $selectedCategories,
+            'minWifi' => $minWifi,
+            'minTaste' => $minTaste,
+            'minAmbience' => $minAmbience,
+            'priceTier' => $priceTier,
+            'selectedFacilities' => $selectedFacilities,
+            'onlyVerified50' => $onlyVerified50,
+            'sort' => $sort,
+            'displayMode' => $displayMode,
         ]);
     }
 
-    public function show(Place $place): View
+    public function show(int|string $id): View
     {
-        $place->load([
-            'category',
-            'reviews' => function ($query) {
-                $query->latest();
-            },
-            'reviews.user',
-            'reviews.criteriaScore',
-            'reviews.media',
-            'reviews.upvotes',
+        $query = DB::table('places')
+            ->join('categories', 'places.category_id', '=', 'categories.id')
+            ->select(
+                'places.*',
+                'categories.name as category_name',
+                'categories.slug as category_slug'
+            );
+
+        $placeRow = is_numeric($id)
+            ? $query->where('places.id', (int) $id)->first()
+            : $query->where('places.slug', (string) $id)->first();
+
+        abort_if(!$placeRow, 404);
+
+        $scoreStats = $this->getPlaceScoreStats(collect([$placeRow->id]));
+        $mediaPreview = $this->getPlaceMediaPreview(collect([$placeRow->id]));
+        $place = $this->hydratePlaceRecord(
+            $placeRow,
+            $scoreStats->get($placeRow->id),
+            $mediaPreview->get($placeRow->id)
+        );
+
+        $reviews = DB::table('reviews')
+            ->join('users', 'reviews.user_id', '=', 'users.id')
+            ->leftJoin('multi_criteria_scores', 'reviews.id', '=', 'multi_criteria_scores.review_id')
+            ->where('reviews.place_id', $placeRow->id)
+            ->whereNull('reviews.deleted_at')
+            ->select(
+                'reviews.*',
+                'users.name as reviewer_name',
+                'users.role as reviewer_role',
+                'multi_criteria_scores.taste_score',
+                'multi_criteria_scores.ambience_score',
+                'multi_criteria_scores.wifi_socket_score',
+                'multi_criteria_scores.price_value_score'
+            )
+            ->orderByDesc('reviews.created_at')
+            ->get();
+
+        $isBookmarked = false;
+        if (Auth::check()) {
+            $isBookmarked = DB::table('bookmarks')
+                ->where('user_id', Auth::id())
+                ->where('place_id', $placeRow->id)
+                ->exists();
+        }
+
+        return view('places.show', [
+            'place' => $place,
+            'reviews' => $reviews,
+            'isBookmarked' => $isBookmarked,
         ]);
+    }
 
-        $totalReviews = $place->reviews->count();
-        $verifiedCount = $place->reviews->where('status', 'verified')->count();
-        $verifiedPercentage = $totalReviews > 0 ? round(($verifiedCount / $totalReviews) * 100) : 0;
+    private function normalizeStringArray(mixed $raw): array
+    {
+        if (!is_array($raw)) {
+            return [];
+        }
 
-        $criteriaAverages = [
-            'taste' => round($place->reviews->avg('criteriaScore.taste_score') ?? 0, 1),
-            'ambience' => round($place->reviews->avg('criteriaScore.ambience_score') ?? 0, 1),
-            'wifi_socket' => round($place->reviews->avg('criteriaScore.wifi_socket_score') ?? 0, 1),
-            'price_value' => round($place->reviews->avg('criteriaScore.price_value_score') ?? 0, 1),
+        return array_values(array_unique(array_filter(
+            array_map(fn($item) => is_scalar($item) ? trim((string) $item) : '', $raw),
+            fn($val) => $val !== ''
+        )));
+    }
+
+    private function getPlaceScoreStats(Collection $placeIds): Collection
+    {
+        if ($placeIds->isEmpty()) {
+            return collect();
+        }
+
+        return DB::table('reviews')
+            ->leftJoin('multi_criteria_scores', 'reviews.id', '=', 'multi_criteria_scores.review_id')
+            ->whereIn('reviews.place_id', $placeIds->all())
+            ->whereNull('reviews.deleted_at')
+            ->select(
+                'reviews.place_id',
+                DB::raw('COUNT(reviews.id) as review_count'),
+                DB::raw("SUM(CASE WHEN reviews.status = 'verified' THEN 1 ELSE 0 END) as verified_count"),
+                DB::raw('AVG(COALESCE(multi_criteria_scores.taste_score, reviews.overall_rating)) as avg_taste'),
+                DB::raw('AVG(COALESCE(multi_criteria_scores.ambience_score, reviews.overall_rating)) as avg_ambience'),
+                DB::raw('AVG(COALESCE(multi_criteria_scores.wifi_socket_score, reviews.overall_rating)) as avg_wifi'),
+                DB::raw('AVG(COALESCE(multi_criteria_scores.price_value_score, reviews.overall_rating)) as avg_value'),
+                DB::raw('AVG(reviews.overall_rating) as avg_review_rating')
+            )
+            ->groupBy('reviews.place_id')
+            ->get()
+            ->keyBy('place_id');
+    }
+
+    private function getPlaceMediaPreview(Collection $placeIds): Collection
+    {
+        if ($placeIds->isEmpty()) {
+            return collect();
+        }
+
+        return DB::table('review_media')
+            ->join('reviews', 'review_media.review_id', '=', 'reviews.id')
+            ->whereIn('reviews.place_id', $placeIds->all())
+            ->whereNull('reviews.deleted_at')
+            ->where('review_media.media_type', 'place_photo')
+            ->select('reviews.place_id', 'review_media.file_path')
+            ->orderBy('review_media.id')
+            ->get()
+            ->groupBy('place_id')
+            ->map(fn($rows) => $rows->first()?->file_path);
+    }
+
+    private function hydratePlaceRecord(object $place, ?object $stat, ?string $fallbackPhoto): object
+    {
+        $reviewCount = $stat ? (int) $stat->review_count : (int) ($place->total_reviews ?? 0);
+        $verifiedCount = $stat ? (int) $stat->verified_count : 0;
+        $verifiedPct = $reviewCount > 0 ? (int) round(($verifiedCount / $reviewCount) * 100) : 0;
+
+        $tasteScore = $stat && $stat->avg_taste !== null ? round((float) $stat->avg_taste, 2) : 0.0;
+        $ambienceScore = $stat && $stat->avg_ambience !== null ? round((float) $stat->avg_ambience, 2) : 0.0;
+        $wifiScore = $stat && $stat->avg_wifi !== null ? round((float) $stat->avg_wifi, 2) : 0.0;
+        $valueScore = $stat && $stat->avg_value !== null ? round((float) $stat->avg_value, 2) : 0.0;
+
+        $overallScore = (float) ($place->avg_total_score ?? 0) > 0
+            ? (float) $place->avg_total_score
+            : ((float) ($place->avg_rating ?? 0) > 0
+                ? (float) $place->avg_rating
+                : ($stat && $stat->avg_review_rating !== null ? round((float) $stat->avg_review_rating, 2) : 0.0));
+
+        $decodedFacilities = [];
+        if (!empty($place->facilities)) {
+            $tmpFac = json_decode((string) $place->facilities, true);
+            if (is_array($tmpFac)) {
+                $decodedFacilities = $this->normalizeStringArray($tmpFac);
+            }
+        }
+
+        $decodedGallery = [];
+        if (!empty($place->gallery)) {
+            $tmpGallery = json_decode((string) $place->gallery, true);
+            if (is_array($tmpGallery)) {
+                $decodedGallery = $this->normalizeStringArray($tmpGallery);
+            }
+        }
+
+        $priceRangeRaw = trim((string) ($place->price_range ?? ''));
+        $priceTierKey = 'mid';
+        $avgPriceNum = 40000;
+
+        if ($priceRangeRaw !== '' && preg_match('/(\d+)/', $priceRangeRaw, $match)) {
+            $firstNum = (int) $match[1];
+            $avgPriceNum = $firstNum < 1000 ? $firstNum * 1000 : $firstNum;
+        }
+
+        if ($avgPriceNum < 35000) {
+            $priceTierKey = 'low';
+        } elseif ($avgPriceNum > 55000) {
+            $priceTierKey = 'high';
+        }
+
+        $place->category = (object) [
+            'id' => $place->category_id,
+            'name' => $place->category_name,
+            'slug' => $place->category_slug,
         ];
+        $place->area = (string) ($place->city ?? 'Bandung');
+        $place->price_label = $priceRangeRaw !== '' ? $priceRangeRaw : 'Rp 25k - 50k';
+        $place->price_tier = $priceTierKey;
+        $place->avg_price = $avgPriceNum;
+        $place->facilities = $decodedFacilities;
+        $place->gallery_items = $decodedGallery;
+        $place->overall_score = $overallScore;
+        $place->taste_score = $tasteScore;
+        $place->ambience_score = $ambienceScore;
+        $place->wifi_score = $wifiScore;
+        $place->value_score = $valueScore;
+        $place->verified_pct = $verifiedPct;
+        $place->total_reviews = $reviewCount;
+        $place->image_url = !empty($place->cover_image)
+            ? (string) $place->cover_image
+            : ($decodedGallery[0] ?? $fallbackPhoto);
 
-        $ratingDistribution = [];
-        for ($star = 5; $star >= 1; $star--) {
-            $count = $place->reviews->filter(function ($review) use ($star) {
-                return (int) round($review->overall_rating) === $star;
-            })->count();
-
-            $ratingDistribution[$star] = $totalReviews > 0 ? round(($count / $totalReviews) * 100) : 0;
-        }
-
-        $isBookmarked = auth()->check()
-            ? auth()->user()->bookmarks()->where('place_id', $place->id)->exists()
-            : false;
-
-        return view('places.show', compact(
-            'place',
-            'totalReviews',
-            'verifiedPercentage',
-            'criteriaAverages',
-            'ratingDistribution',
-            'isBookmarked'
-        ));
-    }
-
-    public function bookmark(Place $place): RedirectResponse
-    {
-        abort_unless(auth()->check(), 401);
-
-        $bookmark = auth()->user()->bookmarks()
-            ->where('place_id', $place->id);
-
-        if ($bookmark->exists()) {
-            $bookmark->delete();
-        } else {
-            auth()->user()->bookmarks()->create(['place_id' => $place->id]);
-        }
-
-        return back();
+        return $place;
     }
 }
