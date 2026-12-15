@@ -20,6 +20,7 @@
     <!-- Lucide Icons UMD (matching ratingly-web 0.469.0) -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="{{ asset('js/admin-icons.js') }}" defer></script>
+    @stack('head')
 </head>
 <body
     class="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#B84A27]/15 selection:text-[#09090B]"
@@ -163,5 +164,6 @@
 
     <!-- Fixed Toast Notification Stack (matching ratingly-web #toast-root) -->
     <x-admin.toast />
+    @stack('scripts')
 </body>
 </html>

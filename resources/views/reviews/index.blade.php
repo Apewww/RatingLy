@@ -1,38 +1,28 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Ulasan Komunitas - RatingLy')
+@section('title', 'Ulasan — ' . ($place->name ?? 'Tempat'))
 
 @section('content')
-@php
-    if (! isset($place) || ! is_object($place)) {
-        $place = (object) [
-            'id' => 1,
-            'name' => 'Kopi Selasar Cimahi',
-            'slug' => 'kopi-selasar-cimahi',
-            'avg_rating' => 4.65,
-            'total_reviews' => 3,
-        ];
-    }
-    $createUrl = \Illuminate\Support\Facades\Route::has('places.reviews.create')
-        ? route('places.reviews.create', $place->slug ?? 1)
-        : '#';
-@endphp
-
 <div class="max-w-4xl mx-auto space-y-6">
-    <!-- Place Summary Banner -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="bg-white border border-[#E4E4E7] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <p class="text-xs font-semibold text-indigo-600">Daftar Ulasan Tempat (Modul 4)</p>
-            <h1 class="text-lg font-bold text-slate-900">{{ $place->name }}</h1>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <a href="{{ route('places.show', $place->id) }}" class="inline-flex items-center gap-1 text-xs text-[#71717A] hover:text-[#09090B] mb-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                Kembali ke Profil Tempat
+            </a>
+            <h1 class="text-lg font-semibold text-[#09090B]">{{ $place->name }}</h1>
+            <p class="text-xs text-[#71717A] mt-0.5">
                 Skor Agregat Terbobot:
-                <strong class="font-mono-score text-slate-800">{{ number_format($place->avg_rating, 2) }} / 5.0</strong>
-                &bull; {{ $place->total_reviews }} ulasan contoh
+                <strong class="font-mono-tabular text-[#09090B]">{{ number_format((float) $place->avg_rating, 2) }} / 5.0</strong>
+                · {{ $place->total_reviews }} ulasan aktif
             </p>
         </div>
 
-        <a href="{{ $createUrl }}"
-           class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors self-start sm:self-auto">
+        <a
+            href="{{ route('places.reviews.create', $place->id) }}"
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md text-xs font-medium bg-[#B84A27] text-white hover:bg-[#9A3B1D] shrink-0"
+        >
+            <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
             Tulis Ulasan Baru
         </a>
     </div>

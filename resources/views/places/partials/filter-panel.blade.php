@@ -1,125 +1,177 @@
 @php
-    $selectedCategory = request('category');
-    $selectedPriceRange = request('price_range');
-    $minWifi = request('min_wifi', '');
-    $minScore = request('min_score', '');
+    $selectedArea = request('area', '');
+    $selectedCategory = request('category', '');
+    $selectedPriceRange = request('price_range', '');
+    $minWifi = (float) request('min_wifi', 0);
+    $minTaste = (float) request('min_taste', 0);
+    $minAmbience = (float) request('min_ambience', 0);
+    $minScore = (float) request('min_score', 0);
+    $onlyVerified = (bool) request('only_verified');
 @endphp
 
 <div
     x-data="{
-        minWifiVal: '{{ $minWifi !== '' ? $minWifi : '0' }}',
-        minScoreVal: '{{ $minScore !== '' ? $minScore : '0' }}'
+        minWifiVal: {{ $minWifi }},
+        minTasteVal: {{ $minTaste }},
+        minAmbienceVal: {{ $minAmbience }},
+        minScoreVal: {{ $minScore }}
     }"
-    class="space-y-6"
+    class="space-y-5"
 >
-    <div class="flex items-center justify-between border-b border-[#263149] pb-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-200">Filter Multi-Kriteria</h2>
-        <button
-            type="button"
-            @click="resetFilters()"
-            class="text-xs font-medium text-[#438BFF] hover:underline"
-        >
-            Reset
-        </button>
+    <!-- Keyword Search -->
+    <div class="space-y-1.5">
+        <label for="filter_q" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Kata Kunci</label>
+        <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#71717A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+                id="filter_q"
+                type="text"
+                name="q"
+                value="{{ request('q') }}"
+                placeholder="Cari nama atau alamat..."
+                class="w-full h-9 pl-8 pr-3 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+            >
+        </div>
     </div>
 
-    {{-- 1. Filter Kategori --}}
-    <div class="space-y-2">
-        <label for="category" class="block text-sm font-medium text-slate-200">Kategori Tempat</label>
+    <!-- Area -->
+    @if(($areas ?? collect())->isNotEmpty())
+        <div class="space-y-1.5">
+            <label for="filter_area" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Area Bandung &amp; Cimahi</label>
+            <select
+                id="filter_area"
+                name="area"
+                @change="submitFilter()"
+                class="w-full h-9 px-3 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] focus:outline-none focus:border-[#18181B]"
+            >
+                <option value="">Semua Area</option>
+                @foreach($areas as $area)
+                    <option value="{{ $area }}" @selected(mb_strtolower($selectedArea) === mb_strtolower($area))>{{ $area }}</option>
+                @endforeach
+            </select>
+        </div>
+    @endif
+
+    <!-- Category -->
+    <div class="space-y-1.5">
+        <label for="filter_category" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Kategori</label>
         <select
-            id="category"
+            id="filter_category"
             name="category"
             @change="submitFilter()"
-            class="w-full rounded-xl border border-[#263149] bg-[#080B12] px-3 py-2.5 text-sm text-slate-100 focus:border-[#438BFF] focus:outline-none"
+            class="w-full h-9 px-3 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] focus:outline-none focus:border-[#18181B]"
         >
             <option value="">Semua Kategori</option>
             @foreach(($categories ?? collect()) as $category)
-                <option value="{{ $category->id }}" @selected((string) $selectedCategory === (string) $category->id)>
+                <option value="{{ $category->id }}" @selected((string) $selectedCategory === (string) $category->id || $selectedCategory === $category->slug)>
                     {{ $category->name }}
                 </option>
             @endforeach
         </select>
     </div>
 
-    {{-- 2. Filter Rentang Harga (Price Range) --}}
-    <div class="space-y-2">
-        <label for="price_range" class="block text-sm font-medium text-slate-200">Rentang Harga</label>
-        <select
-            id="price_range"
-            name="price_range"
-            @change="submitFilter()"
-            class="w-full rounded-xl border border-[#263149] bg-[#080B12] px-3 py-2.5 text-sm text-slate-100 focus:border-[#438BFF] focus:outline-none"
-        >
-            <option value="">Semua Rentang Harga</option>
-            @foreach(($priceRanges ?? ['15k-40k', '25k-50k', '50k-100k', '100k+']) as $range)
-                <option value="{{ $range }}" @selected($selectedPriceRange === $range)>
-                    {{ $range }}
-                </option>
-            @endforeach
-        </select>
+    <!-- Minimum Criteria Sliders (1:1 ratingly-web shadcn-slider) -->
+    <div class="space-y-3.5 pt-3 border-t border-[#E4E4E7]">
+        <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Minimum Skor Kriteria</div>
+
+        <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+                <span class="text-[#09090B] inline-flex items-center gap-1.5">
+                    <i data-lucide="wifi" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                    Wi-Fi &amp; Colokan
+                </span>
+                <span class="font-mono-tabular font-medium text-[#09090B]" x-text="Number(minWifiVal) > 0 ? '≥ ' + Number(minWifiVal).toFixed(1) : 'Semua'"></span>
+            </div>
+            <input type="range" name="min_wifi" min="0" max="5" step="0.5" x-model="minWifiVal" @change="submitFilter()" class="shadcn-slider">
+        </div>
+
+        <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+                <span class="text-[#09090B] inline-flex items-center gap-1.5">
+                    <i data-lucide="utensils" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                    Rasa
+                </span>
+                <span class="font-mono-tabular font-medium text-[#09090B]" x-text="Number(minTasteVal) > 0 ? '≥ ' + Number(minTasteVal).toFixed(1) : 'Semua'"></span>
+            </div>
+            <input type="range" name="min_taste" min="0" max="5" step="0.5" x-model="minTasteVal" @change="submitFilter()" class="shadcn-slider">
+        </div>
+
+        <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+                <span class="text-[#09090B] inline-flex items-center gap-1.5">
+                    <i data-lucide="armchair" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                    Suasana
+                </span>
+                <span class="font-mono-tabular font-medium text-[#09090B]" x-text="Number(minAmbienceVal) > 0 ? '≥ ' + Number(minAmbienceVal).toFixed(1) : 'Semua'"></span>
+            </div>
+            <input type="range" name="min_ambience" min="0" max="5" step="0.5" x-model="minAmbienceVal" @change="submitFilter()" class="shadcn-slider">
+        </div>
+
+        <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+                <span class="text-[#09090B] inline-flex items-center gap-1.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                    Skor Agregat
+                </span>
+                <span class="font-mono-tabular font-medium text-[#09090B]" x-text="Number(minScoreVal) > 0 ? '≥ ' + Number(minScoreVal).toFixed(1) : 'Semua'"></span>
+            </div>
+            <input type="range" name="min_score" min="0" max="5" step="0.5" x-model="minScoreVal" @change="submitFilter()" class="shadcn-slider">
+        </div>
     </div>
 
-    {{-- 3. Filter Batas Minimum Skor Wi-Fi & Stopkontak (Contoh: >= 4.0) --}}
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <label for="min_wifi" class="text-sm font-medium text-slate-200">Min. Wi-Fi & Stopkontak</label>
-            <span class="rounded-lg bg-[#438BFF]/15 px-2 py-0.5 text-xs font-semibold text-[#438BFF]">
-                <span x-text="Number(minWifiVal) > 0 ? '>= ' + Number(minWifiVal).toFixed(1) : 'Semua'"></span>
+    <!-- Price Range -->
+    @if(($priceRanges ?? collect())->isNotEmpty())
+        <div class="space-y-1.5 pt-3 border-t border-[#E4E4E7]">
+            <label for="filter_price_range" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Rentang Harga</label>
+            <select
+                id="filter_price_range"
+                name="price_range"
+                @change="submitFilter()"
+                class="w-full h-9 px-3 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B] focus:outline-none focus:border-[#18181B]"
+            >
+                <option value="">Semua Rentang</option>
+                @foreach($priceRanges as $range)
+                    <option value="{{ $range }}" @selected($selectedPriceRange === $range)>{{ $range }}</option>
+                @endforeach
+            </select>
+        </div>
+    @endif
+
+    <!-- Verified >= 50% Toggle -->
+    <div class="pt-3 border-t border-[#E4E4E7]">
+        <label class="w-full p-3 rounded-md border flex items-center justify-between gap-2 transition-colors cursor-pointer {{ $onlyVerified ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]' : 'bg-[#FAFAFA] border-[#E4E4E7] text-[#52525B]' }}">
+            <span class="text-xs font-medium inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                Mayoritas Verified (≥ 50%)
             </span>
-        </div>
-        <input
-            id="min_wifi"
-            type="range"
-            name="min_wifi"
-            min="0"
-            max="5"
-            step="0.5"
-            x-model="minWifiVal"
-            @change="submitFilter()"
-            class="w-full accent-[#438BFF] cursor-pointer"
-        >
-        <div class="flex justify-between text-[11px] text-slate-500">
-            <span>0.0</span>
-            <span>2.5</span>
-            <span>4.0</span>
-            <span>5.0</span>
-        </div>
+            <input
+                type="checkbox"
+                name="only_verified"
+                value="1"
+                @checked($onlyVerified)
+                @change="submitFilter()"
+                class="rounded accent-[#047857]"
+            >
+        </label>
     </div>
 
-    {{-- 4. Filter Batas Minimum Skor Agregat --}}
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <label for="min_score" class="text-sm font-medium text-slate-200">Min. Skor Keseluruhan</label>
-            <span class="rounded-lg bg-[#7957FF]/15 px-2 py-0.5 text-xs font-semibold text-[#9B82FF]">
-                <span x-text="Number(minScoreVal) > 0 ? '>= ' + Number(minScoreVal).toFixed(1) : 'Semua'"></span>
-            </span>
-        </div>
-        <input
-            id="min_score"
-            type="range"
-            name="min_score"
-            min="0"
-            max="5"
-            step="0.5"
-            x-model="minScoreVal"
-            @change="submitFilter()"
-            class="w-full accent-[#7957FF] cursor-pointer"
-        >
-        <div class="flex justify-between text-[11px] text-slate-500">
-            <span>0.0</span>
-            <span>2.5</span>
-            <span>4.0</span>
-            <span>5.0</span>
-        </div>
-    </div>
-
-    {{-- Tombol Terapkan Filter --}}
-    <div class="pt-2 flex flex-col gap-2">
+    <!-- Actions -->
+    <div class="pt-2 space-y-2">
         <button
             type="submit"
-            class="w-full rounded-xl bg-gradient-to-r from-[#438BFF] to-[#7957FF] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#438BFF]/20 hover:opacity-95 transition"
+            class="inline-flex items-center justify-center w-full h-9 px-4 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] transition-colors cursor-pointer"
         >
             Terapkan Filter
         </button>
+
+        @if(request()->hasAny(['q', 'area', 'category', 'price_range', 'min_wifi', 'min_taste', 'min_ambience', 'min_score', 'only_verified']))
+            <a
+                href="{{ route('places.index', ['view' => $displayMode ?? 'grid']) }}"
+                class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] transition-colors"
+            >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                Reset Semua Filter
+            </a>
+        @endif
     </div>
 </div>

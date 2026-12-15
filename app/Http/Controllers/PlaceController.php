@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Place;
+use App\Models\Review;
 use App\Services\PlaceFilterService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -20,134 +22,69 @@ class PlaceController extends Controller
     public function home(): View
     {
         $categories = Category::withCount('places')->get();
-        $popularPlaces = Place::with('category')
-            ->orderByDesc('avg_rating')
-            ->take(5)
-            ->get();
+        $popularPlaces = $this->enrichPlaces(
+            Place::with(['category', 'reviews.criteriaScore'])->orderByDesc('avg_rating')->take(6)->get()
+        );
+        $recentVerifiedReviews = Review::with(['user', 'place'])->verified()->latest()->take(3)->get();
+        $areas = Place::query()->selectRaw('city, count(*) as count')->groupBy('city')->orderByDesc('count')->get();
 
-        $bookmarkedIds = Auth::check()
-            ? Auth::user()->bookmarks()->pluck('place_id')->toArray()
-            : [];
+        $totalReviews = Review::whereIn('status', ['verified', 'unverified'])->count();
+        $verifiedCount = Review::verified()->count();
+        $totals = [
+            'totalPlaces' => Place::count(),
+            'totalReviews' => $totalReviews,
+            'verifiedCount' => $verifiedCount,
+            'verifiedPct' => $totalReviews > 0 ? (int) round(($verifiedCount / $totalReviews) * 100) : 0,
+        ];
 
-        return view('home', compact('categories', 'popularPlaces', 'bookmarkedIds'));
+        $bookmarkedIds = Auth::check() ? Auth::user()->bookmarks()->pluck('place_id')->toArray() : [];
+
+        return view('home', compact('categories', 'popularPlaces', 'recentVerifiedReviews', 'areas', 'totals', 'bookmarkedIds'));
     }
 
     public function index(Request $request): View
     {
-        $categories = [
-            (object) ['id' => 1, 'name' => 'Kafe', 'slug' => 'kafe'],
-            (object) ['id' => 2, 'name' => 'Resto', 'slug' => 'resto'],
-            (object) ['id' => 3, 'name' => 'WFC', 'slug' => 'wfc'],
-            (object) ['id' => 4, 'name' => 'Kaki Lima', 'slug' => 'kaki-lima'],
-        ];
+        $categories = Category::withCount('places')->get();
+        $allPlaces = $this->enrichPlaces(Place::with(['category', 'reviews.criteriaScore'])->get());
+        $areas = $allPlaces->pluck('city')->filter()->unique()->values();
+        $priceRanges = $allPlaces->pluck('price_range')->filter()->unique()->values();
 
-        $priceRanges = ['15k-40k', '25k-50k', '50k-100k', '100k+'];
-
-        $dummyPlaces = collect([
-            (object) [
-                'id' => 1,
-                'name' => 'Titik Temu Coffee',
-                'address' => 'Jl. Jenderal Amir Machmud No. 120, Cimahi',
-                'category_id' => 1,
-                'category' => (object) ['id' => 1, 'name' => 'Kafe', 'slug' => 'kafe'],
-                'price_range' => '25k-50k',
-                'avg_total_score' => 4.75,
-                'avg_taste_score' => 4.6,
-                'avg_ambience_score' => 4.8,
-                'avg_wifi_socket_score' => 4.9,
-                'avg_price_value_score' => 4.7,
-                'cover_image' => null,
-                'created_at' => '2026-11-10',
-            ],
-            (object) [
-                'id' => 2,
-                'name' => 'Ruang Teduh WFC',
-                'address' => 'Jl. Kolonel Masturi No. 45, Cimahi',
-                'category_id' => 3,
-                'category' => (object) ['id' => 3, 'name' => 'WFC', 'slug' => 'wfc'],
-                'price_range' => '25k-50k',
-                'avg_total_score' => 4.50,
-                'avg_taste_score' => 4.2,
-                'avg_ambience_score' => 4.6,
-                'avg_wifi_socket_score' => 4.8,
-                'avg_price_value_score' => 4.4,
-                'cover_image' => null,
-                'created_at' => '2026-11-12',
-            ],
-            (object) [
-                'id' => 3,
-                'name' => 'Sae Rasa Resto',
-                'address' => 'Jl. Raya Cibabat No. 88, Cimahi',
-                'category_id' => 2,
-                'category' => (object) ['id' => 2, 'name' => 'Resto', 'slug' => 'resto'],
-                'price_range' => '50k-100k',
-                'avg_total_score' => 4.30,
-                'avg_taste_score' => 4.7,
-                'avg_ambience_score' => 4.4,
-                'avg_wifi_socket_score' => 3.5,
-                'avg_price_value_score' => 4.6,
-                'cover_image' => null,
-                'created_at' => '2026-11-15',
-            ],
-            (object) [
-                'id' => 4,
-                'name' => 'Warung Kopi & Nasi Kaki Lima',
-                'address' => 'Jl. Cihanjuang No. 19, Cimahi',
-                'category_id' => 4,
-                'category' => (object) ['id' => 4, 'name' => 'Kaki Lima', 'slug' => 'kaki-lima'],
-                'price_range' => '15k-40k',
-                'avg_total_score' => 4.10,
-                'avg_taste_score' => 4.4,
-                'avg_ambience_score' => 3.8,
-                'avg_wifi_socket_score' => 2.5,
-                'avg_price_value_score' => 4.8,
-                'cover_image' => null,
-                'created_at' => '2026-11-18',
-            ],
-        ]);
-
-        $filters = $request->only([
-            'q',
-            'category',
-            'price_range',
-            'min_wifi',
-            'min_score',
-        ]);
-
+        $filters = $request->only(['q', 'area', 'category', 'price_range', 'min_wifi', 'min_taste', 'min_ambience', 'min_score', 'only_verified']);
         $sort = (string) $request->input('sort', 'score_desc');
+        $displayMode = (string) $request->input('view', 'grid');
 
-        $filtered = $this->placeFilterService->filterCollection($dummyPlaces, $filters);
+        $filtered = $this->placeFilterService->filterCollection($allPlaces, $filters);
         $sorted = $this->placeFilterService->sortCollection($filtered, $sort)->values();
 
-        $perPage = 6;
+        $perPage = 12;
         $currentPage = LengthAwarePaginator::resolveCurrentPage();
-        $items = $sorted->slice(($currentPage - 1) * $perPage, $perPage)->values();
-
         $places = new LengthAwarePaginator(
-            $items,
+            $sorted->slice(($currentPage - 1) * $perPage, $perPage)->values(),
             $sorted->count(),
             $perPage,
             $currentPage,
-            [
-                'path' => $request->url(),
-                'query' => $request->query(),
-            ]
+            ['path' => $request->url(), 'query' => $request->query()]
         );
 
-        return view('places.index', [
-            'places' => $places,
-            'categories' => collect($categories),
-            'priceRanges' => $priceRanges,
-        ]);
+        $bookmarkedIds = Auth::check() ? Auth::user()->bookmarks()->pluck('place_id')->toArray() : [];
+        $totalPlacesCount = $allPlaces->count();
+
+        return view('places.index', compact(
+            'places',
+            'categories',
+            'areas',
+            'priceRanges',
+            'bookmarkedIds',
+            'displayMode',
+            'totalPlacesCount'
+        ));
     }
 
     public function show(Place $place): View
     {
         $place->load([
             'category',
-            'reviews' => function ($query) {
-                $query->latest();
-            },
+            'reviews' => fn ($query) => $query->latest(),
             'reviews.user',
             'reviews.criteriaScore',
             'reviews.media',
@@ -167,10 +104,7 @@ class PlaceController extends Controller
 
         $ratingDistribution = [];
         for ($star = 5; $star >= 1; $star--) {
-            $count = $place->reviews->filter(function ($review) use ($star) {
-                return (int) round($review->overall_rating) === $star;
-            })->count();
-
+            $count = $place->reviews->filter(fn ($review) => (int) round($review->overall_rating) === $star)->count();
             $ratingDistribution[$star] = $totalReviews > 0 ? round(($count / $totalReviews) * 100) : 0;
         }
 
@@ -181,6 +115,7 @@ class PlaceController extends Controller
         return view('places.show', compact(
             'place',
             'totalReviews',
+            'verifiedCount',
             'verifiedPercentage',
             'criteriaAverages',
             'ratingDistribution',
@@ -192,9 +127,7 @@ class PlaceController extends Controller
     {
         abort_unless(auth()->check(), 401);
 
-        $bookmark = auth()->user()->bookmarks()
-            ->where('place_id', $place->id);
-
+        $bookmark = auth()->user()->bookmarks()->where('place_id', $place->id);
         if ($bookmark->exists()) {
             $bookmark->delete();
         } else {
@@ -202,5 +135,24 @@ class PlaceController extends Controller
         }
 
         return back();
+    }
+
+    private function enrichPlaces(Collection $places): Collection
+    {
+        return $places->map(function (Place $place) {
+            $activeReviews = $place->reviews->whereIn('status', ['verified', 'unverified']);
+            $verifiedCount = $activeReviews->where('status', 'verified')->count();
+            $activeCount = $activeReviews->count();
+
+            $place->setAttribute('avg_total_score', (float) ($place->avg_rating ?: $place->avg_total_score ?: 0));
+            $place->setAttribute('avg_taste_score', round((float) ($activeReviews->avg('criteriaScore.taste_score') ?? 0), 1));
+            $place->setAttribute('avg_ambience_score', round((float) ($activeReviews->avg('criteriaScore.ambience_score') ?? 0), 1));
+            $place->setAttribute('avg_wifi_socket_score', round((float) ($activeReviews->avg('criteriaScore.wifi_socket_score') ?? 0), 1));
+            $place->setAttribute('avg_price_value_score', round((float) ($activeReviews->avg('criteriaScore.price_value_score') ?? 0), 1));
+            $place->setAttribute('verified_count', $verifiedCount);
+            $place->setAttribute('verified_pct', $activeCount > 0 ? (int) round(($verifiedCount / $activeCount) * 100) : 0);
+
+            return $place;
+        });
     }
 }

@@ -4,11 +4,9 @@
     $initAmbience = (float) old('ambience_score', $scores->ambience_score ?? 4.5);
     $initWifi = (float) old('wifi_socket_score', $scores->wifi_socket_score ?? 4.0);
     $initPrice = (float) old('price_value_score', $scores->price_value_score ?? 4.0);
-    $placeDetailUrl = \Illuminate\Support\Facades\Route::has('places.show') && isset($place)
-        ? route('places.show', $place->slug ?? $place)
-        : (\Illuminate\Support\Facades\Route::has('places.reviews.index')
-            ? route('places.reviews.index', $place->slug ?? 1)
-            : url('/'));
+    $placeDetailUrl = isset($place)
+        ? route('places.show', $place->id ?? $place)
+        : url('/');
 @endphp
 
 <div x-data="{
@@ -32,141 +30,131 @@
             this.photoPreviews.push({ name: file.name, url: URL.createObjectURL(file) });
         }
     }
-}" class="space-y-6">
+}" class="space-y-5">
 
-    <!-- Validation Summary -->
     @if($errors->any())
-        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium space-y-1">
-            <p class="font-bold">Periksa kembali isian formulir Anda:</p>
+        <div class="p-3.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs space-y-0.5">
+            <div class="font-semibold">Periksa kembali isian formulir Anda:</div>
             @foreach($errors->all() as $error)
-                <p>&bull; {{ $error }}</p>
+                <p>• {{ $error }}</p>
             @endforeach
         </div>
     @endif
 
-    <!-- Live Overall Preview Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-        <div>
-            <h2 class="text-base font-bold text-slate-900">{{ $formTitle ?? 'Penilaian 4 Kriteria' }}</h2>
-            <p class="text-xs text-slate-500">Geser skor 1.0 sampai 5.0 per kriteria untuk pengalaman yang objektif.</p>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 shrink-0">
-            <svg class="w-4 h-4 text-amber-500 fill-current" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-            </svg>
-            <span class="text-xs font-semibold">Rata-rata Ulasan:</span>
-            <span class="font-mono-score text-sm font-bold" x-text="overall">4.3</span>
-        </div>
-    </div>
-
-    <!-- 4 Criteria Sliders Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- 4 Criteria Sliders Grid (1:1 ratingly-web) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <x-rating-slider
             name="taste_score"
-            label="1. Rasa Makanan & Minuman"
-            description="Cita rasa kopi, makanan, kesegaran bahan, dan penyajian."
+            label="Rasa"
+            description="Cita rasa makanan, kopi, dan kesegaran bahan."
             :value="$initTaste"
-            color="amber"
             icon="utensils"
             model="scores.taste_score"
         />
         <x-rating-slider
             name="ambience_score"
-            label="2. Suasana & Kenyamanan"
-            description="Kebersihan, tingkat kebisingan, pencahayaan, dan tempat duduk."
+            label="Suasana"
+            description="Kebersihan, kenyamanan duduk, dan pencahayaan."
             :value="$initAmbience"
-            color="indigo"
             icon="armchair"
             model="scores.ambience_score"
         />
         <x-rating-slider
             name="wifi_socket_score"
-            label="3. Wi-Fi & Colokan Listrik"
-            description="Stabilitas koneksi internet dan ketersediaan stopkontak meja."
+            label="Wi-Fi & Colokan"
+            description="Kestabilan internet dan ketersediaan stopkontak."
             :value="$initWifi"
-            color="sky"
             icon="wifi"
             model="scores.wifi_socket_score"
         />
         <x-rating-slider
             name="price_value_score"
-            label="4. Rasio Nilai Harga"
-            description="Kesesuaian harga menu dengan porsi, rasa, dan fasilitas kerja."
+            label="Nilai Harga"
+            description="Kesesuaian harga menu dengan porsi dan fasilitas."
             :value="$initPrice"
-            color="emerald"
-            icon="price"
+            icon="tag"
             model="scores.price_value_score"
         />
     </div>
 
-    <!-- Written Review Narrative -->
-    <div>
-        <label for="content" class="block text-xs font-bold text-slate-700 mb-1.5">
-            Ulasan Tertulis <span class="text-rose-500">*</span>
+    <!-- Live Overall Average Strip (1:1 ratingly-web renderWriteReviewModal) -->
+    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-[#FAFAFA] border border-[#E4E4E7] text-xs">
+        <span class="text-[#52525B]">Rata-rata Skor Ulasan</span>
+        <span class="font-mono-tabular font-semibold text-[#09090B] inline-flex items-center gap-1">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-[#D97706] fill-[#D97706]"></i>
+            <span x-text="overall">4.3</span> / 5.0
+        </span>
+    </div>
+
+    <!-- Narrative Review -->
+    <div class="space-y-1.5">
+        <label for="content" class="text-xs font-medium text-[#09090B]">
+            Cerita Pengalaman <span class="text-[#DC2626]">*</span>
         </label>
-        <textarea id="content" name="content" rows="4" required
-                  placeholder="Ceritakan pengalaman Anda secara jujur (kecepatan Wi-Fi, letak colokan, menu andalan, atau jam ramai)..."
-                  class="w-full text-sm px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50 text-slate-800">{{ old('content', $review->content ?? '') }}</textarea>
+        <textarea
+            id="content"
+            name="content"
+            rows="4"
+            required
+            placeholder="Bagaimana rasa menu, kenyamanan duduk, kestabilan Wi-Fi, dan ketersediaan colokan?"
+            class="w-full rounded-md border border-[#E4E4E7] p-3 text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+        >{{ old('content', $review->content ?? '') }}</textarea>
         @error('content')
-            <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+            <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
         @enderror
     </div>
 
-    <!-- Optional Place Photos Upload (review_media: place_photo) -->
-    <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-                <label for="place_photos" class="text-xs font-bold text-slate-800 block">
-                    Foto Suasana / Menu (Opsional)
-                </label>
-                <p class="text-xs text-slate-500">Format JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB per foto.</p>
-            </div>
-            <label for="place_photos"
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold cursor-pointer shadow-sm transition-colors shrink-0">
-                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                </svg>
-                Pilih Foto Tempat
+    <!-- Optional Place Photos -->
+    <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <label for="place_photos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-[#09090B] cursor-pointer transition-colors">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                <span>Tambah Foto Suasana / Menu (Opsional)</span>
+                <input id="place_photos" type="file" name="place_photos[]" multiple accept="image/jpeg,image/png,image/webp" @change="handlePhotos($event)" class="sr-only">
             </label>
-            <input id="place_photos" type="file" name="place_photos[]" multiple accept="image/jpeg,image/png,image/webp"
-                   @change="handlePhotos($event)" class="sr-only">
+            <span class="text-[11px] text-[#71717A]">JPG / PNG / WEBP · Maks 2MB</span>
         </div>
 
         <template x-if="photoPreviews.length > 0">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <template x-for="item in photoPreviews" :key="item.name">
-                    <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
-                        <img :src="item.url" :alt="item.name" class="w-full h-24 object-cover">
-                        <p class="px-2 py-1 text-[11px] text-slate-500 truncate" x-text="item.name"></p>
+                    <div class="rounded-md overflow-hidden border border-[#E4E4E7] bg-white">
+                        <img :src="item.url" :alt="item.name" class="w-full h-20 object-cover">
+                        <p class="px-2 py-1 text-[10px] text-[#71717A] truncate" x-text="item.name"></p>
                     </div>
                 </template>
             </div>
         </template>
         @error('place_photos.*')
-            <p class="text-xs font-medium text-rose-600">{{ $message }}</p>
+            <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
         @enderror
     </div>
 
-    <!-- Info Box: 1.5x Weighting -->
-    <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-start gap-3">
-        <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-        </svg>
-        <div class="text-xs text-indigo-900 space-y-0.5 leading-relaxed">
-            <p class="font-bold">Ingin ulasan Anda mendapat badge Verified (Bobot 1.5x)?</p>
-            <p class="text-indigo-800">Setelah menyimpan ulasan ini, Anda dapat mengunggah foto bukti struk kasir / QRIS pada langkah berikutnya agar terverifikasi Admin.</p>
+    <!-- Verified 1.5x Info Banner -->
+    <div class="p-3.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] flex items-start gap-2.5">
+        <i data-lucide="shield-check" class="w-4 h-4 text-[#047857] shrink-0 mt-0.5"></i>
+        <div>
+            <div class="text-xs font-semibold text-[#09090B]">Sertakan Bukti Struk Pembayaran (Badge Verified + Bobot 1.5x)</div>
+            <div class="text-[11px] text-[#047857] mt-0.5">
+                Setelah menyimpan ulasan ini, Anda dapat langsung mengunggah foto struk di langkah berikutnya.
+            </div>
         </div>
     </div>
 
     <!-- Submit Footer -->
-    <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-2 border-t border-slate-100">
-        <a href="{{ $placeDetailUrl }}"
-           class="w-full sm:w-auto text-center px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors">
+    <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-[#E4E4E7]">
+        <a
+            href="{{ $placeDetailUrl }}"
+            class="inline-flex items-center justify-center h-9 px-4 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5]"
+        >
             Batal
         </a>
-        <button type="submit"
-                class="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors">
-            {{ $submitLabel ?? 'Simpan Ulasan & Lanjut Upload Struk' }}
+        <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] cursor-pointer"
+        >
+            <span>{{ $submitLabel ?? 'Simpan & Lanjut Upload Struk' }}</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </button>
     </div>
 </div>

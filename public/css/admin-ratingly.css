@@ -1,5 +1,5 @@
 /* ============================================================================
-   RatingLy Admin — Design Primitives (Referenced from ratingly-web/css/styles.css)
+   RatingLy — Shared Design Primitives (1:1 from ratingly-web/css/styles.css)
    ============================================================================ */
 
 :root {
@@ -26,6 +26,7 @@ body {
 }
 
 .font-mono-tabular,
+.font-mono-score,
 code {
   font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
@@ -53,6 +54,51 @@ code {
   display: none !important;
 }
 
+/* Clean shadcn-style Range Slider (matching ratingly-web) */
+input[type='range'].shadcn-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #E4E4E7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].shadcn-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+input[type='range'].shadcn-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  border-color: #B84A27;
+}
+
+input[type='range'].shadcn-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+input[type='range'].shadcn-slider::-moz-range-thumb:hover {
+  transform: scale(1.08);
+  border-color: #B84A27;
+}
+
+/* Subtle entrance for toasts & modals */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -66,4 +112,10 @@ code {
 
 .animate-toast-in {
   animation: fadeSlideUp 180ms ease-out forwards;
+}
+
+/* Architectural Hero Dot Grid (matching ratingly-web) */
+.hero-dot-grid {
+  background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+  background-size: 24px 24px;
 }
