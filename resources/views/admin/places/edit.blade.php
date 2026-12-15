@@ -85,6 +85,10 @@
                     <input type="text" id="lng-input" name="longitude" value="{{ old('longitude', $place->longitude ?? '107.5378') }}" class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
                 </div>
             </div>
+            <div class="space-y-1">
+                <label class="text-[11px] text-[#71717A]">Tautan Google Maps (Opsional)</label>
+                <input type="url" name="google_maps_url" value="{{ old('google_maps_url', $place->google_maps_url) }}" placeholder="https://maps.google.com/maps?cid=..." class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
+            </div>
         </div>
 
         <!-- Facilities -->

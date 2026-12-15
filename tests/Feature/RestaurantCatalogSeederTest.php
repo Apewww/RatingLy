@@ -42,6 +42,9 @@ class RestaurantCatalogSeederTest extends TestCase
                 $this->assertFileExists(public_path($galleryPath));
             }
 
+            $this->assertNotEmpty($place->google_maps_url);
+            $this->assertStringStartsWith('https://maps.google.com/', $place->google_maps_url);
+
             if ($place->operational_hours !== null) {
                 $this->assertLessThanOrEqual(100, mb_strlen($place->operational_hours));
             }
@@ -67,7 +70,8 @@ class RestaurantCatalogSeederTest extends TestCase
 
         $detail = $this->get("/places/{$place->id}")->assertOk();
         $detail->assertSee($place->name)
-            ->assertSee($place->cover_image_url, false);
+            ->assertSee($place->cover_image_url, false)
+            ->assertSee($place->google_maps_url, false);
         $this->assertGreaterThan(0, (float) $detail->viewData('criteriaAverages')['taste']);
     }
 }

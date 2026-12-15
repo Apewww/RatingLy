@@ -501,4 +501,35 @@ class PlaceModuleTest extends TestCase
             @unlink($diskPath);
         }
     }
+
+    public function test_place_detail_prefers_google_maps_url_over_coordinate_fallback(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Maps URL',
+            'email' => 'maps-admin@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        $response = $this->actingAs($admin)->post('/admin/places', [
+            'category_id' => $this->category->id,
+            'name' => 'Resto CID Akurat',
+            'address' => 'Jl. Akurat No. 1',
+            'city' => 'Bandung',
+            'latitude' => '-6.917500',
+            'longitude' => '107.619100',
+            'google_maps_url' => 'https://maps.google.com/maps?cid=99887766',
+            'price_range' => 'Rp 25.000 - 50.000',
+            'cover_image' => UploadedFile::fake()->create('cover.jpg', 100, 'image/jpeg'),
+        ]);
+        $response->assertRedirect('/admin/places');
+
+        $place = Place::where('name', 'Resto CID Akurat')->firstOrFail();
+        $this->assertSame('https://maps.google.com/maps?cid=99887766', $place->maps_url);
+
+        $this->get("/places/{$place->id}")
+            ->assertOk()
+            ->assertSee('href="https://maps.google.com/maps?cid=99887766"', false)
+            ->assertDontSee('https://www.google.com/maps?q=-6.9175', false);
+    }
 }

@@ -76,7 +76,7 @@ class RestaurantCatalogSeeder extends Seeder
         [$lat, $lng] = $this->coordinatesFor($city, (int) ($item['id'] ?? 1));
         $gallery = collect($item['menu_makanan'] ?? [])->pluck('gambar_makanan')->filter(fn ($p): bool => is_string($p) && $p !== '')->values()->all();
 
-        return Place::firstOrCreate(
+        $place = Place::firstOrCreate(
             ['slug' => Str::slug(((int) ($item['id'] ?? 0)).'-'.($item['nama_restoran'] ?? 'restoran'))],
             [
                 'category_id' => $this->resolveCategoryId($item),
@@ -86,6 +86,7 @@ class RestaurantCatalogSeeder extends Seeder
                 'description' => $this->buildDescription($item),
                 'latitude' => $lat,
                 'longitude' => $lng,
+                'google_maps_url' => $item['url_google_maps'] ?? null,
                 'price_range' => isset($detail['kisaran_harga']) ? Str::limit((string) $detail['kisaran_harga'], 30, '') : null,
                 'cover_image' => $item['foto_thumbnail'] ?? ($gallery[0] ?? null),
                 'gallery' => $gallery,
@@ -97,6 +98,12 @@ class RestaurantCatalogSeeder extends Seeder
                 'total_reviews' => 0,
             ]
         );
+
+        if (blank($place->google_maps_url) && filled($item['url_google_maps'] ?? null)) {
+            $place->update(['google_maps_url' => $item['url_google_maps']]);
+        }
+
+        return $place;
     }
 
     private function resolveCategoryId(array $item): int

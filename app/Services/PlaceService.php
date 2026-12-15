@@ -77,7 +77,7 @@ class PlaceService
     {
         $fields = [
             'category_id', 'name', 'address', 'city', 'description',
-            'latitude', 'longitude', 'price_range', 'operational_hours', 'phone',
+            'latitude', 'longitude', 'google_maps_url', 'price_range', 'operational_hours', 'phone',
         ];
         $payload = array_intersect_key($data, array_flip($fields));
         $payload['city'] = filled($data['city'] ?? null) ? trim((string) $data['city']) : $fallbackCity;

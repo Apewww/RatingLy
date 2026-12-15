@@ -20,6 +20,7 @@ class Place extends Model
         'description',
         'latitude',
         'longitude',
+        'google_maps_url',
         'price_range',
         'cover_image',
         'gallery',
@@ -78,5 +79,18 @@ class Place extends Model
             ->filter()
             ->values()
             ->all();
+    }
+
+    public function getMapsUrlAttribute(): ?string
+    {
+        if (filled($this->google_maps_url)) {
+            return $this->google_maps_url;
+        }
+
+        if (filled($this->latitude) && filled($this->longitude)) {
+            return "https://www.google.com/maps?q={$this->latitude},{$this->longitude}";
+        }
+
+        return null;
     }
 }

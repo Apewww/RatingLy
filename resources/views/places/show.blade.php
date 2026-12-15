@@ -202,23 +202,27 @@
                     </div>
                 </div>
 
-                @if($hasCoordinates)
+                @if($hasCoordinates || $place->maps_url)
                     <div class="space-y-3 rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-xs">
                         <div class="flex items-center justify-between gap-3">
                             <h2 class="text-sm font-semibold text-[#09090B]">Lokasi</h2>
-                            <a href="https://www.google.com/maps?q={{ $place->latitude }},{{ $place->longitude }}"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#09090B]">
-                                Buka peta
-                                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                            </a>
+                            @if($place->maps_url)
+                                <a href="{{ $place->maps_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#09090B]">
+                                    Buka peta
+                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                                </a>
+                            @endif
                         </div>
-                        <div id="place-map" class="z-0 h-48 overflow-hidden rounded-lg border border-[#E4E4E7]"
-                             role="img" aria-label="Peta lokasi {{ $place->name }}"></div>
-                        <p class="font-mono-tabular text-[10px] text-[#71717A]">
-                            {{ $place->latitude }}, {{ $place->longitude }}
-                        </p>
+                        @if($hasCoordinates)
+                            <div id="place-map" class="z-0 h-48 overflow-hidden rounded-lg border border-[#E4E4E7]"
+                                 role="img" aria-label="Peta lokasi {{ $place->name }}"></div>
+                            <p class="font-mono-tabular text-[10px] text-[#71717A]">
+                                {{ $place->latitude }}, {{ $place->longitude }}
+                            </p>
+                        @endif
                     </div>
                 @endif
             </aside>
