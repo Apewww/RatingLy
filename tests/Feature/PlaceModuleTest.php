@@ -400,4 +400,60 @@ class PlaceModuleTest extends TestCase
             'cover_image' => UploadedFile::fake()->create('doc.pdf', 100, 'application/pdf'),
         ])->assertSessionHasErrors('cover_image');
     }
+
+    public function test_admin_update_place_allows_blank_city_without_sql_error(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kota Fallback',
+            'slug' => 'kota-fallback',
+            'address' => 'Jl. Kota No. 1',
+            'city' => 'Bandung',
+            'price_range' => 'Rp 15.000 - 30.000',
+        ]);
+
+        $this->actingAs($this->admin)->put("/admin/places/{$place->id}", [
+            'category_id' => $this->category->id,
+            'name' => 'Kota Fallback',
+            'address' => 'Jl. Kota No. 1',
+            'city' => '',
+            'price_range' => 'Rp 15.000 - 30.000',
+        ])->assertRedirect('/admin/places');
+
+        $place->refresh();
+        $this->assertEquals('Bandung', $place->city);
+    }
+
+    public function test_place_detail_displays_computed_overall_score_even_when_stored_column_differs(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Stale Stored Score Place',
+            'slug' => 'stale-stored-score-place',
+            'address' => 'Jl. Stale No. 1',
+            'city' => 'Bandung',
+            'avg_rating' => 1.00,
+            'avg_total_score' => 1.00,
+            'total_reviews' => 1,
+        ]);
+
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $place->id,
+            'content' => 'Ulasan terhitung.',
+            'overall_rating' => 4.6,
+            'status' => 'verified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $review->id,
+            'taste_score' => 4.6,
+            'ambience_score' => 4.6,
+            'wifi_socket_score' => 4.6,
+            'price_value_score' => 4.6,
+        ]);
+
+        $response = $this->get("/places/{$place->id}")->assertOk();
+        $this->assertEquals(4.6, (float) $response->viewData('overallRating'));
+        $response->assertSee('4.60');
+    }
 }

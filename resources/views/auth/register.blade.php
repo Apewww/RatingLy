@@ -8,9 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('css/admin-ratingly.css') }}">
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-    <script src="{{ asset('js/admin-icons.js') }}" defer></script>
 </head>
 <body class="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased flex flex-col justify-center items-center p-4 hero-dot-grid">
     <div class="w-full max-w-sm space-y-5">

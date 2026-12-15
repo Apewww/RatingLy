@@ -134,4 +134,15 @@ class MemberInteractionTest extends TestCase
             'status' => 'pending',
         ]);
     }
+
+    public function test_auth_pages_use_vite_only_without_removed_assets_or_cdn_lucide(): void
+    {
+        foreach (['/login', '/register'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertDontSee('admin-ratingly.css')
+                ->assertDontSee('admin-icons.js')
+                ->assertDontSee('unpkg.com/lucide');
+        }
+    }
 }

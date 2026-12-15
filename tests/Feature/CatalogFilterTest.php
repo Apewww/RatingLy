@@ -146,6 +146,69 @@ class CatalogFilterTest extends TestCase
         $this->assertEquals(3, $pageTwo->viewData('places')->count());
     }
 
+    public function test_catalog_renders_single_filter_form_inputs_without_duplicate_ids(): void
+    {
+        $html = $this->get('/places')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'id="filter_q"'));
+        $this->assertSame(1, substr_count($html, 'id="filter_category"'));
+        $this->assertSame(1, substr_count($html, 'name="only_verified"'));
+    }
+
+    public function test_catalog_uses_weighted_15x_criteria_averages_for_cards_and_filters(): void
+    {
+        $weightedPlace = $this->createReviewedPlace([
+            'category_id' => $this->coffee->id,
+            'name' => 'Kopi Bobot Struk',
+            'slug' => 'kopi-bobot-struk',
+            'address' => 'Jl. Bobot No. 1',
+            'city' => 'Bandung',
+            'avg_rating' => 3.80,
+            'avg_total_score' => 3.80,
+            'total_reviews' => 2,
+        ], [
+            'status' => 'verified',
+            'overall_rating' => 5.0,
+            'taste_score' => 5.0,
+            'ambience_score' => 4.0,
+            'wifi_socket_score' => 4.0,
+            'price_value_score' => 4.0,
+        ]);
+
+        $secondUser = User::create([
+            'name' => 'Unverified Reviewer',
+            'email' => 'unverified-bobot@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+        $unverified = Review::create([
+            'user_id' => $secondUser->id,
+            'place_id' => $weightedPlace->id,
+            'content' => 'Biasa saja.',
+            'overall_rating' => 2.0,
+            'status' => 'unverified',
+        ]);
+        MultiCriteriaScore::create([
+            'review_id' => $unverified->id,
+            'taste_score' => 2.0,
+            'ambience_score' => 4.0,
+            'wifi_socket_score' => 4.0,
+            'price_value_score' => 4.0,
+        ]);
+
+        $response = $this->get('/places?q=Kopi+Bobot+Struk')->assertOk();
+        $cardPlace = $response->viewData('places')->first();
+        $this->assertEquals(3.8, (float) $cardPlace->avg_taste_score);
+
+        $this->get('/places?q=Kopi+Bobot+Struk&min_taste=3.7')
+            ->assertOk()
+            ->assertSee('Kopi Bobot Struk');
+
+        $empty = $this->get('/places?q=Kopi+Bobot+Struk&min_taste=3.9')->assertOk();
+        $empty->assertSee('Tidak ada tempat yang cocok dengan filter');
+        $this->assertSame(0, $empty->viewData('places')->total());
+    }
+
     private function createReviewedPlace(array $placeData, array $reviewData): Place
     {
         $place = Place::create($placeData);

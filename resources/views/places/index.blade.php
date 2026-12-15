@@ -109,6 +109,19 @@
                     {{ request('price_range') }}
                 </span>
             @endif
+            @if(request()->filled('category'))
+                @php
+                    $selectedCatObj = ($categories ?? collect())->first(fn ($c) => (string) $c->id === (string) request('category') || $c->slug === request('category'));
+                @endphp
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B]">
+                    {{ $selectedCatObj->name ?? request('category') }}
+                </span>
+            @endif
+            @if((float) request('min_score', 0) > 0)
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
+                    Skor &ge; {{ number_format((float) request('min_score'), 1) }}
+                </span>
+            @endif
             @if((float) request('min_wifi', 0) > 0)
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
                     Wi-Fi &ge; {{ number_format((float) request('min_wifi'), 1) }}
@@ -148,36 +161,43 @@
     >
         <input type="hidden" name="view" value="{{ $displayMode ?? 'grid' }}">
 
-        <!-- Desktop Sticky Filter Sidebar (3 cols) -->
-        <aside class="hidden lg:block lg:col-span-3 bg-white border border-[#E4E4E7] rounded-lg p-5 sticky top-20">
+        <!-- Mobile Drawer Backdrop -->
+        <div
+            x-show="mobileFilterOpen"
+            x-cloak
+            @click="mobileFilterOpen = false"
+            class="fixed inset-0 z-40 bg-black/40 lg:hidden"
+        ></div>
+
+        <!-- Single Responsive Filter Panel (Slide-Over on <lg, Sticky Sidebar on lg+) -->
+        <aside
+            @resize.window="if (window.innerWidth >= 1024) mobileFilterOpen = false"
+            :class="mobileFilterOpen ? 'fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] overflow-y-auto p-5 block bg-white border-r border-[#E4E4E7]' : 'hidden lg:block lg:col-span-3 bg-white border border-[#E4E4E7] rounded-lg p-5 lg:sticky lg:top-20'"
+        >
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E4E4E7]">
                 <span class="text-xs font-semibold text-[#09090B] inline-flex items-center gap-1.5">
                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#71717A]"></i>
                     Filter Multi-Kriteria
                 </span>
-                @if($activeFiltersCount > 0)
-                    <span class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#09090B]">
-                        {{ $activeFiltersCount }} aktif
-                    </span>
-                @endif
+                <div class="flex items-center gap-2">
+                    @if($activeFiltersCount > 0)
+                        <span class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#09090B]">
+                            {{ $activeFiltersCount }} aktif
+                        </span>
+                    @endif
+                    <button
+                        type="button"
+                        @click="mobileFilterOpen = false"
+                        aria-label="Tutup filter"
+                        class="lg:hidden p-1 text-[#71717A] hover:text-[#09090B] cursor-pointer"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
             </div>
 
             @include('places.partials.filter-panel')
         </aside>
-
-        <!-- Mobile Slide-Over Filter Drawer -->
-        <div x-show="mobileFilterOpen" x-cloak class="fixed inset-0 z-50 lg:hidden flex">
-            <div @click="mobileFilterOpen = false" class="fixed inset-0 bg-black/40"></div>
-            <div class="relative z-10 w-80 max-w-[85vw] bg-white h-full overflow-y-auto p-5 space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
-                    <span class="text-sm font-semibold text-[#09090B]">Filter Multi-Kriteria</span>
-                    <button type="button" @click="mobileFilterOpen = false" class="p-1 text-[#71717A] hover:text-[#09090B]">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                @include('places.partials.filter-panel')
-            </div>
-        </div>
 
         <!-- Results Container (9 cols) -->
         <div class="lg:col-span-9 space-y-5">

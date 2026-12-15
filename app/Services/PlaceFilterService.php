@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\Auth;
 
 class PlaceFilterService
 {
+    public function __construct(
+        private readonly RatingCalculationService $ratingService
+    ) {}
+
     public function buildHomeData(): array
     {
         $popularPlaces = $this->enrichPlaces(
@@ -61,12 +65,13 @@ class PlaceFilterService
             $active = $place->reviews->whereIn('status', ['verified', 'unverified']);
             $verified = $active->where('status', 'verified')->count();
             $total = $active->count();
+            $metrics = $this->ratingService->computeWeightedMetrics($active);
 
-            $place->setAttribute('avg_total_score', (float) ($place->avg_rating ?: $place->avg_total_score ?: 0));
-            $place->setAttribute('avg_taste_score', round((float) ($active->avg('criteriaScore.taste_score') ?? 0), 1));
-            $place->setAttribute('avg_ambience_score', round((float) ($active->avg('criteriaScore.ambience_score') ?? 0), 1));
-            $place->setAttribute('avg_wifi_socket_score', round((float) ($active->avg('criteriaScore.wifi_socket_score') ?? 0), 1));
-            $place->setAttribute('avg_price_value_score', round((float) ($active->avg('criteriaScore.price_value_score') ?? 0), 1));
+            $place->setAttribute('avg_total_score', $total > 0 ? $metrics['overall'] : (float) ($place->avg_rating ?: $place->avg_total_score ?: 0));
+            $place->setAttribute('avg_taste_score', $metrics['criteria']['taste']);
+            $place->setAttribute('avg_ambience_score', $metrics['criteria']['ambience']);
+            $place->setAttribute('avg_wifi_socket_score', $metrics['criteria']['wifi_socket']);
+            $place->setAttribute('avg_price_value_score', $metrics['criteria']['price_value']);
             $place->setAttribute('verified_count', $verified);
             $place->setAttribute('verified_pct', $total > 0 ? (int) round(($verified / $total) * 100) : 0);
 

@@ -26,9 +26,8 @@ class PlaceService
     public function createPlace(array $data): Place
     {
         return DB::transaction(function () use ($data): Place {
-            $payload = $this->prepareAttributes($data);
+            $payload = $this->prepareAttributes($data, 'Cimahi');
             $payload['slug'] = $this->generateUniqueSlug($data['name']);
-            $payload['city'] = $data['city'] ?? 'Cimahi';
             $payload['cover_image'] = $this->storeImage($data['cover_image'] ?? null, 'places/covers');
             $payload['gallery'] = $this->storeGallery($data['gallery'] ?? []);
             $payload['avg_rating'] = 0.00;
@@ -42,10 +41,11 @@ class PlaceService
     public function updatePlace(Place $place, array $data): Place
     {
         return DB::transaction(function () use ($place, $data): Place {
-            $payload = $this->prepareAttributes($data);
+            $payload = $this->prepareAttributes($data, $place->city ?: 'Bandung');
+            $oldCover = null;
 
             if (($data['cover_image'] ?? null) instanceof UploadedFile) {
-                $this->deleteStoredFile($place->cover_image);
+                $oldCover = $place->cover_image;
                 $payload['cover_image'] = $this->storeImage($data['cover_image'], 'places/covers');
             }
 
@@ -56,6 +56,7 @@ class PlaceService
             );
 
             $place->update($payload);
+            $this->deleteStoredFile($oldCover);
 
             return $place->fresh();
         });
@@ -72,13 +73,14 @@ class PlaceService
         });
     }
 
-    private function prepareAttributes(array $data): array
+    private function prepareAttributes(array $data, string $fallbackCity = 'Bandung'): array
     {
         $fields = [
             'category_id', 'name', 'address', 'city', 'description',
             'latitude', 'longitude', 'price_range', 'operational_hours', 'phone',
         ];
         $payload = array_intersect_key($data, array_flip($fields));
+        $payload['city'] = filled($data['city'] ?? null) ? trim((string) $data['city']) : $fallbackCity;
         $payload['facilities'] = array_values(array_filter((array) ($data['facilities'] ?? [])));
 
         return $payload;

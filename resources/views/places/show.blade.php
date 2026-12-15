@@ -12,7 +12,7 @@
             ? $photo
             : asset('storage/' . ltrim($photo, '/')))->all();
         $hasCoordinates = filled($place->latitude) && filled($place->longitude);
-        $overallRating = (float) ($place->avg_rating ?? 0);
+        $overallRating = (float) ($overallRating ?? $place->avg_rating ?? 0);
     @endphp
 
     <div class="space-y-6">
