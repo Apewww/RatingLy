@@ -231,7 +231,7 @@
                     </article>
                 @endif
 
-                @include('components.review-list', ['reviews' => $place->reviews, 'place' => $place])
+                <x-review-list :reviews="$place->reviews" :place="$place" />
             </div>
         </section>
     </div>
