@@ -3,21 +3,26 @@
 namespace App\Services;
 
 use App\Models\Place;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class PlaceService
 {
     public function createPlace(array $data): Place
     {
         return DB::transaction(function () use ($data) {
-            $data['slug'] = $this->uniqueSlug($data['name']);
-            $data['city'] = $data['city'] ?? 'Bandung';
-            $data['avg_rating'] = 0.00;
-            $data['total_reviews'] = 0;
+            $attributes = $this->placeAttributes($data);
+            $attributes['slug'] = $this->uniqueSlug($attributes['name']);
+            $attributes['city'] = $attributes['city'] ?? 'Cimahi';
+            $attributes['facilities'] = $attributes['facilities'] ?? [];
+            $attributes['avg_rating'] = 0.00;
+            $attributes['avg_total_score'] = 0.00;
+            $attributes['total_reviews'] = 0;
 
-            $place = Place::create($data);
+            $place = Place::create($attributes);
             $this->syncPhotos($place, $data);
 
             return $place;
@@ -27,79 +32,90 @@ class PlaceService
     public function updatePlace(Place $place, array $data): void
     {
         DB::transaction(function () use ($place, $data) {
-            if ($place->name !== $data['name']) {
-                $data['slug'] = $this->uniqueSlug($data['name']);
+            $attributes = $this->placeAttributes($data);
+            $attributes['facilities'] = $attributes['facilities'] ?? [];
+
+            if ($place->name !== $attributes['name']) {
+                $attributes['slug'] = $this->uniqueSlug($attributes['name']);
             }
 
-            $place->update($data);
+            $place->update($attributes);
             $this->syncPhotos($place, $data);
         });
     }
 
     public function deletePlace(Place $place): void
     {
-        DB::transaction(function () use ($place) {
-            foreach ($place->photos as $photo) {
-                Storage::disk('public')->delete($photo->file_path);
-            }
-            $place->delete();
-        });
+        $photoPaths = collect([$place->cover_image])
+            ->merge($place->gallery ?? [])
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        DB::transaction(fn () => $place->delete());
+        $this->deleteStoredFiles($photoPaths);
     }
 
     public function syncPhotos(Place $place, array $photos): void
     {
-        $this->removeDeletedPhotos($place, $photos['delete_photos'] ?? []);
-        $this->storeNewPhotos($place, $photos['photos'] ?? []);
-        $this->updatePrimaryPhoto($place, $photos['primary_photo'] ?? null);
+        $gallery = $place->gallery ?? [];
+        $removedGallery = array_intersect($gallery, $photos['remove_gallery'] ?? []);
+        $gallery = array_values(array_diff($gallery, $removedGallery));
+        $newGallery = $this->storeUploadedPhotos($photos['gallery'] ?? []);
+        $oldCover = $place->cover_image;
+
+        if (isset($photos['cover_image'])) {
+            $place->cover_image = $photos['cover_image']->store('places/covers', 'public');
+        }
+
+        $place->gallery = array_merge($gallery, $newGallery);
+        $place->save();
+
+        $filesToDelete = array_values($removedGallery);
+        if ($oldCover && isset($photos['cover_image'])) {
+            $filesToDelete[] = $oldCover;
+        }
+        $this->deleteStoredFiles($filesToDelete);
     }
 
     public function uniqueSlug(string $name): string
     {
-        $base = Str::slug($name);
-        $count = Place::where('slug', 'like', "{$base}%")->count();
+        $baseSlug = Str::slug($name) ?: 'place';
+        $slug = $baseSlug;
+        $suffix = 1;
 
-        return $count > 0 ? "{$base}-" . ($count + 1) : $base;
+        while (Place::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . ++$suffix;
+        }
+
+        return $slug;
     }
 
-    private function removeDeletedPhotos(Place $place, array $photoIds): void
+    private function placeAttributes(array $data): array
     {
-        if (empty($photoIds)) {
-            return;
-        }
+        unset($data['cover_image'], $data['gallery'], $data['remove_gallery']);
 
-        $targets = $place->photos()->whereIn('id', $photoIds)->get();
-        foreach ($targets as $photo) {
-            Storage::disk('public')->delete($photo->file_path);
-            $photo->delete();
-        }
+        return $data;
     }
 
-    private function storeNewPhotos(Place $place, array $uploadedFiles): void
+    private function storeUploadedPhotos(array $photos): array
     {
-        if (empty($uploadedFiles)) {
-            return;
-        }
-
-        $hasPrimary = $place->photos()->where('is_primary', true)->exists();
-        $nextOrder = (int) $place->photos()->max('sort_order');
-
-        foreach ($uploadedFiles as $index => $file) {
-            $path = $file->store('places', 'public');
-            $place->photos()->create([
-                'file_path'  => $path,
-                'is_primary' => ! $hasPrimary && $index === 0,
-                'sort_order' => ++$nextOrder,
-            ]);
-        }
+        return array_map(
+            fn (UploadedFile $photo) => $photo->store('places/gallery', 'public'),
+            $photos
+        );
     }
 
-    private function updatePrimaryPhoto(Place $place, ?int $primaryId): void
+    private function deleteStoredFiles(array $paths): void
     {
-        if (! $primaryId) {
-            return;
-        }
+        $existingPaths = array_filter(
+            $paths,
+            fn (string $path) => Storage::disk('public')->exists($path)
+        );
 
-        $place->photos()->update(['is_primary' => false]);
-        $place->photos()->where('id', $primaryId)->update(['is_primary' => true]);
+        if ($existingPaths && ! Storage::disk('public')->delete($existingPaths)) {
+            throw new RuntimeException('One or more place photos could not be deleted.');
+        }
     }
 }
