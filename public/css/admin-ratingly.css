@@ -19,10 +19,65 @@
   --destructive-red: #DC2626;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
+}
+
+/* Reserve icon box before Lucide swaps <i> to <svg> to prevent horizontal text jump */
+i[data-lucide] {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Deterministic Admin Desktop Sidebar (zero FOUC / width jump across page navigation) */
+.admin-sidebar-desktop {
+  width: 16rem;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop {
+  width: 72px;
+}
+
+html.sidebar-animate .admin-sidebar-desktop {
+  transition: width 200ms ease;
+}
+
+.admin-sidebar-desktop .sidebar-brand-bar {
+  justify-content: space-between;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .sidebar-brand-bar {
+  justify-content: center;
+}
+
+.admin-sidebar-desktop .sidebar-nav-link {
+  justify-content: space-between;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .sidebar-nav-link {
+  justify-content: center;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.admin-sidebar-desktop .only-collapsed {
+  display: none;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .only-collapsed {
+  display: inline-flex;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .only-expanded {
+  display: none;
 }
 
 .font-mono-tabular,

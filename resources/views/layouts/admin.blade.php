@@ -15,10 +15,17 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- RatingLy Admin Shared Primitives -->
-    <link rel="stylesheet" href="{{ asset('css/admin-ratingly.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-ratingly.css') }}?v={{ filemtime(public_path('css/admin-ratingly.css')) }}">
+
+    <!-- Sync sidebar collapse state BEFORE first paint (zero FOUC / jump) -->
+    <script>
+        if (localStorage.getItem('ratingly_admin_sidebar') === 'collapsed') {
+            document.documentElement.setAttribute('data-sidebar', 'collapsed');
+        }
+    </script>
 
     <!-- Lucide Icons UMD (matching ratingly-web 0.469.0) -->
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script src="{{ asset('js/admin-icons.js') }}" defer></script>
     @stack('head')
 </head>
@@ -28,8 +35,15 @@
         mobileOpen: false,
         collapsed: localStorage.getItem('ratingly_admin_sidebar') === 'collapsed',
         toggleCollapse() {
+            document.documentElement.classList.add('sidebar-animate');
             this.collapsed = !this.collapsed;
-            localStorage.setItem('ratingly_admin_sidebar', this.collapsed ? 'collapsed' : 'expanded');
+            if (this.collapsed) {
+                document.documentElement.setAttribute('data-sidebar', 'collapsed');
+                localStorage.setItem('ratingly_admin_sidebar', 'collapsed');
+            } else {
+                document.documentElement.removeAttribute('data-sidebar');
+                localStorage.setItem('ratingly_admin_sidebar', 'expanded');
+            }
             this.$nextTick(() => window.initRatingLyIcons && window.initRatingLyIcons(document));
         }
     }"
@@ -43,11 +57,8 @@
     @endphp
 
     <div class="min-h-screen flex bg-[#FAFAFA]">
-        <!-- Desktop Collapsible Sidebar (sticky h-screen matching ratingly-web) -->
-        <aside
-            :class="collapsed ? 'w-[72px]' : 'w-64'"
-            class="hidden lg:block shrink-0 border-r border-[#E4E4E7] sticky top-0 h-screen transition-all duration-200 bg-white z-30"
-        >
+        <!-- Desktop Collapsible Sidebar (deterministic CSS width, zero flicker on page load) -->
+        <aside class="admin-sidebar-desktop hidden lg:block shrink-0 border-r border-[#E4E4E7] sticky top-0 h-screen bg-white z-30">
             <x-admin.sidebar-nav
                 :mobile="false"
                 :pending-reviews-count="$pendingReviewsCount"
@@ -164,6 +175,11 @@
 
     <!-- Fixed Toast Notification Stack (matching ratingly-web #toast-root) -->
     <x-admin.toast />
+    <script>
+        if (window.lucide && window.lucide.createIcons) {
+            window.lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+        }
+    </script>
     @stack('scripts')
 </body>
 </html>
