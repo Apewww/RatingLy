@@ -26,7 +26,7 @@
         <x-admin.stat-card
             label="Tempat Kuliner"
             :value="$stats['total_places']"
-            subtitle="Bandung & Cimahi"
+            subtitle="Direktori seluruh Indonesia"
             :href="route('admin.places.index')"
         />
 

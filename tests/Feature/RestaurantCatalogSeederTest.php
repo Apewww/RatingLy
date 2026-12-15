@@ -7,6 +7,7 @@ use App\Models\Review;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -16,8 +17,15 @@ class RestaurantCatalogSeederTest extends TestCase
 
     public function test_database_seeder_imports_100_restaurants_idempotently_with_local_images(): void
     {
+        Storage::fake('public');
+
         $this->seed(DatabaseSeeder::class);
         $this->seed(DatabaseSeeder::class);
+
+        Storage::disk('public')->assertExists('receipts/sample-receipt-1.svg');
+        Storage::disk('public')->assertExists('places/selasar-cph-1.svg');
+        Storage::disk('public')->assertExists('receipts/sample-receipt-2.svg');
+        Storage::disk('public')->assertExists('places/ampera-dago-1.svg');
 
         $this->assertSame(103, Place::count());
         $this->assertGreaterThanOrEqual(13, Place::query()->distinct('city')->count('city'));

@@ -532,4 +532,49 @@ class PlaceModuleTest extends TestCase
             ->assertSee('href="https://maps.google.com/maps?cid=99887766"', false)
             ->assertDontSee('https://www.google.com/maps?q=-6.9175', false);
     }
+
+    public function test_place_detail_supports_both_slug_and_id_binding(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kedai Slug Uji',
+            'slug' => 'kedai-slug-uji',
+            'address' => 'Jl. Slug No. 88',
+            'city' => 'Bandung',
+        ]);
+
+        $this->get("/places/{$place->id}")->assertOk()->assertSee('Kedai Slug Uji');
+        $this->get("/places/{$place->slug}")->assertOk()->assertSee('Kedai Slug Uji');
+        $this->get('/places/tidak-pernah-ada')->assertNotFound();
+    }
+
+    public function test_admin_places_index_filters_by_search_keyword_and_category(): void
+    {
+        $secondCat = Category::create([
+            'name' => 'Resto Sunda Uji',
+            'slug' => 'resto-sunda-uji',
+        ]);
+
+        Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kopi Nusantara Surabaya',
+            'slug' => 'kopi-nusantara-surabaya',
+            'address' => 'Jl. Tunjungan No. 1',
+            'city' => 'Surabaya',
+        ]);
+
+        Place::create([
+            'category_id' => $secondCat->id,
+            'name' => 'Warung Sunda Bandung',
+            'slug' => 'warung-sunda-bandung',
+            'address' => 'Jl. Dago No. 2',
+            'city' => 'Bandung',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/places?q=Surabaya&category='.$this->category->id)
+            ->assertOk()
+            ->assertSee('Kopi Nusantara Surabaya')
+            ->assertDontSee('Warung Sunda Bandung');
+    }
 }

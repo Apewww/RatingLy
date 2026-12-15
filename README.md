@@ -55,14 +55,16 @@ Setiap dokumen memiliki peran terpisah agar tidak tumpang tindih:
    ```
    Sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) pada file `.env`.
 
-4. **Jalankan Migrasi & Seeder**
+4. **Jalankan Migrasi, Seeder & Storage Link**
    ```bash
    php artisan migrate --seed
+   php artisan storage:link
    ```
+   Seeder otomatis mengisi akun demo (`admin@ratingly.com` dan `budi@gmail.com` dengan kata sandi `password`), 4 file SVG sampel bukti struk/tempat di disk `public`, serta **100 data restoran Indonesia** (`restoran_indonesia_100.json`) lengkap dengan thumbnail lokal di `public/images/places/`.
 
 5. **Jalankan Development Server**
    ```bash
    php artisan serve
    # Opsional untuk hot-reload frontend: npm run dev
    ```
-   Akses di `http://127.0.0.1:8000` (deploy live: [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)).
+   Akses di `http://127.0.0.1:8000` (deploy live: [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)). Tersedia tombol **Akses Demo Cepat** (Member & Admin) di halaman `/login`.

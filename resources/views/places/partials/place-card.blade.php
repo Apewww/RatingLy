@@ -78,7 +78,7 @@
             <div class="flex items-center justify-between gap-2 text-[11px] text-[#71717A]">
                 <span class="inline-flex items-center gap-1 truncate">
                     <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
-                    {{ $place->city ?? 'Bandung' }}
+                    {{ $place->city ?? 'Indonesia' }}
                 </span>
                 <span class="font-mono-tabular shrink-0">{{ $place->price_range ?? '—' }}</span>
             </div>

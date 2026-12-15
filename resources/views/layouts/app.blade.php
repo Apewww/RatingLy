@@ -226,7 +226,7 @@
                 <div class="md:col-span-6 space-y-3">
                     <x-ratingly-logo size="md" />
                     <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed max-w-sm">
-                        Direktori independen untuk menemukan tempat makan, kafe, dan spot WFC terbaik di Bandung &amp; Cimahi melalui 4 kriteria terukur dan verifikasi struk transaksi.
+                        Direktori independen untuk menemukan tempat makan, kafe, dan spot WFC terbaik di Indonesia melalui 4 kriteria terukur dan verifikasi struk transaksi.
                     </p>
                 </div>
 
@@ -253,7 +253,7 @@
 
             <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#71717A] font-mono-tabular">
                 <span>&copy; {{ date('Y') }} RatingLy &middot; Platform Ulasan Multi-Kriteria</span>
-                <span>Bandung &middot; Cimahi &middot; Indonesia</span>
+                <span>Indonesia &middot; Kuliner &amp; Spot WFC</span>
             </div>
         </div>
     </footer>

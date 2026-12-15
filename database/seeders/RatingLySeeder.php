@@ -11,6 +11,7 @@ use App\Models\ReviewMedia;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class RatingLySeeder extends Seeder
 {
@@ -19,6 +20,8 @@ class RatingLySeeder extends Seeder
      */
     public function run(): void
     {
+        $this->ensureSampleMediaFiles();
+
         // 1. Create Users
         $admin = User::firstOrCreate(
             ['email' => 'admin@ratingly.com'],
@@ -239,5 +242,56 @@ class RatingLySeeder extends Seeder
             'moderated_by' => $admin->id,
             'moderated_at' => now()->subHours(5),
         ]);
+    }
+
+    private function ensureSampleMediaFiles(): void
+    {
+        $disk = Storage::disk('public');
+        $files = [
+            'receipts/sample-receipt-1.svg' => $this->buildReceiptSvg('KOPI SELASAR CIMAHI', 'Rp 48.000', '#INV-SLR-0412'),
+            'places/selasar-cph-1.svg' => $this->buildPlacePhotoSvg('Kopi Selasar Cimahi', 'Coffee Shop & Spot WFC', '#047857'),
+            'receipts/sample-receipt-2.svg' => $this->buildReceiptSvg('RM AMPERA DAGO', 'Rp 76.500', '#INV-AMP-0881'),
+            'places/ampera-dago-1.svg' => $this->buildPlacePhotoSvg('RM Ampera Dago', 'Restoran Tradisional Sunda', '#B84A27'),
+        ];
+
+        foreach ($files as $path => $svg) {
+            if (! $disk->exists($path)) {
+                $disk->put($path, $svg);
+            }
+        }
+    }
+
+    private function buildReceiptSvg(string $merchant, string $total, string $invoice): string
+    {
+        return <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
+  <rect width="420" height="560" fill="#FAFAFA"/>
+  <rect x="24" y="24" width="372" height="512" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="210" y="74" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#09090B">{$merchant}</text>
+  <text x="210" y="98" text-anchor="middle" font-family="monospace" font-size="12" fill="#71717A">BUKTI TRANSAKSI RESMI · {$invoice}</text>
+  <line x1="48" y1="120" x2="372" y2="120" stroke="#E4E4E7" stroke-dasharray="6 4"/>
+  <text x="48" y="160" font-family="monospace" font-size="13" fill="#27272A">Menu Utama / Beverage (2x)</text>
+  <text x="372" y="160" text-anchor="end" font-family="monospace" font-size="13" fill="#09090B">{$total}</text>
+  <line x1="48" y1="220" x2="372" y2="220" stroke="#E4E4E7" stroke-dasharray="6 4"/>
+  <text x="48" y="260" font-family="monospace" font-size="15" font-weight="700" fill="#09090B">TOTAL BAYAR</text>
+  <text x="372" y="260" text-anchor="end" font-family="monospace" font-size="16" font-weight="700" fill="#047857">{$total}</text>
+  <rect x="48" y="310" width="324" height="44" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="210" y="337" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#047857">SAMPLE RECEIPT · RATINGLY MODERATION</text>
+</svg>
+SVG;
+    }
+
+    private function buildPlacePhotoSvg(string $title, string $subtitle, string $accent): string
+    {
+        return <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#F4F4F5"/>
+  <rect x="32" y="32" width="736" height="436" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="64" y="64" width="672" height="240" rx="12" fill="{$accent}" fill-opacity="0.10"/>
+  <circle cx="400" cy="184" r="46" fill="{$accent}" fill-opacity="0.22"/>
+  <text x="400" y="356" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#09090B">{$title}</text>
+  <text x="400" y="390" text-anchor="middle" font-family="monospace" font-size="15" fill="#52525B">{$subtitle}</text>
+</svg>
+SVG;
     }
 }

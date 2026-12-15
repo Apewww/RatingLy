@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\UpdatePlaceRequest;
 use App\Models\Place;
 use App\Services\PlaceService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PlaceController extends Controller
@@ -16,10 +17,15 @@ class PlaceController extends Controller
         private readonly PlaceService $placeService
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
+        $filters = $request->only(['q', 'category']);
+
         return view('admin.places.index', [
-            'places' => $this->placeService->paginateAdminPlaces(),
+            'places' => $this->placeService->paginateAdminPlaces($filters),
+            'categories' => $this->placeService->listCategories(),
+            'search' => trim((string) ($filters['q'] ?? '')),
+            'selectedCategory' => (string) ($filters['category'] ?? ''),
         ]);
     }
 

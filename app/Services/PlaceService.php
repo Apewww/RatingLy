@@ -13,9 +13,14 @@ use Illuminate\Support\Str;
 
 class PlaceService
 {
-    public function paginateAdminPlaces(int $perPage = 12): LengthAwarePaginator
+    public function paginateAdminPlaces(array $filters = [], int $perPage = 12): LengthAwarePaginator
     {
-        return Place::with('category')->latest()->paginate($perPage);
+        return Place::with('category')
+            ->category($filters['category'] ?? null)
+            ->search($filters['q'] ?? null)
+            ->latest()
+            ->paginate($perPage)
+            ->withQueryString();
     }
 
     public function listCategories(): Collection
@@ -26,7 +31,7 @@ class PlaceService
     public function createPlace(array $data): Place
     {
         return DB::transaction(function () use ($data): Place {
-            $payload = $this->prepareAttributes($data, 'Cimahi');
+            $payload = $this->prepareAttributes($data, 'Indonesia');
             $payload['slug'] = $this->generateUniqueSlug($data['name']);
             $payload['cover_image'] = $this->storeImage($data['cover_image'] ?? null, 'places/covers');
             $payload['gallery'] = $this->storeGallery($data['gallery'] ?? []);

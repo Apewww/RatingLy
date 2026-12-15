@@ -81,9 +81,6 @@
                         {{ $place->category->name ?? 'Tempat kuliner' }}@if($place->city) · {{ $place->city }}@endif
                     </p>
                     <h1 class="text-2xl font-semibold tracking-tight text-[#09090B]">{{ $place->name }}</h1>
-                    @if($place->description)
-                        <p class="text-sm leading-relaxed text-[#52525B]">{{ $place->description }}</p>
-                    @endif
                 </div>
 
                 <div class="space-y-3 border-y border-[#E4E4E7] py-4 text-sm text-[#27272A]">
@@ -105,7 +102,8 @@
                     @endif
                     @if($place->phone)
                         <a href="tel:{{ $place->phone }}" class="inline-flex items-center gap-2.5 text-[#52525B] hover:text-[#09090B]">
-                            {{ $place->phone }}
+                            <i data-lucide="phone" class="h-4 w-4 shrink-0 text-[#71717A]"></i>
+                            <span>{{ $place->phone }}</span>
                         </a>
                     @endif
                 </div>

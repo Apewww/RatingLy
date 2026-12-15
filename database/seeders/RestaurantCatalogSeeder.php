@@ -15,28 +15,17 @@ use Illuminate\Support\Str;
 class RestaurantCatalogSeeder extends Seeder
 {
     private const CITY_CENTERS = [
-        'Cimahi' => [-6.8722, 107.5425],
-        'Bandung' => [-6.9175, 107.6191],
-        'Jakarta Selatan' => [-6.2615, 106.8106],
-        'Jakarta Pusat' => [-6.1865, 106.8341],
-        'Yogyakarta' => [-7.7956, 110.3695],
-        'Surabaya' => [-7.2575, 112.7521],
-        'Semarang' => [-6.9667, 110.4167],
-        'Denpasar / Bali' => [-8.6705, 115.2126],
-        'Malang' => [-7.9666, 112.6326],
-        'Medan' => [3.5952, 98.6722],
-        'Makassar' => [-5.1477, 119.4327],
-        'Solo / Surakarta' => [-7.5755, 110.8243],
+        'Cimahi' => [-6.8722, 107.5425], 'Bandung' => [-6.9175, 107.6191], 'Jakarta Selatan' => [-6.2615, 106.8106],
+        'Jakarta Pusat' => [-6.1865, 106.8341], 'Yogyakarta' => [-7.7956, 110.3695], 'Surabaya' => [-7.2575, 112.7521],
+        'Semarang' => [-6.9667, 110.4167], 'Denpasar / Bali' => [-8.6705, 115.2126], 'Malang' => [-7.9666, 112.6326],
+        'Medan' => [3.5952, 98.6722], 'Makassar' => [-5.1477, 119.4327], 'Solo / Surakarta' => [-7.5755, 110.8243],
         'Bogor' => [-6.5971, 106.8060],
     ];
 
     private const CATEGORIES = [
-        'coffee-shop-cafe' => 'Coffee Shop & Cafe',
-        'resto-sunda' => 'Restoran Tradisional Sunda',
-        'seafood-grill' => 'Seafood & Bakar-Bakaran',
-        'asian-noodle' => 'Restoran Asia, Mie & Ramen',
-        'steak-western' => 'Steak, Bistro & Modern',
-        'nusantara-padang' => 'Restoran Nusantara & Padang',
+        'coffee-shop-cafe' => 'Coffee Shop & Cafe', 'resto-sunda' => 'Restoran Tradisional Sunda',
+        'seafood-grill' => 'Seafood & Bakar-Bakaran', 'asian-noodle' => 'Restoran Asia, Mie & Ramen',
+        'steak-western' => 'Steak, Bistro & Modern', 'nusantara-padang' => 'Restoran Nusantara & Padang',
     ];
 
     private array $categories = [];

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UpdateProfileRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -22,5 +24,22 @@ class ProfileController extends Controller
         $upvotesGivenCount = $user->upvotes()->count();
 
         return view('profile.index', compact('user', 'reviews', 'bookmarksCount', 'upvotesGivenCount'));
+    }
+
+    public function update(UpdateProfileRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+        $payload = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ];
+
+        if (filled($validated['password'] ?? null)) {
+            $payload['password'] = $validated['password'];
+        }
+
+        $request->user()->update($payload);
+
+        return redirect()->route('profile.index')->with('success', 'Profil akun berhasil diperbarui.');
     }
 }

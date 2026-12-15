@@ -33,6 +33,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // ==== Modul 1 & 5 Member: Profil & Interaksi Sosial (Orang 5) ====
 Route::middleware(['auth', 'role:member,admin'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmarks.index');
     Route::post('/places/{place}/bookmark', [BookmarkController::class, 'toggle'])->name('places.bookmark');
     Route::post('/reviews/{review}/upvote', [ReviewInteractionController::class, 'toggleUpvote'])->name('reviews.upvote');

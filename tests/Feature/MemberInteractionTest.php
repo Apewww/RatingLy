@@ -7,6 +7,7 @@ use App\Models\Place;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class MemberInteractionTest extends TestCase
@@ -161,5 +162,81 @@ class MemberInteractionTest extends TestCase
 
         $this->assertStringContainsString('Profil &amp; Ulasan Saya', $html);
         $this->assertStringContainsString('Tempat Tersimpan', $html);
+    }
+
+    public function test_member_can_update_profile_and_cannot_escalate_role(): void
+    {
+        $otherUser = User::create([
+            'name' => 'Pengguna Lain',
+            'email' => 'lain@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+
+        // Wrong current password rejected when setting new password
+        $this->actingAs($this->member)
+            ->from('/profile')
+            ->put('/profile', [
+                'name' => 'Ridwan Diubah',
+                'email' => 'ridwan@ratingly.test',
+                'current_password' => 'salah-sekali',
+                'password' => 'passwordbaru123',
+                'password_confirmation' => 'passwordbaru123',
+            ])
+            ->assertRedirect('/profile')
+            ->assertSessionHasErrors('current_password');
+
+        // Duplicate email rejected
+        $this->actingAs($this->member)
+            ->from('/profile')
+            ->put('/profile', [
+                'name' => 'Ridwan Diubah',
+                'email' => $otherUser->email,
+            ])
+            ->assertSessionHasErrors('email');
+
+        // Happy path: update name, email, and password while ignoring role tampering
+        $this->actingAs($this->member)
+            ->put('/profile', [
+                'name' => 'Ridwan Updated',
+                'email' => 'ridwan.updated@ratingly.test',
+                'current_password' => 'password',
+                'password' => 'passwordbaru123',
+                'password_confirmation' => 'passwordbaru123',
+                'role' => 'admin',
+            ])
+            ->assertRedirect('/profile')
+            ->assertSessionHas('success');
+
+        $this->member->refresh();
+        $this->assertSame('Ridwan Updated', $this->member->name);
+        $this->assertSame('ridwan.updated@ratingly.test', $this->member->email);
+        $this->assertSame('member', $this->member->role);
+        $this->assertTrue(Hash::check('passwordbaru123', $this->member->password));
+    }
+
+    public function test_auth_and_report_form_requests_validate_payloads_and_user_role_scope(): void
+    {
+        $this->post('/register', [
+            'name' => 'Bad User',
+            'email' => 'bukan-email',
+            'password' => 'short',
+            'password_confirmation' => 'mismatch',
+        ])->assertSessionHasErrors(['email', 'password']);
+
+        $this->post('/login', [
+            'email' => 'invalid-email',
+            'password' => '',
+        ])->assertSessionHasErrors(['email', 'password']);
+
+        $this->actingAs($this->member)
+            ->postJson("/reviews/{$this->review->id}/report", [
+                'reason' => '',
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('reason');
+
+        $this->assertCount(1, User::role('member')->whereKey($this->member->id)->get());
+        $this->assertCount(0, User::role('admin')->whereKey($this->member->id)->get());
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -50,6 +51,42 @@ class Place extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function scopeCategory(Builder $query, mixed $categoryId): Builder
+    {
+        return filled($categoryId)
+            ? $query->where('category_id', (int) $categoryId)
+            : $query;
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $keyword = trim((string) $term);
+        if ($keyword === '') {
+            return $query;
+        }
+
+        $like = "%{$keyword}%";
+
+        return $query->where(fn (Builder $q) => $q
+            ->where('name', 'like', $like)
+            ->orWhere('address', 'like', $like)
+            ->orWhere('city', 'like', $like));
+    }
+
+    public function resolveRouteBinding($value, $field = null): ?Model
+    {
+        if ($field !== null) {
+            return $this->where($field, $value)->first();
+        }
+
+        if (ctype_digit((string) $value)) {
+            return $this->where('id', (int) $value)->first()
+                ?? $this->where('slug', (string) $value)->first();
+        }
+
+        return $this->where('slug', (string) $value)->first();
     }
 
     public static function resolveImageUrl(?string $path): ?string

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,26 +18,21 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request): RedirectResponse
+    public function login(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ]);
+        $credentials = $request->safe()->only(['email', 'password']);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
-
-            if (Auth::user()->isAdmin()) {
-                return redirect()->intended(route('admin.dashboard'));
-            }
-
-            return redirect()->intended('/')->with('info', 'Anda login sebagai Member.');
+        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            return back()->withErrors([
+                'email' => 'Kombinasi email atau password tidak sesuai.',
+            ])->onlyInput('email');
         }
 
-        return back()->withErrors([
-            'email' => 'Kombinasi email atau password tidak sesuai.',
-        ])->onlyInput('email');
+        $request->session()->regenerate();
+
+        return Auth::user()->isAdmin()
+            ? redirect()->intended(route('admin.dashboard'))
+            : redirect()->intended('/')->with('info', 'Anda login sebagai Member.');
     }
 
     public function showRegister(): View
@@ -43,13 +40,9 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(RegisterRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ]);
+        $validated = $request->validated();
 
         $user = User::create([
             'name' => $validated['name'],
@@ -66,8 +59,8 @@ class AuthController extends Controller
 
     public function quickLogin(Request $request): RedirectResponse
     {
-        $role = $request->input('role', 'admin');
-        $user = User::where('role', $role)->first();
+        $role = (string) $request->input('role', 'admin');
+        $user = User::role($role)->first();
 
         if (! $user) {
             return back()->with('error', "User dengan role {$role} tidak ditemukan.");

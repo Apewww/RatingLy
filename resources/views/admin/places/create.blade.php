@@ -52,7 +52,7 @@
 
             <div class="space-y-1">
                 <label class="font-medium text-[#09090B]">Kota / Area</label>
-                <input type="text" name="city" value="{{ old('city', 'Cimahi') }}" class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] focus:outline-none focus:border-[#18181B]">
+                <input type="text" name="city" value="{{ old('city') }}" placeholder="Contoh: Bandung / Jakarta Selatan" class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] focus:outline-none focus:border-[#18181B]">
             </div>
 
             <div class="space-y-1">
@@ -63,7 +63,7 @@
 
         <div class="space-y-1">
             <label class="font-medium text-[#09090B]">Alamat Lengkap *</label>
-            <textarea name="address" rows="2" required placeholder="Jl. Jenderal Achmad Yani No.123, Cimahi" class="w-full rounded-md border border-[#E4E4E7] p-2.5 focus:outline-none focus:border-[#18181B]">{{ old('address') }}</textarea>
+            <textarea name="address" rows="2" required placeholder="Jl. Contoh Raya No. 123, Kota" class="w-full rounded-md border border-[#E4E4E7] p-2.5 focus:outline-none focus:border-[#18181B]">{{ old('address') }}</textarea>
         </div>
 
         <div class="space-y-1">
