@@ -1,84 +1,112 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Member - RatingLy</title>
+    <title>Daftar Akun Baru — RatingLy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
 </head>
-<body class="min-h-full flex items-center justify-center p-6 bg-slate-100">
-    <div class="max-w-md w-full space-y-6">
-        <!-- Logo & Header -->
-        <div class="text-center space-y-2">
-            <a href="{{ url('/') }}" class="inline-flex w-12 h-12 rounded-2xl bg-indigo-600 items-center justify-center text-white font-bold text-2xl shadow-md">
-                R
-            </a>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">RatingLy</h1>
-            <p class="text-xs text-slate-500">Buat akun Member untuk menulis ulasan, upload struk 1.5x, dan simpan favorit.</p>
-        </div>
-
-        <!-- Register Card -->
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-            <div>
-                <h2 class="text-base font-bold text-slate-900">Daftar Akun Member</h2>
-                <p class="text-xs text-slate-500">Semua akun pendaftar baru otomatis berperan sebagai Member.</p>
-            </div>
-
-            @if($errors->any())
-                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium space-y-1">
-                    @foreach($errors->all() as $error)
-                        <p>&bull; {{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('register.post') }}" class="space-y-4">
-                @csrf
-                <div>
-                    <label for="name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
-                    <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus
-                           placeholder="Nama lengkap Anda"
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
-                </div>
-
-                <div>
-                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required
-                           placeholder="nama@email.com"
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
-                </div>
-
-                <div>
-                    <label for="password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-                    <input id="password" type="password" name="password" required
-                           placeholder="Minimal 8 karakter"
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
-                </div>
-
-                <div>
-                    <label for="password_confirmation" class="block text-xs font-semibold text-slate-700 mb-1">Konfirmasi Password</label>
-                    <input id="password_confirmation" type="password" name="password_confirmation" required
-                           placeholder="Ulangi password Anda"
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
-                </div>
-
-                <button type="submit" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors">
-                    Buat Akun Member
-                </button>
-            </form>
-
-            <div class="pt-4 border-t border-slate-100 text-center">
-                <a href="{{ route('login') }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
-                    Sudah memiliki akun? Masuk di sini
+<body class="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased flex flex-col justify-center items-center p-4 hero-dot-grid">
+    <div class="w-full max-w-sm space-y-5">
+        <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-hidden shadow-xs">
+            <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+                <a href="{{ route('home') }}">
+                    <x-admin.logo size="sm" />
+                </a>
+                <a href="{{ route('home') }}" class="text-xs text-[#71717A] hover:text-[#09090B] inline-flex items-center gap-1">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    Beranda
                 </a>
             </div>
+
+            <div class="p-5 space-y-4">
+                <div>
+                    <h1 class="text-base font-semibold text-[#09090B]">Buat Akun Baru</h1>
+                    <p class="text-xs text-[#71717A] mt-0.5">Daftar sebagai Member untuk menulis ulasan, unggah struk 1.5x, dan simpan tempat.</p>
+                </div>
+
+                @if($errors->any())
+                    <div class="p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs space-y-0.5">
+                        @foreach($errors->all() as $error)
+                            <p>• {{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('register.post') }}" class="space-y-3">
+                    @csrf
+                    <div class="space-y-1">
+                        <label for="name" class="text-xs font-medium text-[#09090B]">Nama Lengkap</label>
+                        <input
+                            id="name"
+                            type="text"
+                            name="name"
+                            value="{{ old('name') }}"
+                            required
+                            autofocus
+                            placeholder="Nama lengkap"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="email" class="text-xs font-medium text-[#09090B]">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            required
+                            placeholder="nama@email.com"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="password" class="text-xs font-medium text-[#09090B]">Kata Sandi</label>
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            required
+                            placeholder="Minimal 8 karakter"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="password_confirmation" class="text-xs font-medium text-[#09090B]">Konfirmasi Kata Sandi</label>
+                        <input
+                            id="password_confirmation"
+                            type="password"
+                            name="password_confirmation"
+                            required
+                            placeholder="Ulangi kata sandi"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="inline-flex items-center justify-center w-full h-9 px-4 rounded-md text-sm font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] transition-colors cursor-pointer"
+                    >
+                        Daftar
+                    </button>
+                </form>
+
+                <p class="text-center text-xs text-[#71717A] pt-2 border-t border-[#E4E4E7]">
+                    Sudah punya akun?
+                    <a href="{{ route('login') }}" class="text-[#B84A27] font-medium hover:underline">Masuk</a>
+                </p>
+            </div>
         </div>
+
+        <p class="text-center font-mono-tabular text-[11px] text-[#71717A]">
+            © {{ date('Y') }} RatingLy · Bandung &amp; Cimahi
+        </p>
     </div>
 </body>
 </html>

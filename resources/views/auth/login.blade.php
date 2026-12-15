@@ -1,117 +1,131 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - RatingLy Admin</title>
+    <title>Masuk — RatingLy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
 </head>
-<body class="h-full flex items-center justify-center p-6 bg-slate-100">
-    <div class="max-w-md w-full space-y-6">
-        <!-- Logo & Header -->
-        <div class="text-center space-y-2">
-            <div class="inline-flex w-12 h-12 rounded-2xl bg-indigo-600 items-center justify-center text-white font-bold text-2xl shadow-md">
-                R
-            </div>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">RatingLy</h1>
-            <p class="text-xs text-slate-500">Platform Aggregator Ulasan Tempat Kuliner Cimahi &amp; Bandung</p>
-        </div>
-
-        <!-- Login Card -->
-        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-            <div>
-                <h2 class="text-base font-bold text-slate-900">Masuk ke Sistem</h2>
-                <p class="text-xs text-slate-500">Masukkan kredensial akun Anda untuk melanjutkan.</p>
+<body class="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased flex flex-col justify-center items-center p-4 hero-dot-grid">
+    <div class="w-full max-w-sm space-y-5">
+        <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-hidden shadow-xs">
+            <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+                <a href="{{ route('home') }}">
+                    <x-admin.logo size="sm" />
+                </a>
+                <a href="{{ route('home') }}" class="text-xs text-[#71717A] hover:text-[#09090B] inline-flex items-center gap-1">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    Beranda
+                </a>
             </div>
 
-            <!-- Flash Error -->
-            @if(session('error'))
-                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            @if(session('info'))
-                <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-medium">
-                    {{ session('info') }}
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium space-y-1">
-                    @foreach($errors->all() as $error)
-                        <p>&bull; {{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
-                @csrf
+            <div class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-                    <input type="email" name="email" value="{{ old('email', 'admin@ratingly.com') }}" required autofocus
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
+                    <h1 class="text-base font-semibold text-[#09090B]">Masuk ke RatingLy</h1>
+                    <p class="text-xs text-[#71717A] mt-0.5">Kelola ulasan 4 kriteria, bukti struk 1.5x, dan favorit Anda.</p>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-                    <input type="password" name="password" value="password" required
-                           class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50">
-                </div>
+                @if(session('error'))
+                    <div class="p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs">
+                        {{ session('error') }}
+                    </div>
+                @endif
 
-                <div class="flex items-center justify-between text-xs">
-                    <label class="flex items-center gap-2 cursor-pointer text-slate-600">
-                        <input type="checkbox" name="remember" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                @if(session('info'))
+                    <div class="p-3 rounded-md bg-[#FAFAFA] border border-[#E4E4E7] text-[#09090B] text-xs">
+                        {{ session('info') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs space-y-0.5">
+                        @foreach($errors->all() as $error)
+                            <p>• {{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('login.post') }}" class="space-y-3">
+                    @csrf
+                    <div class="space-y-1">
+                        <label for="email" class="text-xs font-medium text-[#09090B]">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            value="{{ old('email', 'admin@ratingly.com') }}"
+                            required
+                            autofocus
+                            placeholder="nama@email.com"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <div class="space-y-1">
+                        <label for="password" class="text-xs font-medium text-[#09090B]">Kata Sandi</label>
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            value="password"
+                            required
+                            placeholder="Kata sandi"
+                            class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+                        >
+                    </div>
+
+                    <label class="inline-flex items-center gap-2 text-xs text-[#52525B] cursor-pointer">
+                        <input type="checkbox" name="remember" class="rounded border-[#D4D4D8] accent-[#18181B]">
                         <span>Ingat saya</span>
                     </label>
+
+                    <button
+                        type="submit"
+                        class="inline-flex items-center justify-center w-full h-9 px-4 rounded-md text-sm font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] transition-colors cursor-pointer"
+                    >
+                        Masuk
+                    </button>
+                </form>
+
+                <!-- Quick Demo Login (matching ratingly-web auth modal demo buttons) -->
+                <div class="pt-3 border-t border-[#E4E4E7] space-y-2">
+                    <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A] text-center">
+                        Akses Demo Cepat
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <form method="POST" action="{{ route('quick-login') }}">
+                            @csrf
+                            <input type="hidden" name="role" value="member">
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:border-[#D4D4D8] transition-colors cursor-pointer">
+                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                Member
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('quick-login') }}">
+                            @csrf
+                            <input type="hidden" name="role" value="admin">
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] hover:bg-[#D1FAE5] transition-colors cursor-pointer">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                Admin
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
-                <button type="submit" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors">
-                    Masuk Sekarang
-                </button>
-            </form>
-
-            @if(\Illuminate\Support\Facades\Route::has('register'))
-                <div class="text-center">
-                    <a href="{{ route('register') }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
-                        Belum punya akun? Daftar sebagai Member
-                    </a>
-                </div>
-            @endif
-
-            <!-- Quick Login Shortcuts for Testing -->
-            <div class="pt-4 border-t border-slate-100 space-y-2">
-                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">
-                    Tombol Uji Coba Cepat (Testing Helper)
-                </span>
-                <div class="grid grid-cols-2 gap-2">
-                    <form method="POST" action="{{ route('quick-login') }}">
-                        @csrf
-                        <input type="hidden" name="role" value="admin">
-                        <button type="submit" class="w-full py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-colors">
-                            Login Admin
-                        </button>
-                    </form>
-
-                    <form method="POST" action="{{ route('quick-login') }}">
-                        @csrf
-                        <input type="hidden" name="role" value="member">
-                        <button type="submit" class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors">
-                            Login Member
-                        </button>
-                    </form>
-                </div>
+                @if(\Illuminate\Support\Facades\Route::has('register'))
+                    <p class="text-center text-xs text-[#71717A]">
+                        Belum punya akun?
+                        <a href="{{ route('register') }}" class="text-[#B84A27] font-medium hover:underline">Daftar</a>
+                    </p>
+                @endif
             </div>
         </div>
 
-        <p class="text-center text-xs text-slate-400">
-            RatingLy &bull; Panel Moderasi Admin Modul 5
+        <p class="text-center font-mono-tabular text-[11px] text-[#71717A]">
+            © {{ date('Y') }} RatingLy · Bandung &amp; Cimahi
         </p>
     </div>
 </body>

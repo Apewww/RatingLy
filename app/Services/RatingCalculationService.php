@@ -134,7 +134,7 @@ class RatingCalculationService
         });
     }
 
-    private function computeWeightedMetrics(Collection $reviews): array
+    public function computeWeightedMetrics(Collection $reviews): array
     {
         $map = ['taste_score' => 'taste', 'ambience_score' => 'ambience', 'wifi_socket_score' => 'wifi_socket', 'price_value_score' => 'price_value'];
         $sums = array_fill_keys(array_values($map), 0.0);

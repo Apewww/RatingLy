@@ -12,7 +12,9 @@
     @stack('head')
 </head>
 <body class="min-h-full flex flex-col bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#B84A27]/15 selection:text-[#09090B]"
-      x-data="{ mobileMenuOpen: false, profileMenuOpen: false, formulaModalOpen: false }">
+      x-data="{ mobileMenuOpen: false, profileMenuOpen: false, formulaModalOpen: false }"
+      @open-formula.window="formulaModalOpen = true"
+      @keydown.escape.window="mobileMenuOpen = false; profileMenuOpen = false; formulaModalOpen = false">
     @php
         $catalogUrl = \Illuminate\Support\Facades\Route::has('places.index')
             ? route('places.index')
@@ -30,13 +32,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
             <div class="flex items-center gap-6">
                 <!-- Brand Ribbon R Logo -->
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-2 select-none focus-visible:outline-none">
-                    <svg viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-6 w-auto shrink-0">
-                        <path d="M 15.5 17.5 L 24.8 29.5 L 37.8 15.2" stroke="#09090B" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter" />
-                        <path d="M 9.6 14.4 C 7.8 13.1 7 11.4 7 9.4 C 7 6.1 9.6 4.2 13.6 4.2 L 19 4.2 C 23.4 4.2 26.2 7 26.2 11 C 26.2 15 23.4 17.8 19 17.8 L 13.6 17.8 C 9.6 17.8 7 20.2 7 24.2 L 7 31.8" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="butt" stroke-linejoin="round" />
-                        <path d="M 9.6 14.4 C 7.8 13.1 7 11.4 7 9.4 C 7 6.1 9.6 4.2 13.6 4.2 L 19 4.2 C 23.4 4.2 26.2 7 26.2 11 C 26.2 15 23.4 17.8 19 17.8 L 13.6 17.8 C 9.6 17.8 7 20.2 7 24.2 L 7 31.8" stroke="#09090B" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="round" />
-                    </svg>
-                    <span class="font-bold tracking-[-0.035em] leading-none text-[#09090B] text-[17px]">RatingLy</span>
+                <a href="{{ url('/') }}" class="focus-visible:outline-none">
+                    <x-ratingly-logo size="md" />
                 </a>
 
                 <!-- Desktop Navigation -->
@@ -200,45 +197,44 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- Flash Alerts -->
-        @if(session('success'))
-            <div class="mb-6 px-4 py-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] flex items-start gap-2.5 text-xs sm:text-sm">
-                <i data-lucide="shield-check" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <div class="font-medium leading-relaxed">{{ session('success') }}</div>
-            </div>
-        @endif
+    @hasSection('full_width')
+        <main class="flex-1 w-full">
+            @yield('full_width')
+        </main>
+    @else
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <!-- Flash Alerts -->
+            @if(session('success'))
+                <div class="mb-6 px-4 py-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] flex items-start gap-2.5 text-xs sm:text-sm">
+                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <div class="font-medium leading-relaxed">{{ session('success') }}</div>
+                </div>
+            @endif
 
-        @if(session('error'))
-            <div class="mb-6 px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] flex items-start gap-2.5 text-xs sm:text-sm">
-                <i data-lucide="triangle-alert" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <div class="font-medium leading-relaxed">{{ session('error') }}</div>
-            </div>
-        @endif
+            @if(session('error'))
+                <div class="mb-6 px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] flex items-start gap-2.5 text-xs sm:text-sm">
+                    <i data-lucide="triangle-alert" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <div class="font-medium leading-relaxed">{{ session('error') }}</div>
+                </div>
+            @endif
 
-        @if(session('info'))
-            <div class="mb-6 px-4 py-3 rounded-lg bg-white border border-[#E4E4E7] text-[#09090B] flex items-start gap-2.5 text-xs sm:text-sm shadow-xs">
-                <i data-lucide="info" class="w-4 h-4 text-[#B84A27] shrink-0 mt-0.5"></i>
-                <div class="font-medium leading-relaxed">{{ session('info') }}</div>
-            </div>
-        @endif
+            @if(session('info'))
+                <div class="mb-6 px-4 py-3 rounded-lg bg-white border border-[#E4E4E7] text-[#09090B] flex items-start gap-2.5 text-xs sm:text-sm shadow-xs">
+                    <i data-lucide="info" class="w-4 h-4 text-[#B84A27] shrink-0 mt-0.5"></i>
+                    <div class="font-medium leading-relaxed">{{ session('info') }}</div>
+                </div>
+            @endif
 
-        @yield('content')
-    </main>
+            @yield('content')
+        </main>
+    @endif
 
     <!-- Public Footer -->
     <footer class="border-t border-[#E4E4E7] bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#E4E4E7]">
                 <div class="md:col-span-6 space-y-3">
-                    <div class="inline-flex items-center gap-2 select-none">
-                        <svg viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-6 w-auto shrink-0">
-                            <path d="M 15.5 17.5 L 24.8 29.5 L 37.8 15.2" stroke="#09090B" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter" />
-                            <path d="M 9.6 14.4 C 7.8 13.1 7 11.4 7 9.4 C 7 6.1 9.6 4.2 13.6 4.2 L 19 4.2 C 23.4 4.2 26.2 7 26.2 11 C 26.2 15 23.4 17.8 19 17.8 L 13.6 17.8 C 9.6 17.8 7 20.2 7 24.2 L 7 31.8" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="butt" stroke-linejoin="round" />
-                            <path d="M 9.6 14.4 C 7.8 13.1 7 11.4 7 9.4 C 7 6.1 9.6 4.2 13.6 4.2 L 19 4.2 C 23.4 4.2 26.2 7 26.2 11 C 26.2 15 23.4 17.8 19 17.8 L 13.6 17.8 C 9.6 17.8 7 20.2 7 24.2 L 7 31.8" stroke="#09090B" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="round" />
-                        </svg>
-                        <span class="font-bold tracking-[-0.035em] leading-none text-[#09090B] text-[17px]">RatingLy</span>
-                    </div>
+                    <x-ratingly-logo size="md" />
                     <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed max-w-sm">
                         Direktori independen untuk menemukan tempat makan, kafe, dan spot WFC terbaik di Bandung &amp; Cimahi melalui 4 kriteria terukur dan verifikasi struk transaksi.
                     </p>
@@ -314,5 +310,8 @@
             </div>
         </div>
     </div>
+    <x-admin.toast />
+
+    @stack('scripts')
 </body>
 </html>

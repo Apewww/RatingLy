@@ -4,12 +4,23 @@
 
 :root {
     --bg-canvas: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-subtle: #F4F4F5;
     --ink-primary: #09090B;
+    --ink-action: #18181B;
     --ink-secondary: #52525B;
     --ink-muted: #71717A;
     --border-light: #E4E4E7;
+    --border-hover: #D4D4D8;
     --accent-terracotta: #B84A27;
+    --accent-terracotta-hover: #9A3B1D;
     --verified-emerald: #047857;
+    --pending-amber: #B45309;
+    --destructive-red: #DC2626;
+}
+
+html {
+    scrollbar-gutter: stable;
 }
 
 @layer base {
@@ -20,8 +31,86 @@
     }
 }
 
+i[data-lucide] {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-desktop {
+    width: 16rem;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop {
+    width: 72px;
+}
+
+html.sidebar-animate .admin-sidebar-desktop {
+    transition: width 200ms ease;
+}
+
+.admin-sidebar-desktop .sidebar-brand-bar {
+    justify-content: space-between;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .sidebar-brand-bar {
+    justify-content: center;
+}
+
+.admin-sidebar-desktop .sidebar-nav-link {
+    justify-content: space-between;
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .sidebar-nav-link {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.admin-sidebar-desktop .only-collapsed {
+    display: none;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .only-collapsed {
+    display: inline-flex;
+}
+
+html[data-sidebar='collapsed'] .admin-sidebar-desktop .only-expanded {
+    display: none;
+}
+
+.shadow-xs {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.backdrop-blur-xs {
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-toast-in {
+    animation: fadeSlideUp 180ms ease-out forwards;
+}
+
 .font-mono-tabular,
-.font-mono-score {
+.font-mono-score,
+code {
     font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
 }
