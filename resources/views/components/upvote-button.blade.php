@@ -2,7 +2,7 @@
 
 @php
     $reviewId = $review->id ?? 0;
-    $initialCount = (int) ($review->upvotes_count ?? 0);
+    $initialCount = (int) ($review->upvotes_count ?? ($review->upvotes ? $review->upvotes->count() : 0));
     $initialActive = auth()->check() && isset($review->upvotes) && method_exists($review->upvotes, 'contains')
         ? $review->upvotes->contains('user_id', auth()->id())
         : false;
@@ -37,21 +37,25 @@
             }
         }
     }">
-        <button type="button" @click="toggle()" :disabled="loading"
-                :class="active ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
-            </svg>
-            <span>Helpful (<span class="font-mono-score" x-text="count"></span>)</span>
+        <button
+            type="button"
+            @click="toggle()"
+            :disabled="loading"
+            :class="active ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#09090B] hover:bg-[#F4F4F5]'"
+            class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border text-xs transition-colors cursor-pointer disabled:opacity-50"
+        >
+            <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+            <span>Helpful</span>
+            <span class="font-mono-tabular">(<span x-text="count">{{ $initialCount }}</span>)</span>
         </button>
     </div>
 @else
-    <a href="{{ \Illuminate\Support\Facades\Route::has('login') ? route('login') : '#' }}"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold transition-colors">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
-        </svg>
-        <span>Helpful ({{ $initialCount }})</span>
+    <a
+        href="{{ \Illuminate\Support\Facades\Route::has('login') ? route('login') : '#' }}"
+        class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-white text-[#52525B] border border-[#E4E4E7] hover:text-[#09090B] hover:bg-[#F4F4F5] text-xs transition-colors"
+    >
+        <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+        <span>Helpful</span>
+        <span class="font-mono-tabular">({{ $initialCount }})</span>
     </a>
 @endif

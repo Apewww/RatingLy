@@ -1,63 +1,92 @@
 @extends('layouts.app')
 
-@section('title', 'Bookmark Saya')
+@section('title', 'Tersimpan & Favorit')
 
 @section('content')
-<div class="max-w-6xl mx-auto space-y-6">
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-6">
+    <!-- Header with Tab Switcher (1:1 ratingly-web renderSavedAndActivityView) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4E4E7]">
         <div>
-            <h1 class="text-lg font-bold text-slate-900">Tempat Favorit Saya</h1>
-            <p class="text-xs text-slate-500">Daftar tempat kuliner &amp; spot nugas yang Anda simpan ({{ $places->count() }} tempat).</p>
+            <h1 class="text-xl font-semibold tracking-tight text-[#09090B]">
+                Tersimpan &amp; Aktivitas Saya
+            </h1>
+            <p class="text-xs text-[#71717A] mt-0.5">
+                Kelola tempat favorit dan pantau status verifikasi struk ulasan Anda.
+            </p>
         </div>
-        <a href="{{ route('places.index') }}"
-           class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors self-start sm:self-auto">
-            Cari Tempat Lain
-        </a>
+
+        <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs self-start sm:self-auto">
+            <a
+                href="{{ route('bookmarks.index') }}"
+                class="px-3 py-1.5 rounded bg-[#18181B] text-white font-medium"
+            >
+                Tersimpan ({{ $places->count() }})
+            </a>
+            <a
+                href="{{ route('profile.index') }}"
+                class="px-3 py-1.5 rounded text-[#52525B] hover:text-[#09090B]"
+            >
+                Ulasan Saya
+            </a>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        @forelse($places as $place)
-            <article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                            {{ $place->category->name ?? 'Kuliner' }}
-                        </span>
-                        <span class="font-mono-score px-2 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                            {{ number_format((float) $place->avg_rating, 2) }}
-                        </span>
+    @if($places->isEmpty())
+        <div class="bg-white border border-[#E4E4E7] rounded-lg p-12 text-center space-y-3">
+            <i data-lucide="bookmark" class="w-6 h-6 text-[#71717A] mx-auto"></i>
+            <div class="text-sm font-semibold text-[#09090B]">Belum ada tempat tersimpan</div>
+            <p class="text-xs text-[#71717A] max-w-sm mx-auto">Klik tombol Simpan pada kartu atau halaman detail tempat untuk menambahkannya ke koleksi.</p>
+            <a
+                href="{{ route('places.index') }}"
+                class="inline-flex items-center justify-center h-8 px-3 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A]"
+            >
+                Eksplorasi Tempat
+            </a>
+        </div>
+    @else
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach($places as $place)
+                <article class="group bg-white border border-[#E4E4E7] hover:border-[#D4D4D8] rounded-lg overflow-hidden transition-colors flex flex-col justify-between">
+                    <div class="p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <x-admin.badge variant="neutral">{{ $place->category->name ?? 'Kuliner' }}</x-admin.badge>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAFAFA] border border-[#E4E4E7] font-mono-tabular text-xs font-semibold text-[#09090B]">
+                                <i data-lucide="star" class="w-3 h-3 text-[#D97706] fill-[#D97706]"></i>
+                                {{ number_format((float) $place->avg_rating, 2) }}
+                            </span>
+                        </div>
+                        <a href="{{ route('places.show', $place->id) }}" class="block">
+                            <h2 class="text-sm font-semibold text-[#09090B] group-hover:text-[#B84A27] transition-colors">
+                                {{ $place->name }}
+                            </h2>
+                        </a>
+                        <p class="text-xs text-[#71717A] line-clamp-2">{{ $place->address }}</p>
+                        @if($place->price_range)
+                            <div class="font-mono-tabular text-[11px] text-[#52525B]">{{ $place->price_range }}</div>
+                        @endif
                     </div>
-                    <h2 class="text-base font-bold text-slate-900">{{ $place->name }}</h2>
-                    <p class="text-xs text-slate-500">{{ $place->address }}</p>
-                    @if($place->price_range)
-                        <p class="text-xs font-semibold text-emerald-700 font-mono-score">{{ $place->price_range }}</p>
-                    @endif
-                </div>
 
-                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                    <a href="{{ route('places.show', $place->id) }}"
-                       class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors">
-                        Lihat Detail
-                    </a>
-
-                    <form method="POST" action="{{ route('places.bookmark', $place->id) }}">
-                        @csrf
-                        <button type="submit"
-                                class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold transition-colors">
-                            Hapus Simpan
-                        </button>
-                    </form>
-                </div>
-            </article>
-        @empty
-            <div class="col-span-full bg-white p-10 rounded-2xl border border-dashed border-slate-200 text-center space-y-3">
-                <p class="text-sm font-bold text-slate-700">Belum ada tempat tersimpan</p>
-                <p class="text-xs text-slate-500">Klik tombol Simpan Favorit pada halaman detail tempat untuk menyimpannya di sini.</p>
-                <a href="{{ route('places.index') }}" class="inline-block px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold">
-                    Jelajahi Katalog Tempat
-                </a>
-            </div>
-        @endforelse
-    </div>
+                    <div class="px-4 py-3 border-t border-[#F4F4F5] flex items-center justify-between gap-2">
+                        <a
+                            href="{{ route('places.show', $place->id) }}"
+                            class="inline-flex items-center justify-center h-7 px-2.5 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5]"
+                        >
+                            Lihat Detail
+                        </a>
+                        <form method="POST" action="{{ route('places.bookmark', $place->id) }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="inline-flex items-center justify-center gap-1 h-7 px-2.5 rounded-md text-xs font-medium bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] hover:bg-[#FEE2E2] cursor-pointer"
+                            >
+                                <i data-lucide="bookmark-x" class="w-3 h-3"></i>
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
 </div>
 @endsection

@@ -17,7 +17,9 @@ class AdminModerationTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $member;
+
     protected Place $place;
 
     protected function setUp(): void
@@ -220,5 +222,372 @@ class AdminModerationTest extends TestCase
         $report->refresh();
         $this->assertEquals('resolved', $report->status);
         $this->assertStringContainsString('Ujaran kebencian', $report->action_taken);
+    }
+
+    public function test_admin_cannot_approve_non_pending_review(): void
+    {
+        $verifiedReview = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Sudah terverifikasi sebelumnya',
+            'overall_rating' => 4.5,
+            'status' => 'verified',
+            'verified_by' => $this->admin->id,
+            'verified_at' => now()->subHour(),
+        ]);
+        ReviewMedia::create([
+            'review_id' => $verifiedReview->id,
+            'media_type' => 'receipt',
+            'file_path' => 'receipts/sample-receipt-1.svg',
+            'status' => 'verified',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->from("/admin/moderation/{$verifiedReview->id}")
+            ->post("/admin/moderation/{$verifiedReview->id}/approve");
+
+        $response->assertRedirect("/admin/moderation/{$verifiedReview->id}");
+        $response->assertSessionHas('error');
+
+        $verifiedReview->refresh();
+        $this->assertEquals('verified', $verifiedReview->status);
+    }
+
+    public function test_admin_cannot_reject_non_pending_review(): void
+    {
+        $verifiedReview = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan terverifikasi tidak boleh ditolak',
+            'overall_rating' => 4.5,
+            'status' => 'verified',
+            'verified_by' => $this->admin->id,
+            'verified_at' => now()->subHour(),
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->from("/admin/moderation/{$verifiedReview->id}")
+            ->post("/admin/moderation/{$verifiedReview->id}/reject", [
+                'reason' => 'Mencoba menolak ulang',
+            ]);
+
+        $response->assertRedirect("/admin/moderation/{$verifiedReview->id}");
+        $response->assertSessionHas('error');
+
+        $verifiedReview->refresh();
+        $this->assertEquals('verified', $verifiedReview->status);
+        $this->assertNull($verifiedReview->rejection_reason);
+    }
+
+    public function test_admin_cannot_approve_pending_review_without_receipt(): void
+    {
+        $reviewWithoutReceipt = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan pending tanpa bukti struk',
+            'overall_rating' => 5.0,
+            'status' => 'pending',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->from("/admin/moderation/{$reviewWithoutReceipt->id}")
+            ->post("/admin/moderation/{$reviewWithoutReceipt->id}/approve");
+
+        $response->assertRedirect("/admin/moderation/{$reviewWithoutReceipt->id}");
+        $response->assertSessionHas('error');
+
+        $reviewWithoutReceipt->refresh();
+        $this->assertEquals('pending', $reviewWithoutReceipt->status);
+        $this->assertNull($reviewWithoutReceipt->verified_by);
+    }
+
+    public function test_admin_can_filter_all_reviews_by_status_including_hidden(): void
+    {
+        $verified = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Konten ulasan verified unik',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+        ]);
+        $pending = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Konten ulasan pending unik',
+            'overall_rating' => 4.0,
+            'status' => 'pending',
+        ]);
+        $hidden = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Konten ulasan disembunyikan unik',
+            'overall_rating' => 1.0,
+            'status' => 'unverified',
+        ]);
+        $hidden->delete();
+
+        $this->actingAs($this->admin)
+            ->get('/admin/reviews?status=all')
+            ->assertStatus(200)
+            ->assertSee($verified->content)
+            ->assertSee($pending->content)
+            ->assertSee($hidden->content);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/reviews?status=verified')
+            ->assertStatus(200)
+            ->assertSee($verified->content)
+            ->assertDontSee($pending->content)
+            ->assertDontSee($hidden->content);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/reviews?status=pending')
+            ->assertStatus(200)
+            ->assertSee($pending->content)
+            ->assertDontSee($verified->content)
+            ->assertDontSee($hidden->content);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/reviews?status=hidden')
+            ->assertStatus(200)
+            ->assertSee($hidden->content)
+            ->assertDontSee($verified->content)
+            ->assertDontSee($pending->content);
+    }
+
+    public function test_admin_can_restore_taken_down_review_preserving_original_status(): void
+    {
+        $verifiedReview = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan verified yang akan dipulihkan',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+            'verified_by' => $this->admin->id,
+            'verified_at' => now()->subDay(),
+        ]);
+
+        $pendingReview = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan pending yang akan dipulihkan',
+            'overall_rating' => 3.0,
+            'status' => 'pending',
+        ]);
+
+        $verifiedReview->delete();
+        $pendingReview->delete();
+
+        $this->actingAs($this->admin)
+            ->from('/admin/reviews?status=hidden')
+            ->post("/admin/reviews/{$verifiedReview->id}/restore")
+            ->assertRedirect('/admin/reviews?status=hidden')
+            ->assertSessionHas('success');
+
+        $this->actingAs($this->admin)
+            ->from('/admin/reviews?status=hidden')
+            ->post("/admin/reviews/{$pendingReview->id}/restore")
+            ->assertRedirect('/admin/reviews?status=hidden')
+            ->assertSessionHas('success');
+
+        $this->assertNotSoftDeleted('reviews', ['id' => $verifiedReview->id]);
+        $this->assertNotSoftDeleted('reviews', ['id' => $pendingReview->id]);
+
+        $verifiedReview->refresh();
+        $pendingReview->refresh();
+        $this->assertEquals('verified', $verifiedReview->status);
+        $this->assertEquals('pending', $pendingReview->status);
+
+        // Only verifiedReview counts toward avg_rating (pendingReview remains excluded)
+        $this->place->refresh();
+        $this->assertEquals(5.00, (float) $this->place->avg_rating);
+        $this->assertEquals(1, $this->place->total_reviews);
+    }
+
+    public function test_non_admin_cannot_restore_taken_down_review(): void
+    {
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan takedown',
+            'overall_rating' => 2.0,
+            'status' => 'unverified',
+        ]);
+        $review->delete();
+
+        $this->actingAs($this->member)
+            ->post("/admin/reviews/{$review->id}/restore")
+            ->assertStatus(403);
+
+        $this->assertSoftDeleted('reviews', ['id' => $review->id]);
+    }
+
+    public function test_admin_cannot_restore_review_that_is_not_taken_down(): void
+    {
+        $activeReview = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan aktif bukan takedown',
+            'overall_rating' => 4.0,
+            'status' => 'unverified',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->from('/admin/reviews')
+            ->post("/admin/reviews/{$activeReview->id}/restore");
+
+        $response->assertRedirect('/admin/reviews');
+        $response->assertSessionHas('error');
+        $this->assertNotSoftDeleted('reviews', ['id' => $activeReview->id]);
+    }
+
+    public function test_admin_can_search_reports_by_keyword_and_empty_query(): void
+    {
+        $secondMember = User::create([
+            'name' => 'Siti Rahmawati',
+            'email' => 'siti@gmail.com',
+            'password' => bcrypt('password'),
+            'role' => 'member',
+        ]);
+
+        $reviewSpam = Review::create([
+            'user_id' => $secondMember->id,
+            'place_id' => $this->place->id,
+            'content' => 'Promo slot gacor terpercaya hari ini',
+            'overall_rating' => 1.0,
+            'status' => 'unverified',
+        ]);
+
+        $reviewNormal = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Kopi susu gula aren lumayan enak',
+            'overall_rating' => 4.0,
+            'status' => 'unverified',
+        ]);
+
+        Report::create([
+            'review_id' => $reviewSpam->id,
+            'user_id' => $this->member->id,
+            'reason' => 'Spam promosi judi ilegal',
+            'status' => 'pending',
+        ]);
+
+        Report::create([
+            'review_id' => $reviewNormal->id,
+            'user_id' => $secondMember->id,
+            'reason' => 'Keluhan tidak relevan menu',
+            'status' => 'pending',
+        ]);
+
+        // Search by report reason
+        $this->actingAs($this->admin)
+            ->get('/admin/reports?status=pending&q=judi')
+            ->assertStatus(200)
+            ->assertSee('Spam promosi judi ilegal')
+            ->assertDontSee('Keluhan tidak relevan menu');
+
+        // Search by reporter name
+        $this->actingAs($this->admin)
+            ->get('/admin/reports?status=pending&q=Siti')
+            ->assertStatus(200)
+            ->assertSee('Keluhan tidak relevan menu');
+
+        // Search by review content
+        $this->actingAs($this->admin)
+            ->get('/admin/reports?status=pending&q=gula+aren')
+            ->assertStatus(200)
+            ->assertSee('Keluhan tidak relevan menu')
+            ->assertDontSee('Spam promosi judi ilegal');
+
+        // Empty query returns all pending reports
+        $this->actingAs($this->admin)
+            ->get('/admin/reports?status=pending&q=')
+            ->assertStatus(200)
+            ->assertSee('Spam promosi judi ilegal')
+            ->assertSee('Keluhan tidak relevan menu');
+    }
+
+    public function test_admin_dismiss_report_validates_reason_max_length(): void
+    {
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Review biasa',
+            'overall_rating' => 4.0,
+            'status' => 'unverified',
+        ]);
+
+        $report = Report::create([
+            'review_id' => $review->id,
+            'user_id' => $this->member->id,
+            'reason' => 'Alasan laporan',
+            'status' => 'pending',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->from('/admin/reports')
+            ->post("/admin/reports/{$report->id}/dismiss", [
+                'reason' => str_repeat('a', 501),
+            ]);
+
+        $response->assertRedirect('/admin/reports');
+        $response->assertSessionHasErrors('reason');
+
+        $report->refresh();
+        $this->assertEquals('pending', $report->status);
+    }
+
+    public function test_admin_views_display_1_5x_weight_and_preserve_report_search_in_pagination(): void
+    {
+        $review = Review::create([
+            'user_id' => $this->member->id,
+            'place_id' => $this->place->id,
+            'content' => 'Ulasan terverifikasi untuk uji label bobot',
+            'overall_rating' => 5.0,
+            'status' => 'verified',
+        ]);
+        ReviewMedia::create([
+            'review_id' => $review->id,
+            'media_type' => 'receipt',
+            'file_path' => 'receipts/sample-receipt-1.svg',
+            'status' => 'verified',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/dashboard')
+            ->assertStatus(200)
+            ->assertSee('Bobot 1.5x dalam agregat')
+            ->assertSee('Verified Review Bernilai 1.5x Lebih Tinggi')
+            ->assertDontSee('Bobot 2x')
+            ->assertDontSee('Bernilai 2x');
+
+        $this->actingAs($this->admin)
+            ->get('/admin/moderation?status=verified')
+            ->assertStatus(200)
+            ->assertSee('Verified (1.5x)')
+            ->assertDontSee('Verified (2x)');
+
+        $this->actingAs($this->admin)
+            ->get("/admin/moderation/{$review->id}")
+            ->assertStatus(200)
+            ->assertSee('Verified (Bobot 1.5x)')
+            ->assertSee('1 ulasan')
+            ->assertDontSee('Bobot 2x');
+
+        for ($i = 1; $i <= 12; $i++) {
+            Report::create([
+                'review_id' => $review->id,
+                'user_id' => $this->member->id,
+                'reason' => "Pelanggaran kata kunci khusus #{$i}",
+                'status' => 'pending',
+            ]);
+        }
+
+        $this->actingAs($this->admin)
+            ->get('/admin/reports?status=pending&q=khusus')
+            ->assertStatus(200)
+            ->assertSee('q=khusus', false)
+            ->assertSee('page=2', false);
     }
 }

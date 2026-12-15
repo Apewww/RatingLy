@@ -80,6 +80,16 @@ class Review extends Model
         return $this->status === 'verified';
     }
 
+    public function isUnverified(): bool
+    {
+        return $this->status === 'unverified';
+    }
+
+    public function hasReceipt(): bool
+    {
+        return $this->receipt()->exists();
+    }
+
     public function scopePending(Builder $query): Builder
     {
         return $query->where('status', 'pending');
@@ -90,10 +100,30 @@ class Review extends Model
         return $query->where('status', 'verified');
     }
 
+    public function scopeUnverified(Builder $query): Builder
+    {
+        return $query->where('status', 'unverified');
+    }
+
     public function scopeWithReceipt(Builder $query): Builder
     {
         return $query->whereHas('media', function ($q) {
             $q->where('media_type', 'receipt');
+        });
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $keyword = trim((string) $term);
+
+        if ($keyword === '') {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($keyword) {
+            $q->where('content', 'like', "%{$keyword}%")
+                ->orWhereHas('user', fn (Builder $u) => $u->where('name', 'like', "%{$keyword}%"))
+                ->orWhereHas('place', fn (Builder $p) => $p->where('name', 'like', "%{$keyword}%"));
         });
     }
 }
