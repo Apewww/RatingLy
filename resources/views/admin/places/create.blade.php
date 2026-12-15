@@ -1,27 +1,30 @@
-﻿<!DOCTYPE html>
-<html lang="id" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Tempat Kuliner - Admin RatingLy</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-</head>
-<body class="bg-[#080B12] text-gray-100 antialiased min-h-screen">
+@extends('admin.places.layout')
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="mb-6 flex items-center justify-between">
+@section('title', 'Tambah Tempat')
+@section('page_title', 'Tambah Tempat')
+
+@section('content')
+    <div class="mx-auto max-w-4xl space-y-5">
+        <div class="flex items-start gap-3">
+            <a href="{{ route('admin.places.index') }}"
+               aria-label="Kembali ke daftar tempat"
+               class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50">
+                <i data-lucide="arrow-left" class="h-4 w-4"></i>
+            </a>
             <div>
-                <h1 class="text-2xl font-bold text-white">Tambah Tempat Kuliner Baru</h1>
-                <p class="text-sm text-gray-400">Lengkapi informasi profil tempat, koordinat lokasi GPS, dan galeri foto.</p>
+                <p class="font-mono-tabular text-[10px] uppercase tracking-wider text-slate-500">Katalog tempat</p>
+                <h2 class="mt-1 text-xl font-semibold tracking-tight text-slate-900">Tambah tempat baru</h2>
+                <p class="mt-1 text-sm text-slate-600">Lengkapi profil, lokasi, fasilitas, dan foto tempat.</p>
             </div>
-            <a href="{{ route('admin.places.index') }}" class="text-sm text-gray-400 hover:text-white">← Kembali</a>
         </div>
 
         @if($errors->any())
-            <div class="mb-6 p-4 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-sm">
-                <ul class="list-disc list-inside space-y-1">
+            <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+                <div class="flex items-center gap-2 font-semibold">
+                    <i data-lucide="triangle-alert" class="h-4 w-4"></i>
+                    Periksa kembali isian berikut
+                </div>
+                <ul class="mt-2 list-inside list-disc space-y-1 text-xs">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -29,161 +32,184 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.places.store') }}" method="POST" enctype="multipart/form-data"
-              class="bg-[#101624] border border-[#263149] rounded-2xl p-6 space-y-6">
+        <form action="{{ route('admin.places.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
             @csrf
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {{-- Nama Tempat --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Nama Tempat Kuliner *</label>
-                    <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Titik Temu Coffee"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
+            <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-sm font-semibold text-slate-900">Informasi dasar</h3>
+                    <p class="mt-1 text-xs text-slate-500">Informasi ini membantu pengunjung mengenal tempat.</p>
                 </div>
-
-                {{-- Kategori --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Kategori *</label>
-                    <select name="category_id" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
-                        <option value="">-- Pilih Kategori --</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                {{-- Kisaran Harga --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Kisaran Harga *</label>
-                    <input type="text" name="price_range" value="{{ old('price_range') }}" required placeholder="Contoh: Rp 25.000 - 50.000"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
-                </div>
-
-                {{-- Jam Operasional --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Jam Operasional</label>
-                    <input type="text" name="operational_hours" value="{{ old('operational_hours') }}" placeholder="Contoh: 08.00 - 22.00 WIB"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
-                </div>
-
-                {{-- Kota --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Kota / Kabupaten</label>
-                    <input type="text" name="city" value="{{ old('city', 'Cimahi') }}"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
-                </div>
-
-                {{-- Nomor Telepon --}}
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Kontak / Telepon</label>
-                    <input type="text" name="phone" value="{{ old('phone') }}" placeholder="0812-xxxx-xxxx"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">
-                </div>
-            </div>
-
-            {{-- Alamat Lengkap --}}
-            <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5">Alamat Lengkap *</label>
-                <textarea name="address" rows="2" required placeholder="Jl. Jenderal Achmad Yani No.123, Cimahi"
-                          class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">{{ old('address') }}</textarea>
-            </div>
-
-            {{-- Deskripsi --}}
-            <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5">Deskripsi Tempat</label>
-                <textarea name="description" rows="3" placeholder="Ceritakan keunggulan suasana, menu andalan, atau kenyamanan tempat untuk WFC..."
-                          class="w-full px-3.5 py-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-sm text-white focus:border-[#438BFF] focus:outline-none">{{ old('description') }}</textarea>
-            </div>
-
-            {{-- Koordinat GPS + Peta Klik Interaktif --}}
-            <div class="space-y-3">
-                <label class="block text-xs font-medium text-gray-300">Titik Koordinat Lokasi (Klik pada peta untuk menentukan pin)</label>
-                <div id="picker-map" class="w-full h-56 rounded-xl border border-[#263149] z-10"></div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-[11px] text-gray-400 mb-1">Latitude</label>
-                        <input type="text" id="lat-input" name="latitude" value="{{ old('latitude', '-6.8868') }}"
-                               class="w-full px-3 py-2 rounded-xl bg-[#080B12] border border-[#263149] text-xs text-white">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="space-y-1.5">
+                        <label for="name" class="text-xs font-medium text-slate-700">Nama tempat <span class="text-rose-600">*</span></label>
+                        <input id="name" type="text" name="name" value="{{ old('name') }}" required maxlength="150"
+                               placeholder="Contoh: Titik Temu Coffee"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                        @error('name') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
-                    <div>
-                        <label class="block text-[11px] text-gray-400 mb-1">Longitude</label>
-                        <input type="text" id="lng-input" name="longitude" value="{{ old('longitude', '107.5378') }}"
-                               class="w-full px-3 py-2 rounded-xl bg-[#080B12] border border-[#263149] text-xs text-white">
+                    <div class="space-y-1.5">
+                        <label for="category_id" class="text-xs font-medium text-slate-700">Kategori <span class="text-rose-600">*</span></label>
+                        <select id="category_id" name="category_id" required
+                                class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                            <option value="">Pilih kategori</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('category_id') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="city" class="text-xs font-medium text-slate-700">Kota / kabupaten</label>
+                        <input id="city" type="text" name="city" value="{{ old('city', 'Cimahi') }}" maxlength="100"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="price_range" class="text-xs font-medium text-slate-700">Kisaran harga <span class="text-rose-600">*</span></label>
+                        <input id="price_range" type="text" name="price_range" value="{{ old('price_range') }}" required maxlength="30"
+                               placeholder="Contoh: Rp 25.000 - 50.000"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                        @error('price_range') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="operational_hours" class="text-xs font-medium text-slate-700">Jam operasional</label>
+                        <input id="operational_hours" type="text" name="operational_hours" value="{{ old('operational_hours') }}" maxlength="100"
+                               placeholder="Contoh: 08.00 - 22.00 WIB"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="phone" class="text-xs font-medium text-slate-700">Telepon</label>
+                        <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" maxlength="30"
+                               placeholder="Contoh: 0812 3456 7890"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
                     </div>
                 </div>
-            </div>
+                <div class="space-y-1.5">
+                    <label for="address" class="text-xs font-medium text-slate-700">Alamat lengkap <span class="text-rose-600">*</span></label>
+                    <textarea id="address" name="address" rows="2" required
+                              placeholder="Nama jalan, nomor, kecamatan"
+                              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">{{ old('address') }}</textarea>
+                    @error('address') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                </div>
+                <div class="space-y-1.5">
+                    <label for="description" class="text-xs font-medium text-slate-700">Deskripsi</label>
+                    <textarea id="description" name="description" rows="3"
+                              placeholder="Ceritakan suasana atau keunggulan tempat ini"
+                              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">{{ old('description') }}</textarea>
+                </div>
+            </section>
 
-            {{-- Fasilitas Tersedia --}}
-            <div>
-                <label class="block text-xs font-medium text-gray-300 mb-2">Fasilitas Tersedia</label>
+            <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-sm font-semibold text-slate-900">Lokasi dan fasilitas</h3>
+                    <p class="mt-1 text-xs text-slate-500">Pilih titik peta atau masukkan koordinat secara langsung.</p>
+                </div>
+                <div id="picker-map" class="z-0 h-64 overflow-hidden rounded-lg border border-slate-200 bg-slate-100" role="application" aria-label="Peta untuk memilih lokasi"></div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="space-y-1.5">
+                        <label for="lat-input" class="text-xs font-medium text-slate-700">Latitude</label>
+                        <input id="lat-input" type="number" step="any" name="latitude" value="{{ old('latitude', '-6.8868') }}"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono-tabular text-sm text-slate-900 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                        @error('latitude') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="lng-input" class="text-xs font-medium text-slate-700">Longitude</label>
+                        <input id="lng-input" type="number" step="any" name="longitude" value="{{ old('longitude', '107.5378') }}"
+                               class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono-tabular text-sm text-slate-900 focus:border-[#B84A27] focus:outline-none focus:ring-2 focus:ring-[#B84A27]/15">
+                        @error('longitude') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
                 @php
                     $availableFacilities = ['Wi-Fi Cepat', 'Stopkontak Tersedia', 'Area Indoor', 'Area Outdoor', 'Area Parkir', 'Mushola', 'AC', 'Ramah Laptop'];
+                    $selectedFacilities = old('facilities', []);
+                    $selectedFacilities = is_array($selectedFacilities) ? $selectedFacilities : [];
                 @endphp
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    @foreach($availableFacilities as $fac)
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#080B12] border border-[#263149] text-xs cursor-pointer hover:border-[#438BFF]">
-                            <input type="checkbox" name="facilities[]" value="{{ $fac }}"
-                                   {{ in_array($fac, old('facilities', [])) ? 'checked' : '' }}
-                                   class="rounded text-[#438BFF] bg-[#101624] border-[#263149]">
-                            <span>{{ $fac }}</span>
-                        </label>
-                    @endforeach
-                </div>
-            </div>
+                <fieldset class="space-y-2">
+                    <legend class="text-xs font-medium text-slate-700">Fasilitas tersedia</legend>
+                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        @foreach($availableFacilities as $facility)
+                            <label class="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-700 transition hover:border-[#B84A27]/40 hover:bg-[#B84A27]/5">
+                                <input type="checkbox" name="facilities[]" value="{{ $facility }}" @checked(in_array($facility, $selectedFacilities))
+                                       class="rounded border-slate-300 text-[#B84A27] focus:ring-[#B84A27]">
+                                <span>{{ $facility }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                </fieldset>
+            </section>
 
-            {{-- Upload Foto Cover & Galeri --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-[#263149]">
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Foto Cover Utama * (Maks. 2MB)</label>
-                    <input type="file" name="cover_image" accept="image/*" required
-                           class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[#438BFF]/20 file:text-[#438BFF] hover:file:bg-[#438BFF]/30">
+            <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-sm font-semibold text-slate-900">Foto tempat</h3>
+                    <p class="mt-1 text-xs text-slate-500">Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 2 MB per foto.</p>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-gray-300 mb-1.5">Galeri Foto Tambahan (Bisa pilih banyak)</label>
-                    <input type="file" name="gallery[]" accept="image/*" multiple
-                           class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[#7957FF]/20 file:text-[#7957FF] hover:file:bg-[#7957FF]/30">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="space-y-1.5">
+                        <label for="cover_image" class="text-xs font-medium text-slate-700">Foto cover <span class="text-rose-600">*</span></label>
+                        <input id="cover_image" type="file" name="cover_image" accept=".jpg,.jpeg,.png,.webp" required
+                               class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-[#B84A27]/10 file:px-3 file:py-2 file:font-medium file:text-[#B84A27] hover:file:bg-[#B84A27]/15">
+                        @error('cover_image') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="gallery" class="text-xs font-medium text-slate-700">Foto galeri</label>
+                        <input id="gallery" type="file" name="gallery[]" accept=".jpg,.jpeg,.png,.webp" multiple
+                               class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium file:text-slate-700 hover:file:bg-slate-200">
+                        <p class="text-[11px] text-slate-500">Boleh memilih lebih dari satu foto.</p>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            {{-- Tombol Submit --}}
-            <div class="flex justify-end gap-3 pt-4 border-t border-[#263149]">
-                <a href="{{ route('admin.places.index') }}" class="px-5 py-2.5 rounded-xl text-sm border border-[#263149] hover:bg-[#080B12]">Batal</a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#438BFF] to-[#7957FF] hover:opacity-95 transition">
-                    Simpan Tempat
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <a href="{{ route('admin.places.index') }}"
+                   class="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
+                    Batal
+                </a>
+                <button type="submit"
+                        class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-[#18181B] px-4 text-sm font-semibold text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#B84A27] focus:ring-offset-2">
+                    <i data-lucide="check" class="h-4 w-4"></i>
+                    Simpan tempat
                 </button>
             </div>
         </form>
     </div>
+@endsection
 
+@push('head')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const latInput = document.getElementById('lat-input');
-            const lngInput = document.getElementById('lng-input');
-            const initLat = parseFloat(latInput.value) || -6.8868;
-            const initLng = parseFloat(lngInput.value) || 107.5378;
+            const mapElement = document.getElementById('picker-map');
+            const latitudeInput = document.getElementById('lat-input');
+            const longitudeInput = document.getElementById('lng-input');
+            if (!mapElement || !latitudeInput || !longitudeInput || !window.L) return;
 
-            const map = L.map('picker-map').setView([initLat, initLng], 14);
+            const defaultLocation = [-6.8868, 107.5378];
+            const latitude = Number.parseFloat(latitudeInput.value);
+            const longitude = Number.parseFloat(longitudeInput.value);
+            const initialLocation = Number.isFinite(latitude) && Number.isFinite(longitude)
+                ? [latitude, longitude]
+                : defaultLocation;
+            const map = L.map(mapElement).setView(initialLocation, 14);
+
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap'
             }).addTo(map);
 
-            const marker = L.marker([initLat, initLng], { draggable: true }).addTo(map);
+            const marker = L.marker(initialLocation, { draggable: true }).addTo(map);
+            const updateInputs = function (location) {
+                latitudeInput.value = location.lat.toFixed(6);
+                longitudeInput.value = location.lng.toFixed(6);
+            };
 
-            marker.on('dragend', function (e) {
-                const pos = marker.getLatLng();
-                latInput.value = pos.lat.toFixed(6);
-                lngInput.value = pos.lng.toFixed(6);
+            marker.on('dragend', function () {
+                updateInputs(marker.getLatLng());
             });
-
-            map.on('click', function (e) {
-                marker.setLatLng(e.latlng);
-                latInput.value = e.latlng.lat.toFixed(6);
-                lngInput.value = e.latlng.lng.toFixed(6);
+            map.on('click', function (event) {
+                marker.setLatLng(event.latlng);
+                updateInputs(event.latlng);
             });
         });
     </script>
-</body>
-</html>
+@endpush
