@@ -14,20 +14,23 @@ class UpdatePlaceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id'   => ['required', 'exists:categories,id'],
-            'name'          => ['required', 'string', 'max:150'],
-            'address'       => ['required', 'string'],
-            'city'          => ['nullable', 'string', 'max:100'],
-            'description'   => ['nullable', 'string'],
-            'price_range'   => ['required', 'string', 'max:30'],
-            'latitude'      => ['nullable', 'numeric', 'between:-90,90'],
-            'longitude'     => ['nullable', 'numeric', 'between:-180,180'],
-            'open_hours'    => ['nullable', 'string', 'max:100'],
-            'facilities'    => ['nullable', 'array'],
-            'photos'        => ['nullable', 'array'],
-            'photos.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'delete_photos' => ['nullable', 'array'],
-            'primary_photo' => ['nullable', 'integer'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'name' => ['required', 'string', 'max:150'],
+            'address' => ['required', 'string'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'description' => ['nullable', 'string'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'price_range' => ['required', 'string', 'max:30'],
+            'operational_hours' => ['nullable', 'string', 'max:100'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'facilities' => ['nullable', 'array'],
+            'facilities.*' => ['string', 'max:100'],
+            'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gallery' => ['nullable', 'array'],
+            'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['string', 'distinct'],
         ];
     }
 }
