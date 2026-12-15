@@ -239,4 +239,32 @@ class MemberInteractionTest extends TestCase
         $this->assertCount(1, User::role('member')->whereKey($this->member->id)->get());
         $this->assertCount(0, User::role('admin')->whereKey($this->member->id)->get());
     }
+
+    public function test_public_auth_and_admin_pages_reference_brand_favicon_assets(): void
+    {
+        $this->assertFileExists(public_path('favicon.svg'));
+        $this->assertFileExists(public_path('favicon.ico'));
+        $this->assertFileExists(public_path('apple-touch-icon.png'));
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
+
+        foreach (['/', '/places', '/login', '/register'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('favicon.svg?v=2', false)
+                ->assertSee('favicon.ico?v=2', false);
+        }
+
+        $admin = User::create([
+            'name' => 'Admin Favicon Check',
+            'email' => 'admin-favicon@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/dashboard')
+            ->assertOk()
+            ->assertSee('favicon.svg?v=2', false)
+            ->assertSee('favicon.ico?v=2', false);
+    }
 }
