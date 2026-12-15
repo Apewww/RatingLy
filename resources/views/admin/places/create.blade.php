@@ -52,7 +52,7 @@
 
             <div class="space-y-1">
                 <label class="font-medium text-[#09090B]">Kota / Area</label>
-                <input type="text" name="city" value="{{ old('city', 'Cimahi') }}" class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] focus:outline-none focus:border-[#18181B]">
+                <input type="text" name="city" value="{{ old('city') }}" placeholder="Contoh: Bandung / Jakarta Selatan" class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] focus:outline-none focus:border-[#18181B]">
             </div>
 
             <div class="space-y-1">
@@ -63,7 +63,7 @@
 
         <div class="space-y-1">
             <label class="font-medium text-[#09090B]">Alamat Lengkap *</label>
-            <textarea name="address" rows="2" required placeholder="Jl. Jenderal Achmad Yani No.123, Cimahi" class="w-full rounded-md border border-[#E4E4E7] p-2.5 focus:outline-none focus:border-[#18181B]">{{ old('address') }}</textarea>
+            <textarea name="address" rows="2" required placeholder="Jl. Contoh Raya No. 123, Kota" class="w-full rounded-md border border-[#E4E4E7] p-2.5 focus:outline-none focus:border-[#18181B]">{{ old('address') }}</textarea>
         </div>
 
         <div class="space-y-1">
@@ -84,6 +84,10 @@
                     <label class="text-[11px] text-[#71717A]">Longitude</label>
                     <input type="text" id="lng-input" name="longitude" value="{{ old('longitude', '107.5378') }}" class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
                 </div>
+            </div>
+            <div class="space-y-1">
+                <label class="text-[11px] text-[#71717A]">Tautan Google Maps (Opsional)</label>
+                <input type="url" name="google_maps_url" value="{{ old('google_maps_url') }}" placeholder="https://maps.google.com/maps?cid=..." class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
             </div>
         </div>
 

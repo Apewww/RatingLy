@@ -21,6 +21,7 @@ class StorePlaceRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'google_maps_url' => ['nullable', 'url', 'max:255'],
             'price_range' => ['required', 'string', 'max:30'],
             'operational_hours' => ['nullable', 'string', 'max:100'],
             'phone' => ['nullable', 'string', 'max:30'],

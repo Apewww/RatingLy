@@ -4,13 +4,11 @@
 
 @section('content')
     @php
-        $photoPaths = collect([$place->cover_image])
-            ->merge($place->gallery ?? [])
+        $photoUrls = collect([$place->cover_image_url])
+            ->merge($place->gallery_urls)
             ->filter()
-            ->values();
-        $photoUrls = $photoPaths->map(fn ($photo) => str_starts_with($photo, 'http')
-            ? $photo
-            : asset('storage/' . ltrim($photo, '/')))->all();
+            ->values()
+            ->all();
         $hasCoordinates = filled($place->latitude) && filled($place->longitude);
         $overallRating = (float) ($overallRating ?? $place->avg_rating ?? 0);
     @endphp
@@ -83,9 +81,6 @@
                         {{ $place->category->name ?? 'Tempat kuliner' }}@if($place->city) · {{ $place->city }}@endif
                     </p>
                     <h1 class="text-2xl font-semibold tracking-tight text-[#09090B]">{{ $place->name }}</h1>
-                    @if($place->description)
-                        <p class="text-sm leading-relaxed text-[#52525B]">{{ $place->description }}</p>
-                    @endif
                 </div>
 
                 <div class="space-y-3 border-y border-[#E4E4E7] py-4 text-sm text-[#27272A]">
@@ -107,7 +102,8 @@
                     @endif
                     @if($place->phone)
                         <a href="tel:{{ $place->phone }}" class="inline-flex items-center gap-2.5 text-[#52525B] hover:text-[#09090B]">
-                            {{ $place->phone }}
+                            <i data-lucide="phone" class="h-4 w-4 shrink-0 text-[#71717A]"></i>
+                            <span>{{ $place->phone }}</span>
                         </a>
                     @endif
                 </div>
@@ -204,23 +200,27 @@
                     </div>
                 </div>
 
-                @if($hasCoordinates)
+                @if($hasCoordinates || $place->maps_url)
                     <div class="space-y-3 rounded-xl border border-[#E4E4E7] bg-white p-5 shadow-xs">
                         <div class="flex items-center justify-between gap-3">
                             <h2 class="text-sm font-semibold text-[#09090B]">Lokasi</h2>
-                            <a href="https://www.google.com/maps?q={{ $place->latitude }},{{ $place->longitude }}"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#09090B]">
-                                Buka peta
-                                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-                            </a>
+                            @if($place->maps_url)
+                                <a href="{{ $place->maps_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] hover:text-[#09090B]">
+                                    Buka peta
+                                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                                </a>
+                            @endif
                         </div>
-                        <div id="place-map" class="z-0 h-48 overflow-hidden rounded-lg border border-[#E4E4E7]"
-                             role="img" aria-label="Peta lokasi {{ $place->name }}"></div>
-                        <p class="font-mono-tabular text-[10px] text-[#71717A]">
-                            {{ $place->latitude }}, {{ $place->longitude }}
-                        </p>
+                        @if($hasCoordinates)
+                            <div id="place-map" class="z-0 h-48 overflow-hidden rounded-lg border border-[#E4E4E7]"
+                                 role="img" aria-label="Peta lokasi {{ $place->name }}"></div>
+                            <p class="font-mono-tabular text-[10px] text-[#71717A]">
+                                {{ $place->latitude }}, {{ $place->longitude }}
+                            </p>
+                        @endif
                     </div>
                 @endif
             </aside>

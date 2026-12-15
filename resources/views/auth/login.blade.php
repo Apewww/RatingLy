@@ -125,7 +125,7 @@
         </div>
 
         <p class="text-center font-mono-tabular text-[11px] text-[#71717A]">
-            © {{ date('Y') }} RatingLy · Bandung &amp; Cimahi
+            © {{ date('Y') }} RatingLy · Platform Ulasan Multi-Kriteria
         </p>
     </div>
 </body>

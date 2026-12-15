@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreReportRequest;
 use App\Models\Report;
 use App\Models\Review;
 use Illuminate\Http\JsonResponse;
@@ -38,16 +39,13 @@ class ReviewInteractionController extends Controller
         return back()->with('success', $active ? 'Ulasan ditandai bermanfaat.' : 'Tanda bermanfaat dibatalkan.');
     }
 
-    public function report(Request $request, Review $review): JsonResponse|RedirectResponse
+    public function report(StoreReportRequest $request, Review $review): JsonResponse|RedirectResponse
     {
-        $validated = $request->validate([
-            'reason' => ['required', 'string', 'max:100'],
-            'notes' => ['nullable', 'string', 'max:500'],
-        ]);
+        $validated = $request->validated();
 
         $reasonText = $validated['reason'];
         if (! empty($validated['notes'])) {
-            $reasonText .= ' - ' . trim($validated['notes']);
+            $reasonText .= ' - '.trim($validated['notes']);
         }
 
         Report::create([

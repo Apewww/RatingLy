@@ -209,6 +209,25 @@ class CatalogFilterTest extends TestCase
         $this->assertSame(0, $empty->viewData('places')->total());
     }
 
+    public function test_catalog_pagination_renders_editorial_light_theme_without_dark_gray_classes(): void
+    {
+        for ($index = 1; $index <= 12; $index++) {
+            Place::create([
+                'category_id' => $this->coffee->id,
+                'name' => sprintf('Spot Halaman %02d', $index),
+                'slug' => "spot-halaman-{$index}",
+                'address' => "Jl. Halaman No. {$index}",
+                'city' => 'Bandung',
+            ]);
+        }
+
+        $this->get('/places')
+            ->assertOk()
+            ->assertSee('aria-label="Navigasi halaman"', false)
+            ->assertDontSee('dark:bg-gray-800')
+            ->assertDontSee('dark:border-gray-600');
+    }
+
     private function createReviewedPlace(array $placeData, array $reviewData): Place
     {
         $place = Place::create($placeData);

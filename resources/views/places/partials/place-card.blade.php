@@ -11,12 +11,7 @@
         ['label' => 'Harga', 'value' => (float) ($place->avg_price_value_score ?? 0)],
     ];
 
-    $coverUrl = null;
-    if (! empty($place->cover_image)) {
-        $coverUrl = str_starts_with($place->cover_image, 'http')
-            ? $place->cover_image
-            : asset('storage/' . ltrim($place->cover_image, '/'));
-    }
+    $coverUrl = $place->cover_image_url;
 @endphp
 
 <!-- 1:1 ratingly-web renderPlaceCard -->
@@ -83,7 +78,7 @@
             <div class="flex items-center justify-between gap-2 text-[11px] text-[#71717A]">
                 <span class="inline-flex items-center gap-1 truncate">
                     <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
-                    {{ $place->city ?? 'Bandung' }}
+                    {{ $place->city ?? 'Indonesia' }}
                 </span>
                 <span class="font-mono-tabular shrink-0">{{ $place->price_range ?? '—' }}</span>
             </div>

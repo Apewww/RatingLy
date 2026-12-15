@@ -3,7 +3,7 @@
 @section('title', 'Profil & Ulasan Saya')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6" x-data="{ editOpen: @js($errors->any()) }">
     <!-- Header with Tab Switcher (1:1 ratingly-web renderSavedAndActivityView) -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4E4E7]">
         <div>
@@ -15,19 +15,30 @@
             </p>
         </div>
 
-        <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs self-start sm:self-auto">
-            <a
-                href="{{ route('bookmarks.index') }}"
-                class="px-3 py-1.5 rounded text-[#52525B] hover:text-[#09090B]"
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button
+                type="button"
+                @click="editOpen = !editOpen"
+                class="inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] transition-colors cursor-pointer"
             >
-                Tersimpan ({{ $bookmarksCount }})
-            </a>
-            <a
-                href="{{ route('profile.index') }}"
-                class="px-3 py-1.5 rounded bg-[#18181B] text-white font-medium"
-            >
-                Ulasan Saya ({{ $reviews->count() }})
-            </a>
+                <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+                <span x-text="editOpen ? 'Tutup Edit Profil' : 'Edit Profil'">Edit Profil</span>
+            </button>
+
+            <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5 text-xs">
+                <a
+                    href="{{ route('bookmarks.index') }}"
+                    class="px-3 py-1.5 rounded text-[#52525B] hover:text-[#09090B]"
+                >
+                    Tersimpan ({{ $bookmarksCount }})
+                </a>
+                <a
+                    href="{{ route('profile.index') }}"
+                    class="px-3 py-1.5 rounded bg-[#18181B] text-white font-medium"
+                >
+                    Ulasan Saya ({{ $reviews->count() }})
+                </a>
+            </div>
         </div>
     </div>
 
@@ -37,6 +48,115 @@
         <x-admin.stat-card label="Tempat Tersimpan" :value="$bookmarksCount" subtitle="Koleksi favorit" :href="route('bookmarks.index')" icon="bookmark" />
         <x-admin.stat-card label="Helpful Diberikan" :value="$upvotesGivenCount" subtitle="Dukungan ke komunitas" icon="thumbs-up" />
     </div>
+
+    <!-- Profile Edit Form -->
+    <section
+        x-show="editOpen"
+        x-cloak
+        class="bg-white border border-[#E4E4E7] rounded-lg p-5 sm:p-6 space-y-4"
+    >
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E4E4E7]">
+            <div>
+                <h2 class="text-sm font-semibold text-[#09090B]">Pengaturan Akun &amp; Kata Sandi</h2>
+                <p class="text-xs text-[#71717A] mt-0.5">Perbarui nama tampilan, email, atau kata sandi akun Anda.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ route('profile.update') }}" class="space-y-4 text-xs">
+            @csrf
+            @method('PUT')
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label for="profile-name" class="font-medium text-[#09090B]">Nama Lengkap *</label>
+                    <input
+                        id="profile-name"
+                        type="text"
+                        name="name"
+                        value="{{ old('name', $user->name) }}"
+                        required
+                        class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-[#09090B] focus:outline-none focus:border-[#18181B]"
+                    >
+                    @error('name')
+                        <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1">
+                    <label for="profile-email" class="font-medium text-[#09090B]">Alamat Email *</label>
+                    <input
+                        id="profile-email"
+                        type="email"
+                        name="email"
+                        value="{{ old('email', $user->email) }}"
+                        required
+                        class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-[#09090B] focus:outline-none focus:border-[#18181B]"
+                    >
+                    @error('email')
+                        <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#E4E4E7] grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                    <label for="profile-current-password" class="font-medium text-[#09090B]">Kata Sandi Saat Ini</label>
+                    <input
+                        id="profile-current-password"
+                        type="password"
+                        name="current_password"
+                        placeholder="Diisi jika ganti kata sandi"
+                        class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-[#09090B] focus:outline-none focus:border-[#18181B]"
+                    >
+                    @error('current_password')
+                        <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1">
+                    <label for="profile-password" class="font-medium text-[#09090B]">Kata Sandi Baru</label>
+                    <input
+                        id="profile-password"
+                        type="password"
+                        name="password"
+                        placeholder="Minimal 8 karakter (opsional)"
+                        class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-[#09090B] focus:outline-none focus:border-[#18181B]"
+                    >
+                    @error('password')
+                        <p class="text-[11px] text-[#DC2626]">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1">
+                    <label for="profile-password-confirmation" class="font-medium text-[#09090B]">Konfirmasi Kata Sandi</label>
+                    <input
+                        id="profile-password-confirmation"
+                        type="password"
+                        name="password_confirmation"
+                        placeholder="Ulangi kata sandi baru"
+                        class="w-full h-9 px-3 rounded-md border border-[#E4E4E7] text-[#09090B] focus:outline-none focus:border-[#18181B]"
+                    >
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <button
+                    type="button"
+                    @click="editOpen = false"
+                    class="inline-flex items-center justify-center h-8 px-3 rounded-md text-xs font-medium bg-white text-[#52525B] border border-[#E4E4E7] hover:bg-[#F4F4F5] cursor-pointer"
+                >
+                    Batal
+                </button>
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-1.5 h-8 px-4 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] cursor-pointer"
+                >
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </section>
 
     <!-- User Reviews List (1:1 ratingly-web) -->
     @if($reviews->isEmpty())

@@ -7,9 +7,7 @@ use App\Services\RatingCalculationService;
 
 class ReviewObserver
 {
-    public function __construct(protected RatingCalculationService $calculator)
-    {
-    }
+    public function __construct(protected RatingCalculationService $calculator) {}
 
     /**
      * Dipicu otomatis setiap kali ulasan baru dibuat atau status ulasan di-update.

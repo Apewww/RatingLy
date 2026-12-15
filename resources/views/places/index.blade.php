@@ -37,7 +37,7 @@
             </h1>
             <p class="text-xs text-[#71717A] mt-0.5">
                 Menampilkan <span class="font-mono-tabular font-medium text-[#09090B]">{{ $places->total() }}</span> dari
-                <span class="font-mono-tabular">{{ $totalPlacesCount ?? $places->total() }}</span> lokasi Bandung &amp; Cimahi.
+                <span class="font-mono-tabular">{{ $totalPlacesCount ?? $places->total() }}</span> lokasi di Indonesia.
             </p>
         </div>
 

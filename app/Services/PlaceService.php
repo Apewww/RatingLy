@@ -13,9 +13,14 @@ use Illuminate\Support\Str;
 
 class PlaceService
 {
-    public function paginateAdminPlaces(int $perPage = 12): LengthAwarePaginator
+    public function paginateAdminPlaces(array $filters = [], int $perPage = 12): LengthAwarePaginator
     {
-        return Place::with('category')->latest()->paginate($perPage);
+        return Place::with('category')
+            ->category($filters['category'] ?? null)
+            ->search($filters['q'] ?? null)
+            ->latest()
+            ->paginate($perPage)
+            ->withQueryString();
     }
 
     public function listCategories(): Collection
@@ -26,7 +31,7 @@ class PlaceService
     public function createPlace(array $data): Place
     {
         return DB::transaction(function () use ($data): Place {
-            $payload = $this->prepareAttributes($data, 'Cimahi');
+            $payload = $this->prepareAttributes($data, 'Indonesia');
             $payload['slug'] = $this->generateUniqueSlug($data['name']);
             $payload['cover_image'] = $this->storeImage($data['cover_image'] ?? null, 'places/covers');
             $payload['gallery'] = $this->storeGallery($data['gallery'] ?? []);
@@ -77,7 +82,7 @@ class PlaceService
     {
         $fields = [
             'category_id', 'name', 'address', 'city', 'description',
-            'latitude', 'longitude', 'price_range', 'operational_hours', 'phone',
+            'latitude', 'longitude', 'google_maps_url', 'price_range', 'operational_hours', 'phone',
         ];
         $payload = array_intersect_key($data, array_flip($fields));
         $payload['city'] = filled($data['city'] ?? null) ? trim((string) $data['city']) : $fallbackCity;
@@ -120,7 +125,7 @@ class PlaceService
 
     private function deleteStoredFile(?string $path): void
     {
-        if (! empty($path)) {
+        if (! empty($path) && ! str_starts_with(ltrim($path, '/'), 'images/')) {
             Storage::disk('public')->delete($path);
         }
     }

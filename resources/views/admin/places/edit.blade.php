@@ -85,6 +85,10 @@
                     <input type="text" id="lng-input" name="longitude" value="{{ old('longitude', $place->longitude ?? '107.5378') }}" class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
                 </div>
             </div>
+            <div class="space-y-1">
+                <label class="text-[11px] text-[#71717A]">Tautan Google Maps (Opsional)</label>
+                <input type="url" name="google_maps_url" value="{{ old('google_maps_url', $place->google_maps_url) }}" placeholder="https://maps.google.com/maps?cid=..." class="w-full h-8 px-2.5 rounded-md border border-[#E4E4E7] font-mono-tabular">
+            </div>
         </div>
 
         <!-- Facilities -->
@@ -109,8 +113,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
                     <label class="font-medium text-[#09090B] block">Ganti Foto Cover Utama</label>
-                    @if($place->cover_image)
-                        <img src="{{ asset('storage/' . $place->cover_image) }}" alt="{{ $place->name }}" class="w-32 h-20 object-cover rounded-md border border-[#E4E4E7]">
+                    @if($place->cover_image_url)
+                        <img src="{{ $place->cover_image_url }}" alt="{{ $place->name }}" class="w-32 h-20 object-cover rounded-md border border-[#E4E4E7]">
                     @endif
                     <input type="file" name="cover_image" accept="image/*" class="w-full text-xs text-[#52525B] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-[#E4E4E7] file:bg-[#FAFAFA] file:text-[#09090B]">
                 </div>
@@ -126,7 +130,7 @@
                     <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
                         @foreach($place->gallery as $photo)
                             <label class="relative group cursor-pointer block rounded-md overflow-hidden border border-[#E4E4E7]">
-                                <img src="{{ asset('storage/' . $photo) }}" alt="Galeri" class="w-full h-24 object-cover">
+                                <img src="{{ \App\Models\Place::resolveImageUrl($photo) }}" alt="Galeri" class="w-full h-24 object-cover">
                                 <div class="absolute inset-0 bg-black/55 flex items-center justify-center gap-1.5 text-xs text-white">
                                     <input type="checkbox" name="remove_gallery[]" value="{{ $photo }}" class="accent-[#DC2626]">
                                     <span>Hapus</span>

@@ -63,11 +63,11 @@ Aturan teknis: kolom `users.role` enum `guest|member|admin`; otorisasi wajib **m
 
 | Orang & Anggota | Modul | Fokus & Fitur Utama | Status di repo |
 | :--- | :--- | :--- | :--- |
-| **Orang 1: Rafly Anggara Putra** (`@Apewww`) | **M4 — Review Multi-Kriteria & Pembobotan Struk** | Form & logic ulasan 4 kriteria (slider Alpine.js 1.0–5.0), upload gambar tempat & bukti struk (`review_media`), algoritma pembobotan verified (1.5×) vs unverified (1.0×), komponen list ulasan + Verified Visit Badge | Sebagian kecil (`recalculatePlaceRating` ada, bobot masih 2×) |
-| **Orang 2: Febrian Firmansyah** (`@pepvri`) | **M3 — Eksplorasi Tempat, Katalog & Filter Multi-Kriteria** | Halaman katalog + pagination 12 item + card responsif, search instan (nama & alamat), filter multi-kriteria (kategori, price range, skor minimum mis. Wi-Fi ≥ 4.0), breakdown 4 kriteria progress bar horizontal di kartu tempat | Belum |
-| **Orang 3: Diden Diki Gustiar** (`@heauriee6367-spec`) | **M2 — Manajemen Data Tempat & Profil Detail** | CRUD tempat Admin (nama, alamat, lat/long, kisaran harga, kategori, jam operasional, fasilitas), upload & manajemen galeri foto utama tempat (`place_photos`), halaman profil detail tempat lengkap, pemicu re-kalkulasi otomatis `avg_rating` saat ulasan masuk/di-update | Belum |
-| **Orang 4: Reqi Fauzan** (`@ReqiFauzan`) | **M5 (Admin) — Panel Moderasi Admin & Validasi Struk** | Dashboard admin (pending, total tempat, laporan aktif), antrean audit foto struk vs detail ulasan, Approve (`verified`) / Reject (`unverified`), panel Reported Reviews & aksi Take Down / Dismiss | **Sudah ada** (perlu minor fix query Blade & link menu M2) |
-| **Orang 5: Muhammad Ridwan Fauzi** (`@Ridwan3333`) | **M1 & M5 (Member) — Autentikasi & Interaksi Sosial** | Auth lengkap (Registrasi, Login, Logout, Tailwind/Blade), middleware rute (`guest`, `member`, `admin`), halaman profil pengguna & riwayat ulasan, Upvote (`Helpful`, 1 user 1×), Bookmark tempat favorit, Modal & form Report Review (dropdown alasan) | Sebagian (Login/Logout/Quick-Login ada; Register, Profil & Sosial belum) |
+| **Orang 1: Rafly Anggara Putra** (`@Apewww`) | **M4 — Review Multi-Kriteria & Pembobotan Struk** | Form & logic ulasan 4 kriteria (slider Alpine.js 1.0–5.0), upload gambar tempat & bukti struk (`review_media`), algoritma pembobotan verified (1.5×) vs unverified (1.0×), komponen list ulasan + Verified Visit Badge | **Selesai** (UI remaster + backend lengkap) |
+| **Orang 2: Febrian Firmansyah** (`@pepvri`) | **M3 — Eksplorasi Tempat, Katalog & Filter Multi-Kriteria** | Halaman katalog + pagination 12 item + card responsif, search instan (nama & alamat), filter multi-kriteria (kategori, price range, skor minimum mis. Wi-Fi ≥ 4.0), breakdown 4 kriteria progress bar horizontal di kartu tempat | **Selesai** (termasuk 100 restoran & pagination editorial) |
+| **Orang 3: Diden Diki Gustiar** (`@heauriee6367-spec`) | **M2 — Manajemen Data Tempat & Profil Detail** | CRUD tempat Admin (nama, alamat, lat/long, `google_maps_url`, kisaran harga, kategori, jam operasional, fasilitas), upload & manajemen galeri foto utama tempat, halaman profil detail tempat lengkap, re-kalkulasi otomatis `avg_rating` | **Selesai** |
+| **Orang 4: Reqi Fauzan** (`@ReqiFauzan`) | **M5 (Admin) — Panel Moderasi Admin & Validasi Struk** | Dashboard admin (pending, total tempat, laporan aktif), antrean audit foto struk vs detail ulasan, Approve (`verified`) / Reject (`unverified`), panel Reported Reviews & aksi Take Down / Dismiss | **Selesai** |
+| **Orang 5: Muhammad Ridwan Fauzi** (`@Ridwan3333`) | **M1 & M5 (Member) — Autentikasi & Interaksi Sosial** | Auth lengkap (Registrasi, Login, Logout, Tailwind/Blade), middleware rute (`guest`, `member`, `admin`), halaman profil pengguna, update profil & riwayat ulasan, Upvote (`Helpful`, 1 user 1×), Bookmark tempat favorit, Modal & form Report Review | **Selesai** |
 
 **Urutan pengerjaan yang disarankan (dependency):** Orang 5 (M1) & Orang 3 (M2) jalan paralel terlebih dahulu → lalu Orang 2 (M3) & Orang 1 (M4) → terakhir integrasi Orang 5 (M5 Sosial). Orang 4 (M5 Admin) sudah tersedia di `development`.
 
@@ -83,70 +83,70 @@ Notasi status: ✅ sudah ada di repo · ⬜ harus dibuat.
 | Fungsi | Kelas / Method | File | Route | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | Form login | `AuthController::showLogin` | `app/Http/Controllers/Auth/AuthController.php` | `GET /login` | ✅ |
-| Proses login | `AuthController::login` | idem (refactor ke `LoginRequest`) | `POST /login` | ✅ |
-| Logout | `AuthController::logout` | idem | `POST /logout` | ✅ |
+| Proses login | `AuthController::login` | idem (`LoginRequest`) | `POST /login` | ✅ |
+| Validasi login | `LoginRequest` | `app/Http/Requests/Auth/LoginRequest.php` | — | ✅ |
+| Logout | `AuthController::logout` | `app/Http/Controllers/Auth/AuthController.php` | `POST /logout` | ✅ |
 | Login cepat (demo) | `AuthController::quickLogin` | idem | `POST /quick-login` | ✅ |
-| Form registrasi | `AuthController::showRegister` | idem | `GET /register` | ⬜ |
-| Simpan registrasi | `AuthController::register` | idem | `POST /register` | ⬜ |
-| Validasi registrasi | `RegisterRequest` | `app/Http/Requests/Auth/RegisterRequest.php` | — | ⬜ |
-| Lihat profil & riwayat ulasan | `ProfileController::edit` | `app/Http/Controllers/ProfileController.php` | `GET /profile` | ⬜ |
-| Update profil | `ProfileController::update` | idem | `PUT /profile` | ⬜ |
-| Validasi update profil | `UpdateProfileRequest` | `app/Http/Requests/UpdateProfileRequest.php` | — | ⬜ |
-| Cek peran | `User::isAdmin()`, `User::isMember()` | `app/Models/User.php` | — | ✅ / ⬜ |
-| Scope peran | `User::scopeRole($q, $role)` | idem | — | ⬜ |
+| Form registrasi | `AuthController::showRegister` | idem | `GET /register` | ✅ |
+| Simpan registrasi | `AuthController::register` | idem (`RegisterRequest`) | `POST /register` | ✅ |
+| Validasi registrasi | `RegisterRequest` | `app/Http/Requests/Auth/RegisterRequest.php` | — | ✅ |
+| Lihat profil & riwayat ulasan | `Member\ProfileController::index` | `app/Http/Controllers/Member/ProfileController.php` | `GET /profile` | ✅ |
+| Update profil | `Member\ProfileController::update` | idem (`UpdateProfileRequest`) | `PUT /profile` | ✅ |
+| Validasi update profil | `UpdateProfileRequest` | `app/Http/Requests/UpdateProfileRequest.php` | — | ✅ |
+| Cek peran | `User::isAdmin()`, `User::isMember()` | `app/Models/User.php` | — | ✅ |
+| Scope peran | `User::scopeRole($q, $role)` | idem | — | ✅ |
 
-Aturan: menggunakan `AuthController` custom (Tailwind + Blade, tanpa menginstal Laravel Breeze tambahan); password wajib di-hash Bcrypt (cast `password => hashed`); `role` default `member`; registrasi tidak boleh bisa menetapkan `role=admin`.
+Aturan: menggunakan `AuthController` custom (Tailwind + Blade, tanpa menginstal Laravel Breeze tambahan); password wajib di-hash Bcrypt (cast `password => hashed`); `role` default `member`; registrasi maupun `PUT /profile` tidak boleh bisa menetapkan `role=admin`.
 
 ### 5.2 Modul 2 — Manajemen Data Tempat & Profil Detail *(Orang 3)*
 
 | Fungsi | Kelas / Method | File | Route | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Daftar tempat (admin) | `Admin\PlaceController::index` | `app/Http/Controllers/Admin/PlaceController.php` | `GET /admin/places` | ⬜ |
-| Form tambah | `Admin\PlaceController::create` | idem | `GET /admin/places/create` | ⬜ |
-| Simpan tempat + galeri | `Admin\PlaceController::store` | idem | `POST /admin/places` | ⬜ |
-| Form edit | `Admin\PlaceController::edit` | idem | `GET /admin/places/{place}/edit` | ⬜ |
-| Update tempat + galeri | `Admin\PlaceController::update` | idem | `PUT /admin/places/{place}` | ⬜ |
-| Hapus tempat | `Admin\PlaceController::destroy` | idem | `DELETE /admin/places/{place}` | ⬜ |
-| Halaman Profil Detail Tempat | `PlaceDetailController::show(Place $place)` | `app/Http/Controllers/PlaceDetailController.php` | `GET /places/{place:slug}` | ⬜ |
-| Logika tempat & galeri | `PlaceService::createPlace(array $data): Place` | `app/Services/PlaceService.php` | — | ⬜ |
-| Logika update tempat | `PlaceService::updatePlace(Place $place, array $data): void` | idem | — | ⬜ |
-| Logika hapus tempat | `PlaceService::deletePlace(Place $place): void` | idem | — | ⬜ |
-| Manajemen foto utama tempat | `PlaceService::syncPhotos(Place $place, array $photos): void` | idem | — | ⬜ |
-| Slug unik | `PlaceService::uniqueSlug(string $name): string` | idem | — | ⬜ |
-| Validasi simpan/ubah | `StorePlaceRequest`, `UpdatePlaceRequest` | `app/Http/Requests/Admin/` | — | ⬜ |
+| Daftar tempat (admin) | `Admin\PlaceController::index` | `app/Http/Controllers/Admin/PlaceController.php` | `GET /admin/places` | ✅ |
+| Form tambah | `Admin\PlaceController::create` | idem | `GET /admin/places/create` | ✅ |
+| Simpan tempat + galeri | `Admin\PlaceController::store` | idem | `POST /admin/places` | ✅ |
+| Form edit | `Admin\PlaceController::edit` | idem | `GET /admin/places/{place}/edit` | ✅ |
+| Update tempat + galeri | `Admin\PlaceController::update` | idem | `PUT /admin/places/{place}` | ✅ |
+| Hapus tempat | `Admin\PlaceController::destroy` | idem | `DELETE /admin/places/{place}` | ✅ |
+| Halaman Profil Detail Tempat | `PlaceDetailController::show(Place $place)` | `app/Http/Controllers/PlaceDetailController.php` | `GET /places/{place}` (mendukung ID & slug) | ✅ |
+| Logika tempat & galeri | `PlaceService::createPlace(array $data): Place` | `app/Services/PlaceService.php` | — | ✅ |
+| Logika update tempat | `PlaceService::updatePlace(Place $place, array $data): Place` | idem | — | ✅ |
+| Logika hapus tempat | `PlaceService::deletePlace(Place $place): void` | idem | — | ✅ |
+| Manajemen foto utama & galeri | `PlaceService::syncGallery` / `storeImage` | idem | — | ✅ |
+| Slug unik | `PlaceService::generateUniqueSlug(string $name): string` | idem | — | ✅ |
+| Validasi simpan/ubah | `StorePlaceRequest`, `UpdatePlaceRequest` | `app/Http/Requests/Admin/` | — | ✅ |
 
-Aturan: halaman detail tempat (`resources/views/places/show.blade.php`) menampilkan informasi operasional (`open_hours`), peta lokasi (`latitude`/`longitude`), fasilitas, galeri foto (`place_photos`), dan menyematkan komponen list ulasan milik Orang 1. Re-kalkulasi otomatis `places.avg_rating` wajib memanggil `RatingCalculationService::recalculatePlaceRating($place)` (tidak menduplikasi rumus).
+Aturan: halaman detail tempat (`resources/views/places/show.blade.php`) menampilkan informasi operasional (`operational_hours`), peta lokasi (`latitude`/`longitude` & tautan `google_maps_url` via `$place->maps_url`), fasilitas, galeri foto (`gallery`), dan menyematkan komponen list ulasan milik Orang 1. Re-kalkulasi otomatis `places.avg_rating` wajib memanggil `RatingCalculationService::recalculatePlaceRating($place)` (tidak menduplikasi rumus).
 
 ### 5.3 Modul 3 — Eksplorasi Tempat, Katalog & Filter Multi-Kriteria *(Orang 2)*
 
 | Fungsi | Kelas / Method | File | Route | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Katalog + filter | `CatalogController::index(Request $request)` | `app/Http/Controllers/CatalogController.php` | `GET /places` | ⬜ |
-| Bangun query filter | `CatalogFilterService::build(array $filters): LengthAwarePaginator` | `app/Services/CatalogFilterService.php` | — | ⬜ |
-| Daftar kategori + harga | `CatalogFilterService::filterOptions(): array` | idem | — | ⬜ |
-| Scope kategori | `Place::scopeCategory($q, $id)` | `app/Models/Place.php` | — | ⬜ |
-| Scope skor Wi-Fi minimum | `Place::scopeMinWifiScore($q, float $min)` | idem | — | ⬜ |
-| Scope harga maksimum | `Place::scopeMaxPrice($q, int $max)` | idem | — | ⬜ |
-| Scope pencarian teks | `Place::scopeSearch($q, string $term)` | idem | — | ⬜ |
-| Kartu tempat + progress bar 4 kriteria | komponen `place-card` | `resources/views/components/place-card.blade.php` | — | ⬜ |
+| Beranda & katalog + filter | `PlaceController::home`, `PlaceController::index` | `app/Http/Controllers/PlaceController.php` | `GET /`, `GET /places` | ✅ |
+| Bangun data katalog & filter | `PlaceFilterService::buildCatalogData(Request $request)` | `app/Services/PlaceFilterService.php` | — | ✅ |
+| Scope kategori | `Place::scopeCategory($q, $id)` | `app/Models/Place.php` | — | ✅ |
+| Scope pencarian teks | `Place::scopeSearch($q, $term)` | idem | — | ✅ |
+| Filter area, harga, Wi-Fi, fasilitas | `PlaceFilterService::apply` / `filterCollection` | `app/Services/PlaceFilterService.php` | — | ✅ |
+| Kartu tempat + progress bar 4 kriteria | komponen `place-card` | `resources/views/places/partials/place-card.blade.php` | — | ✅ |
 
-Aturan: semua filter lewat **query scope**, bukan string SQL mentah; pagination 12 item/halaman; hasil terurut `avg_rating DESC`; setiap kartu tempat menampilkan breakdown skor 4 kriteria dalam bentuk progress bar horizontal.
+Aturan: pagination 12 item/halaman terurut `avg_total_score DESC` (atau `avg_rating DESC`); setiap kartu tempat menampilkan breakdown skor 4 kriteria berbobot 1.5×/1.0× dalam bentuk progress bar horizontal.
 
 ### 5.4 Modul 4 — Review Multi-Kriteria & Pembobotan Struk *(Orang 1)*
 
 | Fungsi | Kelas / Method | File | Route | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Simpan ulasan (+ foto tempat/struk opsional) | `ReviewController::store(StoreReviewRequest, Place)` | `app/Http/Controllers/ReviewController.php` | `POST /places/{place}/reviews` | ⬜ |
-| Ubah ulasan | `ReviewController::update(UpdateReviewRequest, Review)` | idem | `PUT /reviews/{review}` | ⬜ |
-| Hapus ulasan sendiri | `ReviewController::destroy(Review $review)` | idem | `DELETE /reviews/{review}` | ⬜ |
-| Upload bukti struk / media | `ReviewController::uploadReceipt(UploadReceiptRequest, Review)` | idem | `POST /reviews/{review}/receipt` | ⬜ |
-| Validasi form ulasan | `StoreReviewRequest`, `UpdateReviewRequest` | `app/Http/Requests/` | — | ⬜ |
-| Validasi upload struk | `UploadReceiptRequest` | `app/Http/Requests/UploadReceiptRequest.php` | — | ⬜ |
-| Skor kriteria → total | `RatingCalculationService::calculateOverall(MultiCriteriaScore $s): float` | `app/Services/RatingCalculationService.php` | — | ⬜ |
-| Hitung ulang rata-rata tempat | `RatingCalculationService::recalculatePlaceRating(Place $place): void` | idem | — | ✅ (perlu ubah bobot 2× → 1.5×) |
-| Bobot verifikasi | `RatingCalculationService::weightFor(Review $review): float` | idem | — | ⬜ |
-| Slider kriteria (Alpine.js) | komponen `rating-slider` | `resources/views/components/rating-slider.blade.php` | — | ⬜ |
-| List ulasan + Verified Visit Badge | komponen `review-list` | `resources/views/components/review-list.blade.php` | — | ⬜ |
+| Simpan ulasan (+ foto tempat/struk opsional) | `ReviewController::store(StoreReviewRequest, Place)` | `app/Http/Controllers/ReviewController.php` | `POST /places/{place}/reviews` | ✅ |
+| Ubah ulasan | `ReviewController::update(UpdateReviewRequest, Review)` | idem | `PUT /reviews/{review}` | ✅ |
+| Hapus ulasan sendiri | `ReviewController::destroy(Review $review)` | idem | `DELETE /reviews/{review}` | ✅ |
+| Upload bukti struk / media | `ReviewController::uploadReceipt(UploadReceiptRequest, Review)` | idem | `POST /reviews/{review}/receipt` | ✅ |
+| Validasi form ulasan | `StoreReviewRequest`, `UpdateReviewRequest` | `app/Http/Requests/` | — | ✅ |
+| Validasi upload struk | `UploadReceiptRequest` | `app/Http/Requests/UploadReceiptRequest.php` | — | ✅ |
+| Skor kriteria → total | `RatingCalculationService::calculateOverall(array\|MultiCriteriaScore $s): float` | `app/Services/RatingCalculationService.php` | — | ✅ |
+| Hitung ulang rata-rata tempat | `RatingCalculationService::recalculatePlaceRating(Place $place): void` | idem | — | ✅ |
+| Bobot verifikasi | `RatingCalculationService::weightFor(Review $review): float` | idem | — | ✅ |
+| Ringkasan 4 kriteria & daftar ulasan | `RatingCalculationService::summarizePlaceScores` / `listPlaceReviews` | idem | — | ✅ |
+| Slider kriteria (Alpine.js) | komponen `rating-slider` | `resources/views/components/rating-slider.blade.php` | — | ✅ |
+| List ulasan + Verified Visit Badge | komponen `review-list` | `resources/views/components/review-list.blade.php` | — | ✅ |
 
 **Rumus skor (beku):**
 - `overall_rating` ulasan = `(taste_score + ambience_score + wifi_socket_score + price_value_score) / 4`, dibulatkan 1 desimal.
@@ -157,12 +157,12 @@ Aturan: semua filter lewat **query scope**, bukan string SQL mentah; pagination 
 
 | Fungsi | Kelas / Method | File | Route | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Toggle upvote (`Helpful`, 1 user 1×) | `SocialController::toggleUpvote(Review $review)` *(Orang 5)* | `app/Http/Controllers/SocialController.php` | `POST /reviews/{review}/upvote` | ⬜ |
-| Toggle bookmark | `SocialController::toggleBookmark(Place $place)` *(Orang 5)* | idem | `POST /places/{place}/bookmark` | ⬜ |
-| Daftar bookmark saya | `SocialController::bookmarks()` *(Orang 5)* | idem | `GET /bookmarks` | ⬜ |
-| Kirim laporan ulasan | `SocialController::storeReport(StoreReportRequest, Review)` *(Orang 5)* | idem | `POST /reviews/{review}/report` | ⬜ |
-| Validasi laporan (+ alasan) | `StoreReportRequest` *(Orang 5)* | `app/Http/Requests/StoreReportRequest.php` | — | ⬜ |
-| Tombol upvote & modal laporan | `upvote-button`, `report-modal` *(Orang 5)* | `resources/views/components/` | — | ⬜ |
+| Toggle upvote (`Helpful`, 1 user 1×) | `Member\ReviewInteractionController::toggleUpvote(Request, Review)` *(Orang 5)* | `app/Http/Controllers/Member/ReviewInteractionController.php` | `POST /reviews/{review}/upvote` | ✅ |
+| Toggle bookmark | `Member\BookmarkController::toggle(Request, Place)` *(Orang 5)* | `app/Http/Controllers/Member/BookmarkController.php` | `POST /places/{place}/bookmark` | ✅ |
+| Daftar bookmark saya | `Member\BookmarkController::index()` *(Orang 5)* | idem | `GET /bookmarks` | ✅ |
+| Kirim laporan ulasan | `Member\ReviewInteractionController::report(StoreReportRequest, Review)` *(Orang 5)* | `app/Http/Controllers/Member/ReviewInteractionController.php` | `POST /reviews/{review}/report` | ✅ |
+| Validasi laporan (+ alasan) | `StoreReportRequest` *(Orang 5)* | `app/Http/Requests/StoreReportRequest.php` | — | ✅ |
+| Tombol upvote & modal laporan | `upvote-button`, `report-modal` *(Orang 5)* | `resources/views/components/` | — | ✅ |
 | Dashboard admin | `Admin\DashboardController::index` *(Orang 4)* | `app/Http/Controllers/Admin/DashboardController.php` | `GET /admin/dashboard` | ✅ |
 | Antrean struk | `Admin\ModerationController::index` *(Orang 4)* | `app/Http/Controllers/Admin/ModerationController.php` | `GET /admin/moderation` | ✅ |
 | Detail ulasan | `Admin\ModerationController::show` *(Orang 4)* | idem | `GET /admin/moderation/{review}` | ✅ |
@@ -192,7 +192,7 @@ categories 1 ──< places 1 ──< reviews >── 1 users
 | :--- | :--- | :--- |
 | `users` | `id`, `name`, `email` (UK), `password`, `role` enum(guest/member/admin), `is_verified` | Hash Bcrypt, `role` default `member` |
 | `categories` | `id`, `name`, `slug` (UK), `icon` *(migrasi tambahan)* | Master kategori |
-| `places` | `id`, `category_id` FK, `name`, `slug` (UK), `address`, `city` (default Bandung), `description`, `price_range`, `latitude`, `longitude`, `open_hours`, `facilities` *(kolom tambahan)*, `avg_rating` DECIMAL(3,2), `total_reviews` | `latitude`/`longitude` DECIMAL(10,8)/(11,8) sesuai SDD |
+| `places` | `id`, `category_id` FK, `name`, `slug` (UK), `address`, `city` (default Bandung), `description`, `price_range`, `latitude`, `longitude`, `google_maps_url` *(migrasi aditif)*, `operational_hours`, `phone`, `cover_image`, `gallery`, `facilities` *(kolom tambahan)*, `avg_rating` DECIMAL(3,2), `total_reviews` | `latitude`/`longitude` DECIMAL(10,8)/(11,8); galeri JSON + thumbnail lokal |
 | `place_photos` | `id`, `place_id` FK, `file_path`, `is_primary`, `sort_order` *(tabel tambahan M2)* | Galeri foto utama tempat (Orang 3) |
 | `reviews` | `id`, `user_id` FK, `place_id` FK, `content`, `overall_rating` DECIMAL(2,1), `status` enum(unverified/pending/verified), `verified_by` FK null, `verified_at`, `rejection_reason`, soft delete | Bobot 1.5× saat `verified` |
 | `multi_criteria_scores` | `id`, `review_id` FK, `taste_score`, `ambience_score`, `wifi_socket_score`, `price_value_score` — semua DECIMAL(2,1) | Skala 1.0–5.0 |
@@ -320,9 +320,9 @@ Palet: latar `#080B12`, kartu `#101624`, micro-border `#263149`, aksen indigo `#
 | Jam operasional, koordinat, fasilitas, galeri foto | Ada di SDD & tugas Orang 3 | Belum ada kolom/tabel di migrasi awal | Disiapkan lewat migrasi tambahan oleh pemilik repo sebelum M2/M3 dimulai |
 | Paket Auth | Laravel Breeze / Auth | Sudah ada `AuthController` custom (Tailwind) | Pakai `AuthController` custom agar tidak menambah dependensi eksternal |
 
-**Keputusan terbuka (harus disepakati pemilik sebelum implementasi modul terkait):**
-1. Apakah upvote/bookmark untuk `guest` diizinkan (butuh login?).
-2. Apakah member boleh mengedit ulasan setelah diverifikasi admin, atau harus mengajukan ulang verifikasi?
+**Keputusan final yang telah diterapkan:**
+1. Upvote & bookmark membutuhkan akun terautentikasi (`auth`, `role:member,admin`); `guest` diarahkan ke login atau mendapat HTTP `401` pada permintaan JSON.
+2. Member boleh mengedit ulasan berstatus `verified`, namun status ulasan otomatis di-reset menjadi `unverified` agar admin melakukan verifikasi ulang dan `places.avg_rating` langsung direkalkulasi.
 
 ---
 

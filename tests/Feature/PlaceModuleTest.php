@@ -456,4 +456,125 @@ class PlaceModuleTest extends TestCase
         $this->assertEquals(4.6, (float) $response->viewData('overallRating'));
         $response->assertSee('4.60');
     }
+
+    public function test_place_resolves_local_public_images_and_protects_them_on_delete(): void
+    {
+        $admin = User::create([
+            'name' => 'Seed Image Guard Admin',
+            'email' => 'guard-admin@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        $relativePath = 'images/places/test-seed-guard.png';
+        $diskPath = public_path($relativePath);
+        if (! is_dir(dirname($diskPath))) {
+            mkdir(dirname($diskPath), 0777, true);
+        }
+        file_put_contents($diskPath, 'seed-image-bytes');
+
+        try {
+            $place = Place::create([
+                'category_id' => $this->category->id,
+                'name' => 'Resto Aset Lokal',
+                'slug' => 'resto-aset-lokal',
+                'address' => 'Jl. Lokal No. 10',
+                'city' => 'Bandung',
+                'cover_image' => $relativePath,
+                'gallery' => [$relativePath],
+            ]);
+
+            $this->assertSame(asset($relativePath), $place->cover_image_url);
+            $this->assertSame([asset($relativePath)], $place->gallery_urls);
+
+            $this->get("/places/{$place->id}")
+                ->assertOk()
+                ->assertSee(asset($relativePath), false);
+
+            $this->actingAs($admin)
+                ->delete("/admin/places/{$place->id}")
+                ->assertRedirect('/admin/places');
+
+            $this->assertDatabaseMissing('places', ['id' => $place->id]);
+            $this->assertFileExists($diskPath);
+        } finally {
+            @unlink($diskPath);
+        }
+    }
+
+    public function test_place_detail_prefers_google_maps_url_over_coordinate_fallback(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Maps URL',
+            'email' => 'maps-admin@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        $response = $this->actingAs($admin)->post('/admin/places', [
+            'category_id' => $this->category->id,
+            'name' => 'Resto CID Akurat',
+            'address' => 'Jl. Akurat No. 1',
+            'city' => 'Bandung',
+            'latitude' => '-6.917500',
+            'longitude' => '107.619100',
+            'google_maps_url' => 'https://maps.google.com/maps?cid=99887766',
+            'price_range' => 'Rp 25.000 - 50.000',
+            'cover_image' => UploadedFile::fake()->create('cover.jpg', 100, 'image/jpeg'),
+        ]);
+        $response->assertRedirect('/admin/places');
+
+        $place = Place::where('name', 'Resto CID Akurat')->firstOrFail();
+        $this->assertSame('https://maps.google.com/maps?cid=99887766', $place->maps_url);
+
+        $this->get("/places/{$place->id}")
+            ->assertOk()
+            ->assertSee('href="https://maps.google.com/maps?cid=99887766"', false)
+            ->assertDontSee('https://www.google.com/maps?q=-6.9175', false);
+    }
+
+    public function test_place_detail_supports_both_slug_and_id_binding(): void
+    {
+        $place = Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kedai Slug Uji',
+            'slug' => 'kedai-slug-uji',
+            'address' => 'Jl. Slug No. 88',
+            'city' => 'Bandung',
+        ]);
+
+        $this->get("/places/{$place->id}")->assertOk()->assertSee('Kedai Slug Uji');
+        $this->get("/places/{$place->slug}")->assertOk()->assertSee('Kedai Slug Uji');
+        $this->get('/places/tidak-pernah-ada')->assertNotFound();
+    }
+
+    public function test_admin_places_index_filters_by_search_keyword_and_category(): void
+    {
+        $secondCat = Category::create([
+            'name' => 'Resto Sunda Uji',
+            'slug' => 'resto-sunda-uji',
+        ]);
+
+        Place::create([
+            'category_id' => $this->category->id,
+            'name' => 'Kopi Nusantara Surabaya',
+            'slug' => 'kopi-nusantara-surabaya',
+            'address' => 'Jl. Tunjungan No. 1',
+            'city' => 'Surabaya',
+        ]);
+
+        Place::create([
+            'category_id' => $secondCat->id,
+            'name' => 'Warung Sunda Bandung',
+            'slug' => 'warung-sunda-bandung',
+            'address' => 'Jl. Dago No. 2',
+            'city' => 'Bandung',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->get('/admin/places?q=Surabaya&category='.$this->category->id)
+            ->assertOk()
+            ->assertSee('Kopi Nusantara Surabaya')
+            ->assertDontSee('Warung Sunda Bandung');
+    }
 }

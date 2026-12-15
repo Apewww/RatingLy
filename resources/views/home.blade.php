@@ -72,7 +72,7 @@
                                     type="text"
                                     name="q"
                                     value="{{ request('q') }}"
-                                    placeholder="Cari nama kafe, area Dago/Cimahi, atau spot WFC..."
+                                    placeholder="Cari nama kafe, kota (Bandung/Jakarta/Bali), atau spot WFC..."
                                     class="w-full h-10 px-2.5 bg-transparent text-sm text-[#09090B] placeholder:text-[#71717A] focus:outline-none"
                                 >
                             </div>
@@ -123,9 +123,7 @@
                         <div class="relative bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-3 sm:p-4 shadow-[0_12px_36px_rgba(9,9,11,0.06)]">
                             @foreach($spotlightPlaces as $idx => $spot)
                                 @php
-                                    $spotImg = ! empty($spot->cover_image)
-                                        ? (str_starts_with($spot->cover_image, 'http') ? $spot->cover_image : asset('storage/' . ltrim($spot->cover_image, '/')))
-                                        : null;
+                                    $spotImg = $spot->cover_image_url;
                                 @endphp
                                 <div x-show="spotlightIdx === {{ $idx }}" @if($idx > 0) x-cloak @endif>
                                     <div class="relative h-64 sm:h-72 rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E4E7]">
@@ -134,7 +132,7 @@
                                         @else
                                             <div class="w-full h-full bg-gradient-to-br from-[#18181B] via-[#27272A] to-[#09090B] flex flex-col items-center justify-center text-white/40">
                                                 <i data-lucide="coffee" class="w-10 h-10 mb-2"></i>
-                                                <span class="font-mono-tabular text-xs uppercase tracking-widest">{{ $spot->city ?? 'Bandung & Cimahi' }}</span>
+                                                <span class="font-mono-tabular text-xs uppercase tracking-widest">{{ $spot->city ?? 'Indonesia' }}</span>
                                             </div>
                                         @endif
                                         <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
@@ -619,7 +617,7 @@
                         Temukan tempat yang tepat—atau bantu komunitas memilih dengan jujur.
                     </h2>
                     <p class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-                        Bandingkan seluruh lokasi Bandung &amp; Cimahi di Katalog, atau kirimkan ulasan berstruk pertamamu hari ini.
+                        Bandingkan seluruh lokasi kuliner &amp; spot WFC Indonesia di Katalog, atau kirimkan ulasan berstruk pertamamu hari ini.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 shrink-0">

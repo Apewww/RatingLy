@@ -28,6 +28,40 @@
         </a>
     </div>
 
+    <!-- Filter & Search Bar -->
+    <form method="GET" action="{{ route('admin.places.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-white border border-[#E4E4E7] rounded-lg p-3">
+        <div class="relative flex-1">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#71717A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+                type="text"
+                name="q"
+                value="{{ $search ?? '' }}"
+                placeholder="Cari nama restoran, alamat, atau kota..."
+                class="w-full h-9 pl-8 pr-3 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] placeholder:text-[#71717A] focus:outline-none focus:border-[#18181B]"
+            >
+        </div>
+        <select
+            name="category"
+            aria-label="Filter kategori tempat"
+            class="h-9 px-3 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] focus:outline-none focus:border-[#18181B] sm:w-56"
+        >
+            <option value="">Semua Kategori</option>
+            @foreach(($categories ?? collect()) as $cat)
+                <option value="{{ $cat->id }}" @selected(($selectedCategory ?? '') === (string) $cat->id)>{{ $cat->name }}</option>
+            @endforeach
+        </select>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="submit" class="inline-flex items-center justify-center h-9 px-3.5 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] cursor-pointer">
+                Cari
+            </button>
+            @if(!empty($search) || !empty($selectedCategory))
+                <a href="{{ route('admin.places.index') }}" class="inline-flex items-center justify-center h-9 px-2.5 rounded-md text-xs font-medium text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#09090B]">
+                    Reset
+                </a>
+            @endif
+        </div>
+    </form>
+
     <!-- Places Table (1:1 ratingly-web renderAdminPlacesRowsHtml) -->
     <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
@@ -47,9 +81,9 @@
                         <tr class="hover:bg-[#FAFAFA] transition-colors">
                             <td class="py-3 px-4">
                                 <div class="flex items-center gap-3">
-                                    @if($place->cover_image)
+                                    @if($place->cover_image_url)
                                         <img
-                                            src="{{ asset('storage/' . $place->cover_image) }}"
+                                            src="{{ $place->cover_image_url }}"
                                             alt="{{ $place->name }}"
                                             class="w-10 h-10 rounded-md object-cover border border-[#E4E4E7] shrink-0"
                                         >
