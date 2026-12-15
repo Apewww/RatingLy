@@ -1,159 +1,169 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Panel') - RatingLy</title>
+    <title>@yield('title', 'Admin Panel') — RatingLy</title>
+
+    <!-- Google Fonts: Geist & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Sync sidebar collapse state BEFORE first paint (zero FOUC / jump) -->
+    <script>
+        if (localStorage.getItem('ratingly_admin_sidebar') === 'collapsed') {
+            document.documentElement.setAttribute('data-sidebar', 'collapsed');
+        }
+    </script>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+    @stack('head')
 </head>
-<body class="h-full antialiased text-slate-800" x-data="{ sidebarOpen: false }">
-    <div class="min-h-full flex">
-        <!-- Sidebar Desktop -->
-        <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-slate-900 border-r border-slate-800">
-            <!-- Logo Brand -->
-            <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-800 bg-slate-950">
-                <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
-                    R
-                </div>
-                <div>
-                    <span class="text-white font-bold text-lg tracking-tight">RatingLy</span>
-                    <span class="block text-xs text-indigo-400 font-medium">Panel Moderasi Admin</span>
-                </div>
-            </div>
+<body
+    class="min-h-screen bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#B84A27]/15 selection:text-[#09090B]"
+    x-data="{
+        mobileOpen: false,
+        collapsed: localStorage.getItem('ratingly_admin_sidebar') === 'collapsed',
+        toggleCollapse() {
+            document.documentElement.classList.add('sidebar-animate');
+            this.collapsed = !this.collapsed;
+            if (this.collapsed) {
+                document.documentElement.setAttribute('data-sidebar', 'collapsed');
+                localStorage.setItem('ratingly_admin_sidebar', 'collapsed');
+            } else {
+                document.documentElement.removeAttribute('data-sidebar');
+                localStorage.setItem('ratingly_admin_sidebar', 'expanded');
+            }
+            this.$nextTick(() => window.refreshIcons && window.refreshIcons(document));
+        }
+    }"
+    @keydown.escape.window="mobileOpen = false"
+>
+    @php
+        $pendingReviewsCount = $sidebarPendingReviewsCount ?? 0;
+        $pendingReportsCount = $sidebarPendingReportsCount ?? 0;
+        $totalPlacesCount = $sidebarTotalPlacesCount ?? 0;
+        $totalReviewsCount = $sidebarTotalReviewsCount ?? 0;
+    @endphp
 
-            <!-- Navigation Links -->
-            <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
-                <a href="{{ route('admin.dashboard') }}" 
-                   class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        <span>Dashboard</span>
-                    </div>
-                </a>
-
-                <a href="{{ route('admin.moderation.index') }}" 
-                   class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.moderation.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        <span>Validasi Struk</span>
-                    </div>
-                    @php
-                        $pendingCount = \App\Models\Review::pending()->count();
-                    @endphp
-                    @if($pendingCount > 0)
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                            {{ $pendingCount }}
-                        </span>
-                    @endif
-                </a>
-
-                <a href="{{ route('admin.reports.index') }}" 
-                   class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.reports.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                        <span>Laporan Ulasan</span>
-                    </div>
-                    @php
-                        $reportCount = \App\Models\Report::pending()->count();
-                    @endphp
-                    @if($reportCount > 0)
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                            {{ $reportCount }}
-                        </span>
-                    @endif
-                </a>
-
-                <a href="{{ route('admin.places.index') }}"
-                   class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('admin.places.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                        <span>Kelola Tempat</span>
-                    </div>
-                </a>
-            </nav>
-
-            <!-- Admin Profile Footnote -->
-            <div class="p-4 border-t border-slate-800 bg-slate-950/50">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 font-semibold text-sm">
-                        {{ substr(auth()->user()->name ?? 'A', 0, 1) }}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium text-white truncate">{{ auth()->user()->name ?? 'Admin' }}</p>
-                        <p class="text-xs text-emerald-400 font-medium">Administrator</p>
-                    </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" title="Keluar" class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <div class="min-h-screen flex bg-[#FAFAFA]">
+        <!-- Desktop Collapsible Sidebar -->
+        <aside class="admin-sidebar-desktop hidden lg:block shrink-0 border-r border-[#E4E4E7] sticky top-0 h-screen bg-white z-30">
+            <x-admin.sidebar-nav
+                :mobile="false"
+                :pending-reviews-count="$pendingReviewsCount"
+                :pending-reports-count="$pendingReportsCount"
+                :total-places-count="$totalPlacesCount"
+                :total-reviews-count="$totalReviewsCount"
+            />
         </aside>
 
-        <!-- Main Content Area -->
-        <div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
-            <!-- Top Navbar -->
-            <header class="h-16 bg-white border-b border-slate-200 sticky top-0 z-20 flex items-center justify-between px-6">
-                <div class="flex items-center gap-4">
-                    <button type="button" @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-slate-600 hover:text-slate-900">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <!-- Mobile Slide-Over Sidebar -->
+        <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-50 lg:hidden flex">
+            <div
+                x-show="mobileOpen"
+                x-transition.opacity.duration.150ms
+                @click="mobileOpen = false"
+                class="fixed inset-0 bg-black/40"
+            ></div>
+            <aside
+                x-show="mobileOpen"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="-translate-x-full"
+                x-transition:enter-end="translate-x-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="translate-x-0"
+                x-transition:leave-end="-translate-x-full"
+                class="relative z-10 w-64 max-w-[82vw] h-full border-r border-[#E4E4E7] bg-white"
+            >
+                <x-admin.sidebar-nav
+                    :mobile="true"
+                    :pending-reviews-count="$pendingReviewsCount"
+                    :pending-reports-count="$pendingReportsCount"
+                    :total-places-count="$totalPlacesCount"
+                    :total-reviews-count="$totalReviewsCount"
+                />
+            </aside>
+        </div>
+
+        <!-- Main Workspace Column -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Top Header -->
+            <header class="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-xs border-b border-[#E4E4E7] px-4 sm:px-6 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button
+                        type="button"
+                        @click="mobileOpen = true"
+                        aria-label="Buka menu navigasi"
+                        class="lg:hidden inline-flex items-center justify-center h-8 w-8 rounded-md bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] transition-colors cursor-pointer shrink-0"
+                    >
+                        <i data-lucide="menu" class="w-4 h-4"></i>
                     </button>
-                    <h1 class="text-lg font-bold text-slate-900">@yield('page_title', 'Dashboard')</h1>
+
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs sm:text-sm min-w-0">
+                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline text-[#71717A] hover:text-[#09090B] transition-colors shrink-0">
+                            Admin
+                        </a>
+                        <i data-lucide="chevron-right" class="hidden sm:inline w-3.5 h-3.5 text-[#D4D4D8] shrink-0"></i>
+                        <h1 class="text-sm font-semibold text-[#09090B] truncate">
+                            @yield('page_title', 'Overview')
+                        </h1>
+                    </nav>
                 </div>
 
-                <div class="flex items-center gap-4">
-                    <div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-lg text-xs font-medium text-slate-600 border border-slate-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        Sistem Rating Berbobot Aktif
-                    </div>
-                    <a href="{{ route('admin.moderation.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        Antrean Validasi
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md bg-[#FAFAFA] border border-[#E4E4E7] font-mono-tabular text-[11px] text-[#52525B]">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#047857]"></i>
+                        Struk 1.5&times;
+                    </span>
+                    <a
+                        href="{{ route('admin.places.create') }}"
+                        class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium bg-[#18181B] text-white hover:bg-[#27272A] border border-[#18181B] transition-colors"
+                    >
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Tambah Tempat</span>
+                        <span class="sm:hidden">Tempat</span>
                     </a>
                 </div>
             </header>
 
-            <!-- Page Body -->
-            <main class="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
-                <!-- Flash Alerts -->
-                @if(session('success'))
-                    <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <div class="text-sm font-medium">{{ session('success') }}</div>
-                    </div>
-                @endif
-
-                @if(session('error'))
-                    <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <div class="text-sm font-medium">{{ session('error') }}</div>
-                    </div>
-                @endif
-
-                @if(session('info'))
-                    <div class="mb-6 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 flex items-start gap-3 shadow-sm">
-                        <svg class="w-5 h-5 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <div class="text-sm font-medium">{{ session('info') }}</div>
+            <!-- Main Content -->
+            <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+                @if($errors->any())
+                    <div x-data="{ open: true }" x-show="open" class="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5 text-xs">
+                            <i data-lucide="triangle-alert" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-semibold">Validasi gagal:</div>
+                                <ul class="list-disc list-inside mt-1 space-y-0.5">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                        <button type="button" @click="open = false" class="text-[#DC2626]/70 hover:text-[#DC2626] cursor-pointer">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 @endif
 
                 @yield('content')
             </main>
 
-            <!-- Footer -->
-            <footer class="py-4 px-6 border-t border-slate-200 text-center text-xs text-slate-500 bg-white">
-                RatingLy Modul 5: Panel Moderasi Admin &amp; Validasi Struk Pembayaran &bull; Reqi Fauzan
+            <!-- Minimalist Editorial Footer -->
+            <footer class="border-t border-[#E4E4E7] bg-white px-4 sm:px-6 py-3.5">
+                <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono-tabular text-[11px] text-[#71717A]">
+                    <span>&copy; {{ date('Y') }} RatingLy &middot; Panel Moderasi Admin</span>
+                    <span>Bobot Verified 1.5&times; &middot; Reguler 1.0&times;</span>
+                </div>
             </footer>
         </div>
     </div>
+
+    <x-admin.toast />
+    @stack('scripts')
 </body>
 </html>
