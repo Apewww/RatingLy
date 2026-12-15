@@ -18,15 +18,15 @@
     "Solo / Surakarta",
     "Bogor"
   ],
-  "catatan_gambar": "Seluruh gambar tempat dan menu sudah diunduh dan dipetakan ke aset lokal public/images/places/.",
+  "catatan_gambar": "Seluruh 100 thumbnail restoran diambil langsung dari foto hero Google Maps (public/images/places/thumb-XXX) beserta koordinat GPS akurat, dan foto menu lokal berada di public/images/places/.",
   "restoran": [
     {
       "id": 1,
       "kota": "Cimahi",
       "nama_restoran": "Teras Ciseupan Cimahi",
       "url_google_maps": "https://maps.google.com/maps?cid=3322099410789309070",
-      "foto_thumbnail": "images/places/place-01.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-001.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Ayam Daun Melinjo",
@@ -69,15 +69,17 @@
           "Parkir gratis dan berbayar",
           "Pembayaran kartu kredit, debit, dan NFC"
         ]
-      }
+      },
+      "latitude": -6.8923562,
+      "longitude": 107.5165039
     },
     {
       "id": 2,
       "kota": "Cimahi",
       "nama_restoran": "Space 56",
       "url_google_maps": "https://maps.google.com/maps?cid=13999613502201038749",
-      "foto_thumbnail": "images/places/place-03.webp",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-002.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Mie Bangladesh",
@@ -121,15 +123,17 @@
           "Parkir gratis luas",
           "Pembayaran kartu kredit, debit, dan NFC"
         ]
-      }
+      },
+      "latitude": -6.8745314,
+      "longitude": 107.5224
     },
     {
       "id": 3,
       "kota": "Cimahi",
       "nama_restoran": "dK resto",
       "url_google_maps": "https://maps.google.com/maps?cid=7821152675163383105",
-      "foto_thumbnail": "images/places/place-06.jpg",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-003.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sup Iga Konro Bakar",
@@ -172,15 +176,17 @@
           "Menu anak",
           "Pembayaran kartu kredit, debit, dan NFC"
         ]
-      }
+      },
+      "latitude": -6.8969699,
+      "longitude": 107.5348635
     },
     {
       "id": 4,
       "kota": "Cimahi",
       "nama_restoran": "Gedong55 MasakanSundaBaheula",
       "url_google_maps": "https://maps.google.com/maps?cid=6296790090189924234",
-      "foto_thumbnail": "images/places/place-09.jpg",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-004.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Bakar",
@@ -224,15 +230,17 @@
           "Menerima reservasi",
           "Parkir berbayar luas"
         ]
-      }
+      },
+      "latitude": -6.8892545,
+      "longitude": 107.5349318
     },
     {
       "id": 5,
       "kota": "Cimahi",
       "nama_restoran": "Emados - Cimahi",
       "url_google_maps": "https://maps.google.com/maps?cid=12735760064905856030",
-      "foto_thumbnail": "images/places/place-12.jpg",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-005.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Paket Ayam Panggang Nasi Mandhi",
@@ -274,15 +282,17 @@
           "Parkir gratis dan berbayar",
           "Pembayaran kartu kredit, debit, dan NFC"
         ]
-      }
+      },
+      "latitude": -6.8845071,
+      "longitude": 107.5534251
     },
     {
       "id": 6,
       "kota": "Cimahi",
       "nama_restoran": "Saung Otoy Seafood",
       "url_google_maps": "https://maps.google.com/maps?cid=13137476498590595311",
-      "foto_thumbnail": "images/places/place-15.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-006.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Etong Ayam-Ayam",
@@ -323,15 +333,17 @@
           "Pembayaran NFC",
           "Parkir berbayar"
         ]
-      }
+      },
+      "latitude": -6.8927225,
+      "longitude": 107.5396814
     },
     {
       "id": 7,
       "kota": "Cimahi",
       "nama_restoran": "Warung Steak Bang Jago Cimahi",
       "url_google_maps": "https://maps.google.com/maps?cid=1234684731310407451",
-      "foto_thumbnail": "images/places/place-17.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-007.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Combo Sirloin Tenderloin",
@@ -371,15 +383,17 @@
           "Pembayaran kartu debit",
           "Parkir berbayar"
         ]
-      }
+      },
+      "latitude": -6.8783561,
+      "longitude": 107.5441615
     },
     {
       "id": 8,
       "kota": "Cimahi",
       "nama_restoran": "Ramen Yuk! - Cimahi",
       "url_google_maps": "https://maps.google.com/maps?cid=6950879388986778624",
-      "foto_thumbnail": "images/places/place-20.jpg",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-008.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ramen Soto Koya",
@@ -416,15 +430,17 @@
           "Tersedia kopi",
           "Parkir berbayar"
         ]
-      }
+      },
+      "latitude": -6.8804245,
+      "longitude": 107.5509537
     },
     {
       "id": 9,
       "kota": "Cimahi",
       "nama_restoran": "Jalaseafood by Golden Monkey - Cimahi",
       "url_google_maps": "https://maps.google.com/maps?cid=11373185978722677995",
-      "foto_thumbnail": "images/places/place-24.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-009.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Jala Udang / Cumi Spesial",
@@ -464,15 +480,17 @@
           "Pembayaran kartu debit dan NFC",
           "Parkir gratis dan berbayar"
         ]
-      }
+      },
+      "latitude": -6.8691269,
+      "longitude": 107.5351182
     },
     {
       "id": 10,
       "kota": "Cimahi",
       "nama_restoran": "Kuluban - Cimahi Baros",
       "url_google_maps": "https://maps.google.com/maps?cid=15025327809703447749",
-      "foto_thumbnail": "images/places/place-25.jpg",
-      "tipe_thumbnail": "foto_tempat",
+      "foto_thumbnail": "images/places/thumb-010.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Pecel Madiun",
@@ -512,15 +530,17 @@
           "Parkir gratis dan berbayar",
           "Pembayaran kartu kredit, debit, dan NFC"
         ]
-      }
+      },
+      "latitude": -6.8969976,
+      "longitude": 107.5352147
     },
     {
       "id": 11,
       "kota": "Bandung",
       "nama_restoran": "Tabulla Rasa",
       "url_google_maps": "https://maps.google.com/maps?cid=16667337066613941761",
-      "foto_thumbnail": "images/places/place-29.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-011.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sate Gurame Renyes",
@@ -543,15 +563,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "0812-2222-8760",
         "jam_buka": "Senin–Minggu: 10.00–21.30"
-      }
+      },
+      "latitude": -6.9282739,
+      "longitude": 107.5759746
     },
     {
       "id": 12,
       "kota": "Bandung",
       "nama_restoran": "Aroem Bandung Resto & Cafe",
       "url_google_maps": "https://maps.google.com/maps?cid=12680562188558010781",
-      "foto_thumbnail": "images/places/place-04.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-012.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Keraton",
@@ -574,15 +596,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0823-6398-8899",
         "jam_buka": "Senin–Jumat: 10.00–22.00; Sabtu–Minggu: 09.00–22.00"
-      }
+      },
+      "latitude": -6.8866053,
+      "longitude": 107.6133884
     },
     {
       "id": 13,
       "kota": "Bandung",
       "nama_restoran": "Plataran Bandung",
       "url_google_maps": "https://maps.google.com/maps?cid=5310116832574364707",
-      "foto_thumbnail": "images/places/place-33.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-013.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dendeng Batokok",
@@ -605,15 +629,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0811-1992-2132",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.9009228,
+      "longitude": 107.6174078
     },
     {
       "id": 14,
       "kota": "Bandung",
       "nama_restoran": "Sadrasa Kitchen & Bar",
       "url_google_maps": "https://maps.google.com/maps?cid=5196626175736179474",
-      "foto_thumbnail": "images/places/place-34.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-014.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Beef Rendang",
@@ -636,15 +662,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "(022) 86038888",
         "jam_buka": "Senin–Kamis & Minggu: 06.30–22.00; Jumat–Sabtu: 06.30–22.30"
-      }
+      },
+      "latitude": -6.8997795,
+      "longitude": 107.6175052
     },
     {
       "id": 15,
       "kota": "Bandung",
       "nama_restoran": "Gulapadi Bandung",
       "url_google_maps": "https://maps.google.com/maps?cid=14452277650960037459",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-015.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Kampung",
@@ -667,15 +695,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0811-1116-2505",
         "jam_buka": "Senin–Minggu: 06.00–21.00"
-      }
+      },
+      "latitude": -6.9207849,
+      "longitude": 107.6061636
     },
     {
       "id": 16,
       "kota": "Bandung",
       "nama_restoran": "Hummingbird Eatery & Space",
       "url_google_maps": "https://maps.google.com/maps?cid=8515449702627647382",
-      "foto_thumbnail": "images/places/place-04.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-016.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "House Made Hummingbird Fried Chicken",
@@ -698,15 +728,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(022) 4212582",
         "jam_buka": "Senin–Minggu: 07.00–22.00"
-      }
+      },
+      "latitude": -6.9049353,
+      "longitude": 107.6183885
     },
     {
       "id": 17,
       "kota": "Bandung",
       "nama_restoran": "Bumi Aki Heritage Bandung - Sajian Sunda Modern, Satu Meja Tiga Generasi",
       "url_google_maps": "https://maps.google.com/maps?cid=9629453784031863197",
-      "foto_thumbnail": "images/places/place-39.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-017.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sop Buntut Spesial Bumi Aki",
@@ -729,15 +761,17 @@
         "kisaran_harga": "Rp75.000–Rp200.000",
         "nomor_telepon": "0811-1244-418",
         "jam_buka": "Senin–Jumat & Minggu: 08.00–22.00; Sabtu: 06.00–23.00"
-      }
+      },
+      "latitude": -6.9061028,
+      "longitude": 107.6151231
     },
     {
       "id": 18,
       "kota": "Bandung",
       "nama_restoran": "RM Alas Daun - Bandung",
       "url_google_maps": "https://maps.google.com/maps?cid=15903186683864599067",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-018.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ikan Bakar",
@@ -760,15 +794,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "(022) 7231101",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.9017291,
+      "longitude": 107.6251484
     },
     {
       "id": 19,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Rumarasa Nusantara",
       "url_google_maps": "https://maps.google.com/maps?cid=10515188526476256330",
-      "foto_thumbnail": "images/places/place-41.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-019.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Bebek Ubud Nasi Kecombrang",
@@ -791,15 +827,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "0811-1006-5589",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.2323907,
+      "longitude": 106.8124392
     },
     {
       "id": 20,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Warung MJS",
       "url_google_maps": "https://maps.google.com/maps?cid=5520842445350349531",
-      "foto_thumbnail": "images/places/place-10.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-020.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Bakar Abang",
@@ -822,15 +860,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "(021) 5252605",
         "jam_buka": "Senin–Kamis & Minggu: 11.00–21.30; Jumat–Sabtu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.2087667,
+      "longitude": 106.8267063
     },
     {
       "id": 21,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Cerita Rasa Nusantara",
       "url_google_maps": "https://maps.google.com/maps?cid=2647159060710865300",
-      "foto_thumbnail": "images/places/place-29.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-021.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sate Maranggi",
@@ -853,15 +893,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "(021) 78831600",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.2892193,
+      "longitude": 106.8176235
     },
     {
       "id": 22,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Semesta by Remboelan",
       "url_google_maps": "https://maps.google.com/maps?cid=6405263071544023652",
-      "foto_thumbnail": "images/places/place-31.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-022.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Kuning Rijsttafel",
@@ -884,15 +926,17 @@
         "kisaran_harga": null,
         "nomor_telepon": null,
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.2297618,
+      "longitude": 106.8069907
     },
     {
       "id": 23,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Plataran Dharmawangsa",
       "url_google_maps": "https://maps.google.com/maps?cid=2532774522050277374",
-      "foto_thumbnail": "images/places/place-33.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-023.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dendeng Batokok",
@@ -915,15 +959,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(021) 29044167",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.2544188,
+      "longitude": 106.8026785
     },
     {
       "id": 24,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Noesaka",
       "url_google_maps": "https://maps.google.com/maps?cid=9996703033412655223",
-      "foto_thumbnail": "images/places/place-29.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-024.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sate Sapi Campur",
@@ -946,15 +992,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0812-1010-0107",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.2259745,
+      "longitude": 106.8262173
     },
     {
       "id": 25,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Kembang Goela Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=1094639050365625246",
-      "foto_thumbnail": "images/places/place-33.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-025.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dendeng Balado",
@@ -977,15 +1025,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0811-1948-520",
         "jam_buka": "Senin–Kamis: 11.00–22.00; Jumat–Minggu: 11.00–21.00"
-      }
+      },
+      "latitude": -6.2169256,
+      "longitude": 106.8163407
     },
     {
       "id": 26,
       "kota": "Jakarta Selatan",
       "nama_restoran": "Le Quartier",
       "url_google_maps": "https://maps.google.com/maps?cid=1660350328105229442",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-026.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Prime Beef Rib Eye Steak",
@@ -1008,15 +1058,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "(021) 72788003",
         "jam_buka": "Senin–Minggu: 07.00–23.00"
-      }
+      },
+      "latitude": -6.2375233,
+      "longitude": 106.8071622
     },
     {
       "id": 27,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Amanaia Menteng",
       "url_google_maps": "https://maps.google.com/maps?cid=10679176190008246820",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-027.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Bakar Madu",
@@ -1039,15 +1091,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0811-8880-3611",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.1790083,
+      "longitude": 106.8404712
     },
     {
       "id": 28,
       "kota": "Jakarta Pusat",
       "nama_restoran": "SEMAJA",
       "url_google_maps": "https://maps.google.com/maps?cid=10029776730797168817",
-      "foto_thumbnail": "images/places/place-29.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-028.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sate Maranggi",
@@ -1070,15 +1124,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0811-272-723",
         "jam_buka": "Senin–Minggu: 11.00–23.00"
-      }
+      },
+      "latitude": -6.190737,
+      "longitude": 106.8282665
     },
     {
       "id": 29,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Social House Grand Indonesia",
       "url_google_maps": "https://maps.google.com/maps?cid=7289675080238461861",
-      "foto_thumbnail": "images/places/place-44.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-029.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Wagyu Soto Betawi",
@@ -1101,15 +1157,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0858-1771-0002",
         "jam_buka": "Senin–Kamis & Minggu: 11.00–00.00; Jumat–Sabtu: 11.00–01.00"
-      }
+      },
+      "latitude": -6.1966347,
+      "longitude": 106.8225149
     },
     {
       "id": 30,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Aroem Resto & Cafe Jakarta",
       "url_google_maps": "https://maps.google.com/maps?cid=5068824630912741195",
-      "foto_thumbnail": "images/places/place-44.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-030.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Soto Semarang",
@@ -1132,15 +1190,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "0812-1142-8899",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.1719929,
+      "longitude": 106.8211332
     },
     {
       "id": 31,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Seribu Rasa Menteng",
       "url_google_maps": "https://maps.google.com/maps?cid=2475497441655702942",
-      "foto_thumbnail": "images/places/place-04.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-031.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Goreng Lengkuas",
@@ -1163,15 +1223,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(021) 3928892",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.1954892,
+      "longitude": 106.8247941
     },
     {
       "id": 32,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Plataran Menteng",
       "url_google_maps": "https://maps.google.com/maps?cid=685464459623750616",
-      "foto_thumbnail": "images/places/place-33.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-032.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dendeng Batokok",
@@ -1194,15 +1256,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "(021) 29627771",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.1919015,
+      "longitude": 106.8285812
     },
     {
       "id": 33,
       "kota": "Jakarta Pusat",
       "nama_restoran": "The Acre",
       "url_google_maps": "https://maps.google.com/maps?cid=8290474265834800919",
-      "foto_thumbnail": "images/places/place-41.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-033.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Crispy Duck Nasi Kecombrang",
@@ -1225,15 +1289,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0811-3813-8138",
         "jam_buka": "Senin–Kamis: 08.00–22.00; Jumat–Minggu: 07.00–23.00"
-      }
+      },
+      "latitude": -6.1985912,
+      "longitude": 106.8282199
     },
     {
       "id": 34,
       "kota": "Jakarta Pusat",
       "nama_restoran": "Pondok Laguna",
       "url_google_maps": "https://maps.google.com/maps?cid=9274579820456513119",
-      "foto_thumbnail": "images/places/place-46.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-034.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gulai Kepala Ikan",
@@ -1256,15 +1322,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(021) 3459991",
         "jam_buka": "Senin–Minggu: 11.00–21.00"
-      }
+      },
+      "latitude": -6.1627084,
+      "longitude": 106.8253057
     },
     {
       "id": 35,
       "kota": "Yogyakarta",
       "nama_restoran": "The House Of Raminten",
       "url_google_maps": "https://maps.google.com/maps?cid=13803910542526629379",
-      "foto_thumbnail": "images/places/place-04.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-035.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Koteka",
@@ -1287,15 +1355,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "(0274) 547315",
         "jam_buka": "Buka 24 jam"
-      }
+      },
+      "latitude": -7.7851643,
+      "longitude": 110.3713574
     },
     {
       "id": 36,
       "kota": "Yogyakarta",
       "nama_restoran": "Mediterranea Restaurant by Kamil",
       "url_google_maps": "https://maps.google.com/maps?cid=10482932962706298683",
-      "foto_thumbnail": "images/places/place-19.png",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-036.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "La Tortilla",
@@ -1318,15 +1388,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "(0274) 371052",
         "jam_buka": "Senin–Minggu: 08.00–23.00"
-      }
+      },
+      "latitude": -7.818465,
+      "longitude": 110.3645308
     },
     {
       "id": 37,
       "kota": "Yogyakarta",
       "nama_restoran": "Roaster And Bear Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=8918741858923031323",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-037.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sapi Lada Hitam",
@@ -1349,15 +1421,17 @@
         "kisaran_harga": "Rp75.000–Rp200.000",
         "nomor_telepon": "(0274) 2920027",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -7.7844682,
+      "longitude": 110.3670658
     },
     {
       "id": 38,
       "kota": "Yogyakarta",
       "nama_restoran": "Bale Raos - The Sultan's Dishes",
       "url_google_maps": "https://maps.google.com/maps?cid=5313653385593762892",
-      "foto_thumbnail": "images/places/place-47.png",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-038.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gudeg Manggar",
@@ -1380,15 +1454,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0813-9326-5505",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -7.8084895,
+      "longitude": 110.3630646
     },
     {
       "id": 39,
       "kota": "Yogyakarta",
       "nama_restoran": "Restaurant Sekar Kedhaton Yogyakarta",
       "url_google_maps": "https://maps.google.com/maps?cid=120797674106092932",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-039.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Krengseng Daging",
@@ -1411,15 +1487,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "(0274) 386868",
         "jam_buka": "Senin–Minggu: 11.00–21.00"
-      }
+      },
+      "latitude": -7.8270391,
+      "longitude": 110.3927971
     },
     {
       "id": 40,
       "kota": "Yogyakarta",
       "nama_restoran": "The Tree Restaurant Yogyakarta",
       "url_google_maps": "https://maps.google.com/maps?cid=7822271067524249729",
-      "foto_thumbnail": "images/places/place-39.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-040.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sop Buntut",
@@ -1442,15 +1520,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "0811-2558-890",
         "jam_buka": "Senin–Minggu: 06.30–21.00"
-      }
+      },
+      "latitude": -7.7694738,
+      "longitude": 110.5041159
     },
     {
       "id": 41,
       "kota": "Yogyakarta",
       "nama_restoran": "Lukisan Bumi Yogyakarta - Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=16532716988229349300",
-      "foto_thumbnail": "images/places/place-48.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-041.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Rawon Nusaraya",
@@ -1473,15 +1553,17 @@
         "kisaran_harga": "Rp25.000–Rp125.000",
         "nomor_telepon": "0812-9243-2418",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -7.7309353,
+      "longitude": 110.3762483
     },
     {
       "id": 42,
       "kota": "Yogyakarta",
       "nama_restoran": "Gubug Makan Mang Engking Soragan Castle",
       "url_google_maps": "https://maps.google.com/maps?cid=18150295495431026137",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-042.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Bakar Madu",
@@ -1504,15 +1586,17 @@
         "kisaran_harga": "Rp25.000–Rp150.000",
         "nomor_telepon": "(0274) 622972",
         "jam_buka": "Senin–Rabu & Jumat–Minggu: 10.00–21.00; Kamis: 10.00–20.00"
-      }
+      },
+      "latitude": -7.7830916,
+      "longitude": 110.3501837
     },
     {
       "id": 43,
       "kota": "Surabaya",
       "nama_restoran": "Kahyangan Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=7308375416584400927",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-043.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Kahyangan",
@@ -1535,15 +1619,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "(031) 7411999",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -7.2926497,
+      "longitude": 112.6545787
     },
     {
       "id": 44,
       "kota": "Surabaya",
       "nama_restoran": "Sky 36 Rooftop Dining",
       "url_google_maps": "https://maps.google.com/maps?cid=9569767222127879617",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-044.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sirloin Steak",
@@ -1566,15 +1652,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0821-4197-3636",
         "jam_buka": "Senin–Minggu: 16.00–22.00"
-      }
+      },
+      "latitude": -7.269212,
+      "longitude": 112.749755
     },
     {
       "id": 45,
       "kota": "Surabaya",
       "nama_restoran": "de Soematra 1910",
       "url_google_maps": "https://maps.google.com/maps?cid=17706905711430953147",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-045.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Grilled Wagyu Beef Fillet in Truffle",
@@ -1597,15 +1685,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "(031) 5010666",
         "jam_buka": "Senin–Minggu: 11.30–21.00"
-      }
+      },
+      "latitude": -7.2715355,
+      "longitude": 112.7473151
     },
     {
       "id": 46,
       "kota": "Surabaya",
       "nama_restoran": "Domicile Kitchen And Lounge",
       "url_google_maps": "https://maps.google.com/maps?cid=9017300362091833750",
-      "foto_thumbnail": "images/places/place-37.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-046.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Domicile Signature Baby Back Pork Ribs",
@@ -1628,15 +1718,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(031) 5016900",
         "jam_buka": "Senin–Kamis & Minggu: 11.00–23.00; Jumat–Sabtu: 11.00–00.00"
-      }
+      },
+      "latitude": -7.2692707,
+      "longitude": 112.7501173
     },
     {
       "id": 47,
       "kota": "Surabaya",
       "nama_restoran": "Arumanis Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=9610266122420330150",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-047.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Teppanyaki",
@@ -1659,15 +1751,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(031) 5326301",
         "jam_buka": "Senin–Minggu: 06.00–22.00"
-      }
+      },
+      "latitude": -7.2619702,
+      "longitude": 112.7403725
     },
     {
       "id": 48,
       "kota": "Surabaya",
       "nama_restoran": "Makan Kitchen Surabaya",
       "url_google_maps": "https://maps.google.com/maps?cid=2728817921536546038",
-      "foto_thumbnail": "images/places/place-49.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-048.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sushi & Sashimi",
@@ -1690,15 +1784,17 @@
         "kisaran_harga": "Rp75.000–Rp100.000",
         "nomor_telepon": "0811-3200-5300",
         "jam_buka": "Senin–Minggu: 06.00–22.00"
-      }
+      },
+      "latitude": -7.2569375,
+      "longitude": 112.7365341
     },
     {
       "id": 49,
       "kota": "Surabaya",
       "nama_restoran": "Bon Ami Restaurant - Dr. Soetomo",
       "url_google_maps": "https://maps.google.com/maps?cid=8882350939209404827",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-049.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Tenderloin Steak",
@@ -1721,15 +1817,17 @@
         "kisaran_harga": "Rp50.000–Rp200.000",
         "nomor_telepon": "0852-3249-5950",
         "jam_buka": "Senin–Minggu: 07.00–22.00"
-      }
+      },
+      "latitude": -7.2833237,
+      "longitude": 112.7353172
     },
     {
       "id": 50,
       "kota": "Surabaya",
       "nama_restoran": "Rumah Makan Layar Seafood Manyar",
       "url_google_maps": "https://maps.google.com/maps?cid=11205776788174690970",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-050.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ikan Pari Bakar Taliwang",
@@ -1752,15 +1850,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(031) 5947666",
         "jam_buka": "Senin–Minggu: 11.00–21.30"
-      }
+      },
+      "latitude": -7.2794916,
+      "longitude": 112.7665996
     },
     {
       "id": 51,
       "kota": "Semarang",
       "nama_restoran": "Pesta Keboen Restoran",
       "url_google_maps": "https://maps.google.com/maps?cid=10423006306491133534",
-      "foto_thumbnail": "images/places/place-04.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-051.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ayam Asap Pesta Keboen",
@@ -1783,15 +1883,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "0888-2588-825",
         "jam_buka": "Senin–Minggu: 10.00–21.00"
-      }
+      },
+      "latitude": -6.9966364,
+      "longitude": 110.4154197
     },
     {
       "id": 52,
       "kota": "Semarang",
       "nama_restoran": "Aroem Resto & Cafe Semarang",
       "url_google_maps": "https://maps.google.com/maps?cid=2662049469582532648",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-052.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gurami Telor Asin",
@@ -1814,15 +1916,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0821-3192-8899",
         "jam_buka": "Senin–Jumat: 10.00–22.00; Sabtu–Minggu: 09.00–22.00"
-      }
+      },
+      "latitude": -7.0230191,
+      "longitude": 110.4208542
     },
     {
       "id": 53,
       "kota": "Semarang",
       "nama_restoran": "Openaire Resto Bar Market Semarang",
       "url_google_maps": "https://maps.google.com/maps?cid=703477596184589135",
-      "foto_thumbnail": "images/places/place-37.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-053.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Grilled Beef Ribs with Rice",
@@ -1845,15 +1949,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0819-9354-8888",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -6.9547964,
+      "longitude": 110.3916075
     },
     {
       "id": 54,
       "kota": "Semarang",
       "nama_restoran": "Restoran Kampung Laut Semarang",
       "url_google_maps": "https://maps.google.com/maps?cid=3812260419599780652",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-054.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Bandeng Goreng",
@@ -1876,15 +1982,17 @@
         "kisaran_harga": "Rp50.000–Rp200.000",
         "nomor_telepon": "(024) 76330800",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -6.9621341,
+      "longitude": 110.386061
     },
     {
       "id": 55,
       "kota": "Semarang",
       "nama_restoran": "SILVERSPOON Restaurant & Bar Kota Lama",
       "url_google_maps": "https://maps.google.com/maps?cid=8415739647016727060",
-      "foto_thumbnail": "images/places/place-45.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-055.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Spaghetti Allo Scoglio",
@@ -1907,15 +2015,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0811-2881-977",
         "jam_buka": "Selasa–Kamis & Minggu: 11.00–00.00; Jumat–Sabtu: 11.00–01.00; Senin: Tutup"
-      }
+      },
+      "latitude": -6.9711662,
+      "longitude": 110.4235972
     },
     {
       "id": 56,
       "kota": "Semarang",
       "nama_restoran": "Spiegel All Day Bar & Dining",
       "url_google_maps": "https://maps.google.com/maps?cid=13937312074485955540",
-      "foto_thumbnail": "images/places/place-45.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-056.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Spaghetti Carbonara Alla Romana",
@@ -1938,15 +2048,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0812-2806-8785",
         "jam_buka": "Senin–Minggu: 10.00–01.00"
-      }
+      },
+      "latitude": -6.9681654,
+      "longitude": 110.4284847
     },
     {
       "id": 57,
       "kota": "Semarang",
       "nama_restoran": "Bowery Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=7773614783302162604",
-      "foto_thumbnail": "images/places/place-10.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-057.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Bowery Roast Chicken",
@@ -1969,15 +2081,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(024) 8310855",
         "jam_buka": "Senin–Minggu: 11.00–00.00"
-      }
+      },
+      "latitude": -6.9913467,
+      "longitude": 110.4264932
     },
     {
       "id": 58,
       "kota": "Semarang",
       "nama_restoran": "Kedai Beringin",
       "url_google_maps": "https://maps.google.com/maps?cid=15008726035477715117",
-      "foto_thumbnail": "images/places/place-51.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-058.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dimsum Siomay",
@@ -2000,15 +2114,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "0812-2772-742",
         "jam_buka": "Senin–Minggu: 08.00–22.00"
-      }
+      },
+      "latitude": -6.973944,
+      "longitude": 110.4148959
     },
     {
       "id": 59,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Bale Udang Kuta",
       "url_google_maps": "https://maps.google.com/maps?cid=880390137387062409",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-059.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Bakar Madu",
@@ -2031,15 +2147,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0817-6780-001",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -8.6998929,
+      "longitude": 115.1827884
     },
     {
       "id": 60,
       "kota": "Denpasar / Bali",
       "nama_restoran": "The Brass Bali",
       "url_google_maps": "https://maps.google.com/maps?cid=13381964149640310411",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-060.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Rib Eye Steak",
@@ -2062,15 +2180,17 @@
         "kisaran_harga": "Rp100.000–Rp250.000",
         "nomor_telepon": "0811-3881-5599",
         "jam_buka": "Senin–Kamis & Minggu: 11.00–23.00; Jumat–Sabtu: 11.00–00.00"
-      }
+      },
+      "latitude": -8.6686389,
+      "longitude": 115.2388678
     },
     {
       "id": 61,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Warung Mak Beng",
       "url_google_maps": "https://maps.google.com/maps?cid=17042352545328762182",
-      "foto_thumbnail": "images/places/place-46.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-061.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sop Kepala Ikan",
@@ -2093,15 +2213,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "(0361) 282633",
         "jam_buka": "Senin–Minggu: 08.00–22.00"
-      }
+      },
+      "latitude": -8.6736666,
+      "longitude": 115.2629784
     },
     {
       "id": 62,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Warung Joglo Tepi Sawah Prasmanan",
       "url_google_maps": "https://maps.google.com/maps?cid=4686738531286355838",
-      "foto_thumbnail": "images/places/place-44.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-062.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Soto Ayam",
@@ -2124,15 +2246,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "0823-5905-5761",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -8.6790554,
+      "longitude": 115.1871103
     },
     {
       "id": 63,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Goemerot Restaurant - Renon",
       "url_google_maps": "https://maps.google.com/maps?cid=4469310794798583995",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-063.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Kambing",
@@ -2155,15 +2279,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0859-5417-8778",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -8.6754064,
+      "longitude": 115.2279881
     },
     {
       "id": 64,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Bandar Nelayan Seafood",
       "url_google_maps": "https://maps.google.com/maps?cid=8144865114897656021",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-064.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Hong Kong Steamed Fish",
@@ -2186,15 +2312,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0878-9517-5962",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -8.7212506,
+      "longitude": 115.1944981
     },
     {
       "id": 65,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Naughty Nuri's Warung Seminyak",
       "url_google_maps": "https://maps.google.com/maps?cid=312932031516420111",
-      "foto_thumbnail": "images/places/place-37.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-065.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Pork Chop",
@@ -2217,15 +2345,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "(0361) 8476783",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -8.6775526,
+      "longitude": 115.1676799
     },
     {
       "id": 66,
       "kota": "Denpasar / Bali",
       "nama_restoran": "Soul On The Beach",
       "url_google_maps": "https://maps.google.com/maps?cid=493980142845779355",
-      "foto_thumbnail": "images/places/place-31.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-066.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Campur",
@@ -2248,15 +2378,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "0813-3975-1932",
         "jam_buka": "Senin–Minggu: 07.00–23.00"
-      }
+      },
+      "latitude": -8.6852298,
+      "longitude": 115.2644609
     },
     {
       "id": 67,
       "kota": "Malang",
       "nama_restoran": "Javanine Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=13576197991172321370",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-067.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Kambing",
@@ -2279,15 +2411,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0812-1612-3178",
         "jam_buka": "Senin–Minggu: 07.00–22.00"
-      }
+      },
+      "latitude": -7.9670678,
+      "longitude": 112.6209939
     },
     {
       "id": 68,
       "kota": "Malang",
       "nama_restoran": "Taman Indie Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=8229378627869972271",
-      "foto_thumbnail": "images/places/place-03.webp",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-068.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Timbel Mangkunegaran",
@@ -2310,15 +2444,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "(0341) 417777",
         "jam_buka": "Selasa–Minggu: 11.00–20.30; Senin: Tutup"
-      }
+      },
+      "latitude": -7.940017,
+      "longitude": 112.6642681
     },
     {
       "id": 69,
       "kota": "Malang",
       "nama_restoran": "Madame Wang Secret Garden",
       "url_google_maps": "https://maps.google.com/maps?cid=3299666887550889643",
-      "foto_thumbnail": "images/places/place-31.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-069.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Lemak",
@@ -2341,15 +2477,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "0813-3080-6663",
         "jam_buka": "Senin–Kamis & Minggu: 10.00–21.00; Jumat: 09.00–17.00; Sabtu: 18.00–22.00"
-      }
+      },
+      "latitude": -7.9728399,
+      "longitude": 112.6189956
     },
     {
       "id": 70,
       "kota": "Malang",
       "nama_restoran": "Nine House Kitchen Alfresco",
       "url_google_maps": "https://maps.google.com/maps?cid=12279736906122794905",
-      "foto_thumbnail": "images/places/place-37.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-070.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "The 9 Churrasco Mixed Grilled",
@@ -2372,15 +2510,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "0812-1777-5858",
         "jam_buka": "Senin–Kamis & Minggu: 12.00–23.00; Jumat–Sabtu: 12.00–00.00"
-      }
+      },
+      "latitude": -7.976228,
+      "longitude": 112.62566
     },
     {
       "id": 71,
       "kota": "Malang",
       "nama_restoran": "Harmoni Cafe & Resto l Since 2010",
       "url_google_maps": "https://maps.google.com/maps?cid=11765771381060702935",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-071.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gurami Telur Asin",
@@ -2403,15 +2543,17 @@
         "kisaran_harga": "Rp25.000–Rp75.000",
         "nomor_telepon": "0899-9949-911",
         "jam_buka": "Senin–Sabtu: 06.00–21.30; Minggu: 09.30–21.30"
-      }
+      },
+      "latitude": -7.9744753,
+      "longitude": 112.6275379
     },
     {
       "id": 72,
       "kota": "Malang",
       "nama_restoran": "Cocari Malang",
       "url_google_maps": "https://maps.google.com/maps?cid=6793608764362672722",
-      "foto_thumbnail": "images/places/place-51.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-072.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Dimsum Mentai",
@@ -2434,15 +2576,17 @@
         "kisaran_harga": "Rp175.000–Rp200.000",
         "nomor_telepon": "(0341) 564797",
         "jam_buka": "Senin–Jumat & Minggu: 11.00–21.30; Sabtu: 11.00–22.00"
-      }
+      },
+      "latitude": -7.9736448,
+      "longitude": 112.6145303
     },
     {
       "id": 73,
       "kota": "Malang",
       "nama_restoran": "Melati Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=1151759410405994519",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-073.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Bang Samin",
@@ -2465,15 +2609,17 @@
         "kisaran_harga": "Rp75.000–Rp200.000",
         "nomor_telepon": "0822-3126-3723",
         "jam_buka": "Buka 24 jam"
-      }
+      },
+      "latitude": -7.9770541,
+      "longitude": 112.6328693
     },
     {
       "id": 74,
       "kota": "Malang",
       "nama_restoran": "Resto 52",
       "url_google_maps": "https://maps.google.com/maps?cid=17225125972477632030",
-      "foto_thumbnail": "images/places/place-52.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-074.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Chicken Biryani",
@@ -2496,15 +2642,17 @@
         "kisaran_harga": "Rp25.000–Rp100.000",
         "nomor_telepon": "0816-511-052",
         "jam_buka": "Senin–Minggu: 10.00–21.30"
-      }
+      },
+      "latitude": -7.9839649,
+      "longitude": 112.6330882
     },
     {
       "id": 75,
       "kota": "Medan",
       "nama_restoran": "Restoran Koki Sunda",
       "url_google_maps": "https://maps.google.com/maps?cid=4874835408307680170",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-075.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gurami Bakar Ciamis",
@@ -2527,15 +2675,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "(061) 4534302",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": 3.5826873,
+      "longitude": 98.6666044
     },
     {
       "id": 76,
       "kota": "Medan",
       "nama_restoran": "Lembur Kuring",
       "url_google_maps": "https://maps.google.com/maps?cid=2294922721324513912",
-      "foto_thumbnail": "images/places/place-29.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-076.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Sate Ayam Bumbu Kacang",
@@ -2558,15 +2708,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "(061) 8465515",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": 3.6085046,
+      "longitude": 98.6530564
     },
     {
       "id": 77,
       "kota": "Medan",
       "nama_restoran": "Wajir Seafood",
       "url_google_maps": "https://maps.google.com/maps?cid=8411340562199915511",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-077.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Telur Asin",
@@ -2589,15 +2741,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "0813-3835-6088",
         "jam_buka": "Senin–Sabtu: 16.00–22.30; Minggu: 11.00–22.30"
-      }
+      },
+      "latitude": 3.5836214,
+      "longitude": 98.680479
     },
     {
       "id": 78,
       "kota": "Medan",
       "nama_restoran": "Penthouse on 19th - Restaurant & Rooftop Bar Medan",
       "url_google_maps": "https://maps.google.com/maps?cid=4156461910664305198",
-      "foto_thumbnail": "images/places/place-37.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-078.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Indonesian Beef Ribs Aglio Olio",
@@ -2620,15 +2774,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0811-6060-0190",
         "jam_buka": "Senin–Kamis: 14.00–01.00; Jumat–Minggu: 14.00–02.00"
-      }
+      },
+      "latitude": 3.5965588,
+      "longitude": 98.6794131
     },
     {
       "id": 79,
       "kota": "Medan",
       "nama_restoran": "Budaya Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=12140586251340249565",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-079.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Kampoeng",
@@ -2651,15 +2807,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "(061) 7944333",
         "jam_buka": "Senin–Minggu: 11.00–21.00"
-      }
+      },
+      "latitude": 3.5261285,
+      "longitude": 98.7591073
     },
     {
       "id": 80,
       "kota": "Medan",
       "nama_restoran": "Tip Top Restaurant",
       "url_google_maps": "https://maps.google.com/maps?cid=12929238101265473138",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-080.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Beef Steak Lidah",
@@ -2682,15 +2840,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "(061) 4514442",
         "jam_buka": "Senin–Minggu: 08.00–21.30"
-      }
+      },
+      "latitude": 3.5859036,
+      "longitude": 98.6797125
     },
     {
       "id": 81,
       "kota": "Medan",
       "nama_restoran": "Palm Beach Seafood Medan",
       "url_google_maps": "https://maps.google.com/maps?cid=16809252192829385126",
-      "foto_thumbnail": "images/places/place-50.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-081.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Palm Beach Signature Chilli Crab",
@@ -2713,15 +2873,17 @@
         "kisaran_harga": "Rp250.000+",
         "nomor_telepon": "0811-6078-277",
         "jam_buka": "Senin–Minggu: 11.30–15.00 & 17.30–22.30"
-      }
+      },
+      "latitude": 3.582306,
+      "longitude": 98.674969
     },
     {
       "id": 82,
       "kota": "Medan",
       "nama_restoran": "Restoran Miramar",
       "url_google_maps": "https://maps.google.com/maps?cid=1575408522254611728",
-      "foto_thumbnail": "images/places/place-34.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-082.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Rendang Sapi",
@@ -2744,15 +2906,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "(061) 4555691",
         "jam_buka": "Senin–Minggu: 10.00–20.30"
-      }
+      },
+      "latitude": 3.5825398,
+      "longitude": 98.6820433
     },
     {
       "id": 83,
       "kota": "Makassar",
       "nama_restoran": "Plataran Makassar",
       "url_google_maps": "https://maps.google.com/maps?cid=5608653779821941846",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-083.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Bakar Jimbaran",
@@ -2775,15 +2939,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(0411) 3008888",
         "jam_buka": "Senin–Jumat & Minggu: 11.00–22.00; Sabtu: 07.00–22.00"
-      }
+      },
+      "latitude": -5.0781105,
+      "longitude": 119.502832
     },
     {
       "id": 84,
       "kota": "Makassar",
       "nama_restoran": "Pallubasa Serigala",
       "url_google_maps": "https://maps.google.com/maps?cid=10220813440288344618",
-      "foto_thumbnail": "images/places/place-53.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-084.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Pallubasa Serigala",
@@ -2806,15 +2972,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "0853-4208-6888",
         "jam_buka": "Senin–Minggu: 08.00–23.30"
-      }
+      },
+      "latitude": -5.1593586,
+      "longitude": 119.4212885
     },
     {
       "id": 85,
       "kota": "Makassar",
       "nama_restoran": "Rumah Makan & Catering Ulu Juku'",
       "url_google_maps": "https://maps.google.com/maps?cid=18005541203322452362",
-      "foto_thumbnail": "images/places/place-46.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-085.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gulai Kepala Kakap",
@@ -2837,15 +3005,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "(0411) 421414",
         "jam_buka": "Senin–Minggu: 09.00–22.00"
-      }
+      },
+      "latitude": -5.1450656,
+      "longitude": 119.4524521
     },
     {
       "id": 86,
       "kota": "Makassar",
       "nama_restoran": "R.M Nelayan",
       "url_google_maps": "https://maps.google.com/maps?cid=6891639062294171504",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-086.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Ikan Bakar Rica Rica",
@@ -2868,15 +3038,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "(0411) 3610523",
         "jam_buka": "Senin–Minggu: 11.00–21.00"
-      }
+      },
+      "latitude": -5.140777,
+      "longitude": 119.4079165
     },
     {
       "id": 87,
       "kota": "Makassar",
       "nama_restoran": "Ratu Gurih Seafood Market & Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=17147229407082254687",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-087.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Telur Asin",
@@ -2899,15 +3071,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "0851-0006-5363",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -5.1466937,
+      "longitude": 119.4112549
     },
     {
       "id": 88,
       "kota": "Makassar",
       "nama_restoran": "RM Apong Seafood",
       "url_google_maps": "https://maps.google.com/maps?cid=3848321187520048798",
-      "foto_thumbnail": "images/places/place-08.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-088.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Udang Kipas Bakar Madu",
@@ -2930,15 +3104,17 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "0822-1717-1519",
         "jam_buka": "Senin–Minggu: 11.00–22.00"
-      }
+      },
+      "latitude": -5.1566529,
+      "longitude": 119.4446106
     },
     {
       "id": 89,
       "kota": "Makassar",
       "nama_restoran": "Rumah Makan Muda Mudi",
       "url_google_maps": "https://maps.google.com/maps?cid=2646253382264355303",
-      "foto_thumbnail": "images/places/place-32.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-089.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Mie Titi",
@@ -2961,15 +3137,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "0851-0533-1588",
         "jam_buka": "Senin–Minggu: 08.00–22.00"
-      }
+      },
+      "latitude": -5.1508775,
+      "longitude": 119.4219834
     },
     {
       "id": 90,
       "kota": "Makassar",
       "nama_restoran": "Kyouchii",
       "url_google_maps": "https://maps.google.com/maps?cid=3874213115515760904",
-      "foto_thumbnail": "images/places/place-49.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-090.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Inari Salmon Volcano",
@@ -2992,15 +3170,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "(0411) 3616200",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -5.1456699,
+      "longitude": 119.4197769
     },
     {
       "id": 91,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Canting Londo Kitchen",
       "url_google_maps": "https://maps.google.com/maps?cid=2420915409641370028",
-      "foto_thumbnail": "images/places/place-36.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-091.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Goreng Londo",
@@ -3023,15 +3203,17 @@
         "kisaran_harga": "Rp50.000–Rp150.000",
         "nomor_telepon": "(0271) 7470999",
         "jam_buka": "Senin–Kamis & Minggu: 10.00–22.00; Jumat–Sabtu: 10.00–23.00"
-      }
+      },
+      "latitude": -7.5696252,
+      "longitude": 110.7960494
     },
     {
       "id": 92,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Kampung kecil Solo",
       "url_google_maps": "https://maps.google.com/maps?cid=12757997112409965318",
-      "foto_thumbnail": "images/places/place-30.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-092.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Gurame Goreng Telur Asin",
@@ -3054,15 +3236,17 @@
         "kisaran_harga": "Rp25.000–Rp75.000",
         "nomor_telepon": "0811-1386-989",
         "jam_buka": "Senin–Minggu: 10.00–22.00"
-      }
+      },
+      "latitude": -7.5598846,
+      "longitude": 110.8329175
     },
     {
       "id": 93,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Pracimasana Mangkunegaran",
       "url_google_maps": "https://maps.google.com/maps?cid=8362482033540238506",
-      "foto_thumbnail": "images/places/place-38.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-093.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Lidah Gongso",
@@ -3085,15 +3269,17 @@
         "kisaran_harga": null,
         "nomor_telepon": "0813-2615-9199",
         "jam_buka": "Senin–Kamis: 12.00–20.30; Jumat–Sabtu: 10.00–22.00; Minggu: 10.00–20.00"
-      }
+      },
+      "latitude": -7.5653666,
+      "longitude": 110.8220057
     },
     {
       "id": 94,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Alamama Resto",
       "url_google_maps": "https://maps.google.com/maps?cid=4650735961147283718",
-      "foto_thumbnail": "images/places/place-44.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-094.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Soto Betawi Bang Rojali",
@@ -3116,15 +3302,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "0851-1365-3975",
         "jam_buka": "Senin–Jumat & Minggu: 10.00–22.00; Sabtu: 10.00–23.00"
-      }
+      },
+      "latitude": -7.5677995,
+      "longitude": 110.8176833
     },
     {
       "id": 95,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Adem Ayem Resto Slamet Riyadi",
       "url_google_maps": "https://maps.google.com/maps?cid=12149839147994927188",
-      "foto_thumbnail": "images/places/place-47.png",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-095.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Gudeg Istimewa",
@@ -3147,15 +3335,17 @@
         "kisaran_harga": "Rp50.000–Rp75.000",
         "nomor_telepon": "(0271) 712891",
         "jam_buka": "Senin–Minggu: 06.00–21.00"
-      }
+      },
+      "latitude": -7.5660391,
+      "longitude": 110.809115
     },
     {
       "id": 96,
       "kota": "Solo / Surakarta",
       "nama_restoran": "Dapur Solo Hj. Indrat (Edutorium UMS)",
       "url_google_maps": "https://maps.google.com/maps?cid=13593024782276106081",
-      "foto_thumbnail": "images/places/place-39.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-096.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Tengkleng Kambing",
@@ -3178,15 +3368,17 @@
         "kisaran_harga": "Rp25.000–Rp50.000",
         "nomor_telepon": "0815-6760-0100",
         "jam_buka": "Senin–Minggu: 07.00–21.00"
-      }
+      },
+      "latitude": -7.5458668,
+      "longitude": 110.7728385
     },
     {
       "id": 97,
       "kota": "Bogor",
       "nama_restoran": "PASIR ANGIN PAS",
       "url_google_maps": "https://maps.google.com/maps?cid=279338417071406811",
-      "foto_thumbnail": "images/places/place-27.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-097.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Tempong Empal",
@@ -3209,15 +3401,17 @@
         "kisaran_harga": "Rp50.000–Rp100.000",
         "nomor_telepon": "0811-1182-991",
         "jam_buka": "Senin–Minggu: 08.00–21.00"
-      }
+      },
+      "latitude": -6.6450657,
+      "longitude": 106.8667755
     },
     {
       "id": 98,
       "kota": "Bogor",
       "nama_restoran": "Gurih 7 Bogor - Saung Lesehan & Kuliner Sunda",
       "url_google_maps": "https://maps.google.com/maps?cid=10740527188575408927",
-      "foto_thumbnail": "images/places/place-31.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-098.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Liwet",
@@ -3240,15 +3434,17 @@
         "kisaran_harga": "Rp50.000–Rp175.000",
         "nomor_telepon": "(0251) 8317889",
         "jam_buka": "Senin–Kamis & Minggu: 09.00–21.00; Jumat–Sabtu: 09.00–22.00"
-      }
+      },
+      "latitude": -6.5738623,
+      "longitude": 106.8075457
     },
     {
       "id": 99,
       "kota": "Bogor",
       "nama_restoran": "Kluwih Sunda Authentic",
       "url_google_maps": "https://maps.google.com/maps?cid=11965950319380810554",
-      "foto_thumbnail": "images/places/place-03.webp",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-099.jpg",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Paket Nasi Tutug Oncom Ayam Bakar",
@@ -3271,15 +3467,17 @@
         "kisaran_harga": "Rp50.000–Rp125.000",
         "nomor_telepon": "0815-1913-5912",
         "jam_buka": "Senin–Jumat: 11.00–21.00; Sabtu–Minggu: 10.00–21.00"
-      }
+      },
+      "latitude": -6.6029521,
+      "longitude": 106.8109593
     },
     {
       "id": 100,
       "kota": "Bogor",
       "nama_restoran": "Bumi Aki Bogor - Restoran Keluarga",
       "url_google_maps": "https://maps.google.com/maps?cid=7269096409712078318",
-      "foto_thumbnail": "images/places/place-31.jpg",
-      "tipe_thumbnail": "foto_hidangan_utama",
+      "foto_thumbnail": "images/places/thumb-100.png",
+      "tipe_thumbnail": "foto_google_maps",
       "menu_makanan": [
         {
           "nama": "Nasi Liwet",
@@ -3302,7 +3500,9 @@
         "kisaran_harga": "Rp75.000–Rp225.000",
         "nomor_telepon": "0811-1558-518",
         "jam_buka": "Senin–Jumat & Minggu: 07.00–22.00; Sabtu: 07.00–23.00"
-      }
+      },
+      "latitude": -6.5839572,
+      "longitude": 106.8057975
     }
   ]
 }

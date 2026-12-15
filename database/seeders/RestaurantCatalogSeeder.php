@@ -73,10 +73,13 @@ class RestaurantCatalogSeeder extends Seeder
     {
         $detail = $item['detail_google_maps'] ?? [];
         $city = $item['kota'] ?? 'Bandung';
-        [$lat, $lng] = $this->coordinatesFor($city, (int) ($item['id'] ?? 1));
+        [$defaultLat, $defaultLng] = $this->coordinatesFor($city, (int) ($item['id'] ?? 1));
+        $lat = $item['latitude'] ?? $defaultLat;
+        $lng = $item['longitude'] ?? $defaultLng;
         $gallery = collect($item['menu_makanan'] ?? [])->pluck('gambar_makanan')->filter(fn ($p): bool => is_string($p) && $p !== '')->values()->all();
+        $cover = $item['foto_thumbnail'] ?? ($gallery[0] ?? null);
 
-        $place = Place::firstOrCreate(
+        $place = Place::updateOrCreate(
             ['slug' => Str::slug(((int) ($item['id'] ?? 0)).'-'.($item['nama_restoran'] ?? 'restoran'))],
             [
                 'category_id' => $this->resolveCategoryId($item),
@@ -88,19 +91,17 @@ class RestaurantCatalogSeeder extends Seeder
                 'longitude' => $lng,
                 'google_maps_url' => $item['url_google_maps'] ?? null,
                 'price_range' => isset($detail['kisaran_harga']) ? Str::limit((string) $detail['kisaran_harga'], 30, '') : null,
-                'cover_image' => $item['foto_thumbnail'] ?? ($gallery[0] ?? null),
+                'cover_image' => $cover,
                 'gallery' => $gallery,
                 'facilities' => array_values(array_filter((array) ($detail['layanan_dan_fasilitas'] ?? []))),
                 'operational_hours' => $this->formatHours($detail['jam_buka'] ?? null),
                 'phone' => isset($detail['nomor_telepon']) ? Str::limit((string) $detail['nomor_telepon'], 30, '') : null,
-                'avg_rating' => round((float) ($detail['rating'] ?? 4.5), 2),
-                'avg_total_score' => round((float) ($detail['rating'] ?? 4.5), 2),
-                'total_reviews' => 0,
             ]
         );
 
-        if (blank($place->google_maps_url) && filled($item['url_google_maps'] ?? null)) {
-            $place->update(['google_maps_url' => $item['url_google_maps']]);
+        if ($place->wasRecentlyCreated) {
+            $rating = round((float) ($detail['rating'] ?? 4.5), 2);
+            $place->update(['avg_rating' => $rating, 'avg_total_score' => $rating, 'total_reviews' => 0]);
         }
 
         return $place;

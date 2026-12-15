@@ -32,7 +32,7 @@ class RestaurantCatalogSeederTest extends TestCase
 
         foreach ($seededPlaces as $place) {
             $this->assertNotEmpty($place->cover_image);
-            $this->assertStringStartsWith('images/places/', $place->cover_image);
+            $this->assertStringStartsWith('images/places/thumb-', $place->cover_image);
             $this->assertFileExists(public_path($place->cover_image));
 
             $this->assertIsArray($place->gallery);
@@ -55,6 +55,11 @@ class RestaurantCatalogSeederTest extends TestCase
         }
 
         $this->assertGreaterThanOrEqual(100, Review::count());
+
+        $sadrasa = Place::where('slug', '14-sadrasa-kitchen-bar')->firstOrFail();
+        $this->assertEqualsWithDelta(-6.8997795, (float) $sadrasa->latitude, 0.00001);
+        $this->assertEqualsWithDelta(107.6175052, (float) $sadrasa->longitude, 0.00001);
+        $this->assertSame('images/places/thumb-014.jpg', $sadrasa->cover_image);
     }
 
     public function test_catalog_and_seeded_restaurant_detail_render_with_local_images(): void
