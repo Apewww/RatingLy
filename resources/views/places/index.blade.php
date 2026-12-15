@@ -1,187 +1,257 @@
-<!DOCTYPE html>
-<html lang="id" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eksplorasi & Katalog Tempat — RatingLy</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-[#080B12] text-slate-100 antialiased selection:bg-[#438BFF]/30 selection:text-white">
-    <div
-        x-data="{
-            mobileFilterOpen: false,
-            submitFilter() {
-                this.$refs.filterForm.submit();
-            },
-            resetFilters() {
-                window.location.href = '{{ route('places.index') }}';
-            }
-        }"
-        class="min-h-screen flex flex-col"
-    >
-        {{-- Top Bar / Header Katalog --}}
-        <header class="sticky top-0 z-30 border-b border-[#263149] bg-[#080B12]/95 backdrop-blur">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div class="flex items-center justify-between">
-                    <a href="{{ route('places.index') }}" class="flex items-center gap-2.5">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#438BFF] to-[#7957FF] font-bold text-white shadow-lg shadow-[#438BFF]/20">
-                            R
-                        </span>
-                        <div>
-                            <span class="text-lg font-bold tracking-tight text-white">RatingLy</span>
-                            <p class="text-xs text-slate-400">Katalog & Filter Multi-Kriteria</p>
-                        </div>
-                    </a>
+@extends('layouts.app')
 
-                    <button
-                        type="button"
-                        @click="mobileFilterOpen = !mobileFilterOpen"
-                        class="md:hidden inline-flex items-center gap-2 rounded-xl border border-[#263149] bg-[#101624] px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-[#438BFF]"
-                    >
-                        <span>Filter</span>
+@section('title', 'Katalog Tempat')
+
+@section('content')
+@php
+    $selectedFacilities = array_values(array_filter((array) request('facilities', [])));
+    $activeFiltersCount = collect([
+        request('q'),
+        request('area'),
+        request('category'),
+        request('price_range'),
+        (float) request('min_wifi', 0) > 0 ? request('min_wifi') : null,
+        (float) request('min_taste', 0) > 0 ? request('min_taste') : null,
+        (float) request('min_ambience', 0) > 0 ? request('min_ambience') : null,
+        (float) request('min_score', 0) > 0 ? request('min_score') : null,
+        request('only_verified') ? '1' : null,
+    ])->filter()->count() + count($selectedFacilities);
+@endphp
+
+<div
+    x-data="{
+        mobileFilterOpen: false,
+        submitFilter() {
+            this.$refs.catalogFilterForm.submit();
+        }
+    }"
+    @keydown.escape.window="mobileFilterOpen = false"
+    class="space-y-5"
+>
+    <!-- Catalog Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
+        <div>
+            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-[#71717A]">KATALOG DIREKTORI</div>
+            <h1 class="text-2xl font-semibold tracking-tight text-[#09090B] mt-0.5">
+                Semua Tempat Kuliner &amp; Spot WFC
+            </h1>
+            <p class="text-xs text-[#71717A] mt-0.5">
+                Menampilkan <span class="font-mono-tabular font-medium text-[#09090B]">{{ $places->total() }}</span> dari
+                <span class="font-mono-tabular">{{ $totalPlacesCount ?? $places->total() }}</span> lokasi Bandung &amp; Cimahi.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- Mobile Filter Button -->
+            <button
+                type="button"
+                @click="mobileFilterOpen = true"
+                class="lg:hidden inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] cursor-pointer"
+            >
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                Filter
+                @if($activeFiltersCount > 0)
+                    <span class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[#18181B] text-white">{{ $activeFiltersCount }}</span>
+                @endif
+            </button>
+
+            <!-- Sort Select -->
+            <select
+                name="sort"
+                form="catalogFilterForm"
+                @change="submitFilter()"
+                class="h-8 px-2.5 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B] focus:outline-none focus:border-[#18181B]"
+            >
+                <option value="score_desc" @selected(request('sort', 'score_desc') === 'score_desc')>Urutkan: Skor Tertinggi</option>
+                <option value="wifi_desc" @selected(request('sort') === 'wifi_desc')>Urutkan: Wi-Fi Terbaik</option>
+                <option value="taste_desc" @selected(request('sort') === 'taste_desc')>Urutkan: Rasa Terbaik</option>
+                <option value="verified_desc" @selected(request('sort') === 'verified_desc')>Urutkan: Terbanyak Verified</option>
+                <option value="latest" @selected(request('sort') === 'latest')>Urutkan: Terbaru</option>
+            </select>
+
+            <!-- Grid / Table Comparison Toggle -->
+            <div class="inline-flex bg-white border border-[#E4E4E7] rounded-md p-0.5">
+                <a
+                    href="{{ route('places.index', array_merge(request()->query(), ['view' => 'grid'])) }}"
+                    title="Tampilan Grid"
+                    class="h-7 px-2.5 rounded text-xs inline-flex items-center gap-1 transition-colors {{ ($displayMode ?? 'grid') === 'grid' ? 'bg-[#18181B] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]' }}"
+                >
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Grid</span>
+                </a>
+                <a
+                    href="{{ route('places.index', array_merge(request()->query(), ['view' => 'table'])) }}"
+                    title="Tabel Perbandingan 4 Kriteria"
+                    class="h-7 px-2.5 rounded text-xs inline-flex items-center gap-1 transition-colors {{ ($displayMode ?? 'grid') === 'table' ? 'bg-[#18181B] text-white font-medium' : 'text-[#52525B] hover:text-[#09090B]' }}"
+                >
+                    <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Bandingkan</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Filter Chips -->
+    @if($activeFiltersCount > 0)
+        <div class="flex flex-wrap items-center gap-1.5">
+            @if(request()->filled('q'))
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B]">
+                    "{{ request('q') }}"
+                </span>
+            @endif
+            @if(request()->filled('area'))
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B]">
+                    Area: {{ request('area') }}
+                </span>
+            @endif
+            @if(request()->filled('price_range'))
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
+                    {{ request('price_range') }}
+                </span>
+            @endif
+            @if((float) request('min_wifi', 0) > 0)
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
+                    Wi-Fi &ge; {{ number_format((float) request('min_wifi'), 1) }}
+                </span>
+            @endif
+            @if((float) request('min_taste', 0) > 0)
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
+                    Rasa &ge; {{ number_format((float) request('min_taste'), 1) }}
+                </span>
+            @endif
+            @if((float) request('min_ambience', 0) > 0)
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs font-mono-tabular text-[#09090B]">
+                    Suasana &ge; {{ number_format((float) request('min_ambience'), 1) }}
+                </span>
+            @endif
+            @foreach($selectedFacilities as $facilityChip)
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E4E4E7] text-xs text-[#09090B]">
+                    {{ $facilityChip }}
+                </span>
+            @endforeach
+            @if(request('only_verified'))
+                <x-admin.badge variant="verified">&ge; 50% Verified</x-admin.badge>
+            @endif
+            <a href="{{ route('places.index', ['view' => $displayMode ?? 'grid']) }}" class="text-xs text-[#B84A27] hover:underline px-2 py-1">
+                Hapus semua
+            </a>
+        </div>
+    @endif
+
+    <!-- Main Grid: Sticky Filter Sidebar + Results -->
+    <form
+        id="catalogFilterForm"
+        x-ref="catalogFilterForm"
+        method="GET"
+        action="{{ route('places.index') }}"
+        class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    >
+        <input type="hidden" name="view" value="{{ $displayMode ?? 'grid' }}">
+
+        <!-- Desktop Sticky Filter Sidebar (3 cols) -->
+        <aside class="hidden lg:block lg:col-span-3 bg-white border border-[#E4E4E7] rounded-lg p-5 sticky top-20">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E4E4E7]">
+                <span class="text-xs font-semibold text-[#09090B] inline-flex items-center gap-1.5">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#71717A]"></i>
+                    Filter Multi-Kriteria
+                </span>
+                @if($activeFiltersCount > 0)
+                    <span class="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#09090B]">
+                        {{ $activeFiltersCount }} aktif
+                    </span>
+                @endif
+            </div>
+
+            @include('places.partials.filter-panel')
+        </aside>
+
+        <!-- Mobile Slide-Over Filter Drawer -->
+        <div x-show="mobileFilterOpen" x-cloak class="fixed inset-0 z-50 lg:hidden flex">
+            <div @click="mobileFilterOpen = false" class="fixed inset-0 bg-black/40"></div>
+            <div class="relative z-10 w-80 max-w-[85vw] bg-white h-full overflow-y-auto p-5 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
+                    <span class="text-sm font-semibold text-[#09090B]">Filter Multi-Kriteria</span>
+                    <button type="button" @click="mobileFilterOpen = false" class="p-1 text-[#71717A] hover:text-[#09090B]">
+                        <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-
-                {{-- Search Instan Berdasarkan Nama Tempat & Alamat --}}
-                <div class="w-full md:max-w-xl">
-                    <div class="relative">
-                        <input
-                            type="text"
-                            name="q"
-                            form="filterForm"
-                            value="{{ request('q') }}"
-                            @input.debounce.350ms="submitFilter()"
-                            placeholder="Cari nama tempat kuliner atau alamat (misal: Kafe, Jl. Jenderal Sudirman)..."
-                            class="w-full rounded-xl border border-[#263149] bg-[#101624] pl-4 pr-24 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[#438BFF] focus:outline-none focus:ring-2 focus:ring-[#438BFF]/25"
-                        >
-                        @if(request()->filled('q'))
-                            <button
-                                type="button"
-                                onclick="document.querySelector('input[name=q]').value=''; document.getElementById('filterForm').submit();"
-                                class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs text-slate-400 hover:bg-[#263149]/50 hover:text-white"
-                            >
-                                Hapus
-                            </button>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- Akses Cepat Navigasi & Akun --}}
-                <div class="hidden md:flex items-center gap-2 shrink-0">
-                    <a href="{{ url('/') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#080B12] text-xs font-medium text-slate-300 hover:text-white transition">
-                        Beranda
-                    </a>
-                    @auth
-                        <a href="{{ route('bookmarks.index') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-medium text-slate-200 hover:border-[#438BFF] transition">
-                            Favorit
-                        </a>
-                        <a href="{{ route('profile.index') }}" class="px-3 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-medium text-slate-200 hover:border-[#438BFF] transition">
-                            Profil
-                        </a>
-                        @if(auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="px-3.5 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-semibold text-white hover:border-[#438BFF] transition">
-                                Panel Admin
-                            </a>
-                        @endif
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="px-3.5 py-2 rounded-xl border border-[#263149] bg-[#080B12] text-xs font-medium text-slate-300 hover:text-white transition">
-                                Keluar
-                            </button>
-                        </form>
-                    @else
-                        <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl border border-[#263149] bg-[#101624] text-xs font-semibold text-slate-200 hover:border-[#438BFF] hover:text-white transition">
-                            Masuk
-                        </a>
-                        <a href="{{ route('register') }}" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#438BFF] to-[#7957FF] text-xs font-semibold text-white transition">
-                            Daftar
-                        </a>
-                    @endauth
-                </div>
+                @include('places.partials.filter-panel')
             </div>
-        </header>
+        </div>
 
-        {{-- Konten Utama: Sidebar Filter + Grid Kartu Tempat --}}
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <form
-                id="filterForm"
-                x-ref="filterForm"
-                method="GET"
-                action="{{ route('places.index') }}"
-                class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-            >
-                {{-- Panel Filter Multi-Kriteria (Desktop & Mobile Drawer) --}}
-                <aside
-                    :class="mobileFilterOpen ? 'block' : 'hidden lg:block'"
-                    class="lg:col-span-4 xl:col-span-3 rounded-2xl border border-[#263149] bg-[#101624] p-5 lg:sticky lg:top-24"
-                >
-                    @include('places.partials.filter-panel')
-                </aside>
-
-                {{-- Area Katalog & Hasil --}}
-                <section class="lg:col-span-8 xl:col-span-9 space-y-5">
-                    {{-- Ringkasan Hasil & Urutan --}}
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[#263149] bg-[#101624] px-4 py-3.5">
-                        <div>
-                            <h1 class="text-base sm:text-lg font-semibold text-white">Direktori Tempat Kuliner</h1>
-                            <p class="text-xs sm:text-sm text-slate-400">
-                                Menampilkan
-                                <span class="font-semibold text-white">
-                                    {{ method_exists($places, 'total') ? $places->total() : $places->count() }}
-                                </span>
-                                tempat sesuai kriteria
-                            </p>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <label for="sort" class="text-xs text-slate-400 whitespace-nowrap">Urutkan:</label>
-                            <select
-                                id="sort"
-                                name="sort"
-                                @change="submitFilter()"
-                                class="rounded-xl border border-[#263149] bg-[#080B12] px-3 py-2 text-xs sm:text-sm text-slate-200 focus:border-[#438BFF] focus:outline-none"
-                            >
-                                <option value="score_desc" @selected(request('sort', 'score_desc') === 'score_desc')>Skor Tertinggi</option>
-                                <option value="wifi_desc" @selected(request('sort') === 'wifi_desc')>Wi-Fi & Stopkontak Terbaik</option>
-                                <option value="taste_desc" @selected(request('sort') === 'taste_desc')>Rasa Terbaik</option>
-                                <option value="latest" @selected(request('sort') === 'latest')>Terbaru</option>
-                            </select>
-                        </div>
+        <!-- Results Container (9 cols) -->
+        <div class="lg:col-span-9 space-y-5">
+            @if($places->isEmpty())
+                <div class="bg-white border border-[#E4E4E7] rounded-lg p-12 text-center space-y-3">
+                    <i data-lucide="compass" class="w-7 h-7 text-[#71717A] mx-auto"></i>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-[#09090B]">Tidak ada tempat yang cocok dengan filter</h3>
+                        <p class="text-xs text-[#71717A]">Coba longgarkan batas skor kriteria atau hapus sebagian filter.</p>
                     </div>
-
-                    {{-- Grid Kartu Tempat Responsif --}}
-                    @if($places->count() > 0)
-                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <a
+                        href="{{ route('places.index') }}"
+                        class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5]"
+                    >
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Reset Filter
+                    </a>
+                </div>
+            @elseif(($displayMode ?? 'grid') === 'table')
+                <!-- Comparison Table Mode -->
+                <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-[#E4E4E7] bg-[#FAFAFA] font-mono-tabular text-[10px] uppercase text-[#71717A]">
+                                <th class="py-3 px-4">Tempat</th>
+                                <th class="py-3 px-3">Skor</th>
+                                <th class="py-3 px-3">Rasa</th>
+                                <th class="py-3 px-3">Suasana</th>
+                                <th class="py-3 px-3">Wi-Fi</th>
+                                <th class="py-3 px-3">Harga</th>
+                                <th class="py-3 px-3">Verified</th>
+                                <th class="py-3 px-4 text-right">Rentang</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#E4E4E7]">
                             @foreach($places as $place)
-                                @include('places.partials.place-card', ['place' => $place])
+                                <tr class="hover:bg-[#FAFAFA] transition-colors">
+                                    <td class="py-3 px-4">
+                                        <a href="{{ route('places.show', $place->id) }}" class="font-semibold text-[#09090B] hover:text-[#B84A27] block">
+                                            {{ $place->name }}
+                                        </a>
+                                        <div class="text-[11px] text-[#71717A]">{{ $place->category->name ?? 'Kuliner' }} · {{ $place->city }}</div>
+                                    </td>
+                                    <td class="py-3 px-3 font-mono-tabular font-semibold text-[#09090B]">{{ number_format((float) $place->avg_total_score, 2) }}</td>
+                                    <td class="py-3 px-3 font-mono-tabular text-[#52525B]">{{ number_format((float) $place->avg_taste_score, 1) }}</td>
+                                    <td class="py-3 px-3 font-mono-tabular text-[#52525B]">{{ number_format((float) $place->avg_ambience_score, 1) }}</td>
+                                    <td class="py-3 px-3 font-mono-tabular font-medium text-[#09090B]">{{ number_format((float) $place->avg_wifi_socket_score, 1) }}</td>
+                                    <td class="py-3 px-3 font-mono-tabular text-[#52525B]">{{ number_format((float) $place->avg_price_value_score, 1) }}</td>
+                                    <td class="py-3 px-3">
+                                        <x-admin.badge :variant="($place->verified_pct ?? 0) >= 50 ? 'verified' : 'neutral'">
+                                            {{ $place->verified_pct ?? 0 }}%
+                                        </x-admin.badge>
+                                    </td>
+                                    <td class="py-3 px-4 text-right font-mono-tabular text-[#52525B]">{{ $place->price_range ?? '—' }}</td>
+                                </tr>
                             @endforeach
-                        </div>
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <!-- Grid Cards Mode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    @foreach($places as $place)
+                        @include('places.partials.place-card', ['place' => $place, 'bookmarkedIds' => $bookmarkedIds ?? []])
+                    @endforeach
+                </div>
+            @endif
 
-                        {{-- Pagination --}}
-                        @if(method_exists($places, 'links'))
-                            <div class="pt-2">
-                                {{ $places->withQueryString()->links() }}
-                            </div>
-                        @endif
-                    @else
-                        {{-- Empty State --}}
-                        <div class="rounded-2xl border border-dashed border-[#263149] bg-[#101624] p-10 text-center space-y-3">
-                            <p class="text-base font-semibold text-white">Tidak ada tempat yang cocok dengan filter</p>
-                            <p class="text-sm text-slate-400 max-w-md mx-auto">
-                                Coba longgarkan batas minimum skor (misalnya Wi-Fi), ubah rentang harga, atau reset semua filter.
-                            </p>
-                            <button
-                                type="button"
-                                @click="resetFilters()"
-                                class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#438BFF] to-[#7957FF] px-4 py-2 text-sm font-medium text-white hover:opacity-95"
-                            >
-                                Reset Filter
-                            </button>
-                        </div>
-                    @endif
-                </section>
-            </form>
-        </main>
-    </div>
-</body>
-</html>
+            @if($places->hasPages())
+                <div class="bg-white border border-[#E4E4E7] rounded-lg px-4 py-3">
+                    {{ $places->withQueryString()->links() }}
+                </div>
+            @endif
+        </div>
+    </form>
+</div>
+@endsection
