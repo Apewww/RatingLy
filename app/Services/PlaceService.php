@@ -120,7 +120,7 @@ class PlaceService
 
     private function deleteStoredFile(?string $path): void
     {
-        if (! empty($path)) {
+        if (! empty($path) && ! str_starts_with(ltrim($path, '/'), 'images/')) {
             Storage::disk('public')->delete($path);
         }
     }

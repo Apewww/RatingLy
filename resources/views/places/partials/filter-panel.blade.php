@@ -38,7 +38,7 @@
     <!-- Area -->
     @if(($areas ?? collect())->isNotEmpty())
         <div class="space-y-1.5">
-            <label for="filter_area" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Area Bandung &amp; Cimahi</label>
+            <label for="filter_area" class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A]">Kota / Area</label>
             <select
                 id="filter_area"
                 name="area"

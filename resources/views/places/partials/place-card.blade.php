@@ -11,12 +11,7 @@
         ['label' => 'Harga', 'value' => (float) ($place->avg_price_value_score ?? 0)],
     ];
 
-    $coverUrl = null;
-    if (! empty($place->cover_image)) {
-        $coverUrl = str_starts_with($place->cover_image, 'http')
-            ? $place->cover_image
-            : asset('storage/' . ltrim($place->cover_image, '/'));
-    }
+    $coverUrl = $place->cover_image_url;
 @endphp
 
 <!-- 1:1 ratingly-web renderPlaceCard -->

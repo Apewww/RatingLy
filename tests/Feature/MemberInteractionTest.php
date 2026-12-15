@@ -145,4 +145,21 @@ class MemberInteractionTest extends TestCase
                 ->assertDontSee('unpkg.com/lucide');
         }
     }
+
+    public function test_authenticated_desktop_navbar_omits_duplicate_bookmarks_and_profile_links(): void
+    {
+        $html = $this->actingAs($this->member)->get('/places')->assertOk()->getContent();
+
+        preg_match('/<nav[^>]*aria-label="Navigasi utama"[^>]*>.*?<\/nav>/s', $html, $matches);
+        $this->assertNotEmpty($matches, 'Desktop nav landmark must exist.');
+
+        $desktopNav = $matches[0];
+        $this->assertStringContainsString('Beranda', $desktopNav);
+        $this->assertStringContainsString('Katalog', $desktopNav);
+        $this->assertStringNotContainsString('Tersimpan', $desktopNav);
+        $this->assertStringNotContainsString('Profil', $desktopNav);
+
+        $this->assertStringContainsString('Profil &amp; Ulasan Saya', $html);
+        $this->assertStringContainsString('Tempat Tersimpan', $html);
+    }
 }

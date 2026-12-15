@@ -46,16 +46,6 @@
                        class="h-8 px-3 rounded-md inline-flex items-center gap-1.5 text-sm transition-colors {{ request()->routeIs('places.*') || request()->routeIs('catalog.*') || request()->routeIs('reviews.*') ? 'bg-[#F4F4F5] text-[#09090B] font-medium' : 'text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F5]/60' }}">
                         Katalog
                     </a>
-                    @auth
-                        <a href="{{ $bookmarksUrl }}"
-                           class="h-8 px-3 rounded-md inline-flex items-center gap-1.5 text-sm transition-colors {{ request()->routeIs('bookmarks.*') ? 'bg-[#F4F4F5] text-[#09090B] font-medium' : 'text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F5]/60' }}">
-                            Tersimpan
-                        </a>
-                        <a href="{{ $profileUrl }}"
-                           class="h-8 px-3 rounded-md inline-flex items-center gap-1.5 text-sm transition-colors {{ request()->routeIs('profile.*') ? 'bg-[#F4F4F5] text-[#09090B] font-medium' : 'text-[#52525B] hover:text-[#09090B] hover:bg-[#F4F4F5]/60' }}">
-                            Profil
-                        </a>
-                    @endauth
                 </nav>
             </div>
 

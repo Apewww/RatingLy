@@ -50,4 +50,33 @@ class Place extends Model
     {
         return $this->hasMany(Review::class);
     }
+
+    public static function resolveImageUrl(?string $path): ?string
+    {
+        if (blank($path)) {
+            return null;
+        }
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+        $normalized = ltrim($path, '/');
+
+        return str_starts_with($normalized, 'images/')
+            ? asset($normalized)
+            : asset('storage/'.$normalized);
+    }
+
+    public function getCoverImageUrlAttribute(): ?string
+    {
+        return self::resolveImageUrl($this->cover_image);
+    }
+
+    public function getGalleryUrlsAttribute(): array
+    {
+        return collect($this->gallery ?? [])
+            ->map(fn ($photo): ?string => self::resolveImageUrl(is_string($photo) ? $photo : null))
+            ->filter()
+            ->values()
+            ->all();
+    }
 }

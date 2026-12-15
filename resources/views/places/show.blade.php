@@ -4,13 +4,11 @@
 
 @section('content')
     @php
-        $photoPaths = collect([$place->cover_image])
-            ->merge($place->gallery ?? [])
+        $photoUrls = collect([$place->cover_image_url])
+            ->merge($place->gallery_urls)
             ->filter()
-            ->values();
-        $photoUrls = $photoPaths->map(fn ($photo) => str_starts_with($photo, 'http')
-            ? $photo
-            : asset('storage/' . ltrim($photo, '/')))->all();
+            ->values()
+            ->all();
         $hasCoordinates = filled($place->latitude) && filled($place->longitude);
         $overallRating = (float) ($overallRating ?? $place->avg_rating ?? 0);
     @endphp

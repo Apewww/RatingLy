@@ -456,4 +456,49 @@ class PlaceModuleTest extends TestCase
         $this->assertEquals(4.6, (float) $response->viewData('overallRating'));
         $response->assertSee('4.60');
     }
+
+    public function test_place_resolves_local_public_images_and_protects_them_on_delete(): void
+    {
+        $admin = User::create([
+            'name' => 'Seed Image Guard Admin',
+            'email' => 'guard-admin@ratingly.test',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        $relativePath = 'images/places/test-seed-guard.png';
+        $diskPath = public_path($relativePath);
+        if (! is_dir(dirname($diskPath))) {
+            mkdir(dirname($diskPath), 0777, true);
+        }
+        file_put_contents($diskPath, 'seed-image-bytes');
+
+        try {
+            $place = Place::create([
+                'category_id' => $this->category->id,
+                'name' => 'Resto Aset Lokal',
+                'slug' => 'resto-aset-lokal',
+                'address' => 'Jl. Lokal No. 10',
+                'city' => 'Bandung',
+                'cover_image' => $relativePath,
+                'gallery' => [$relativePath],
+            ]);
+
+            $this->assertSame(asset($relativePath), $place->cover_image_url);
+            $this->assertSame([asset($relativePath)], $place->gallery_urls);
+
+            $this->get("/places/{$place->id}")
+                ->assertOk()
+                ->assertSee(asset($relativePath), false);
+
+            $this->actingAs($admin)
+                ->delete("/admin/places/{$place->id}")
+                ->assertRedirect('/admin/places');
+
+            $this->assertDatabaseMissing('places', ['id' => $place->id]);
+            $this->assertFileExists($diskPath);
+        } finally {
+            @unlink($diskPath);
+        }
+    }
 }

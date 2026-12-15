@@ -123,9 +123,7 @@
                         <div class="relative bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-3 sm:p-4 shadow-[0_12px_36px_rgba(9,9,11,0.06)]">
                             @foreach($spotlightPlaces as $idx => $spot)
                                 @php
-                                    $spotImg = ! empty($spot->cover_image)
-                                        ? (str_starts_with($spot->cover_image, 'http') ? $spot->cover_image : asset('storage/' . ltrim($spot->cover_image, '/')))
-                                        : null;
+                                    $spotImg = $spot->cover_image_url;
                                 @endphp
                                 <div x-show="spotlightIdx === {{ $idx }}" @if($idx > 0) x-cloak @endif>
                                     <div class="relative h-64 sm:h-72 rounded-xl overflow-hidden bg-[#18181B] border border-[#E4E4E7]">

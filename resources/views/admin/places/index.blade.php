@@ -47,9 +47,9 @@
                         <tr class="hover:bg-[#FAFAFA] transition-colors">
                             <td class="py-3 px-4">
                                 <div class="flex items-center gap-3">
-                                    @if($place->cover_image)
+                                    @if($place->cover_image_url)
                                         <img
-                                            src="{{ asset('storage/' . $place->cover_image) }}"
+                                            src="{{ $place->cover_image_url }}"
                                             alt="{{ $place->name }}"
                                             class="w-10 h-10 rounded-md object-cover border border-[#E4E4E7] shrink-0"
                                         >
