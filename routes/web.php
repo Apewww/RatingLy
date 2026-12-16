@@ -27,7 +27,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 });
 
-Route::post('/quick-login', [AuthController::class, 'quickLogin'])->name('quick-login');
+if (app()->environment(['local', 'development'])) {
+    Route::post('/quick-login', [AuthController::class, 'quickLogin'])->name('quick-login');
+}
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // ==== Modul 1 & 5 Member: Profil & Interaksi Sosial (Orang 5) ====
