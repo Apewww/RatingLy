@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'RatingLy') — Direktori Ulasan Kuliner &amp; Spot WFC</title>
+    <title>@yield('title', 'RatingLy') · Direktori Ulasan Kuliner &amp; Spot WFC</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" sizes="any" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
@@ -229,7 +229,7 @@
                 <div class="md:col-span-6 space-y-3">
                     <x-ratingly-logo size="md" />
                     <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed max-w-sm">
-                        Direktori independen untuk menemukan tempat makan, kafe, dan spot WFC terbaik di Indonesia melalui 4 kriteria terukur dan verifikasi struk transaksi.
+                        Direktori independen untuk menemukan tempat makan, kafe, dan spot WFC di Indonesia melalui 4 kriteria terukur dan verifikasi struk transaksi.
                     </p>
                 </div>
 
