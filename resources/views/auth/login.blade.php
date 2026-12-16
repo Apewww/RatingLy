@@ -93,30 +93,32 @@
                     </button>
                 </form>
 
-                <!-- Quick Demo Login (matching ratingly-web auth modal demo buttons) -->
-                <div class="pt-3 border-t border-[#E4E4E7] space-y-2">
-                    <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A] text-center">
-                        Akses Demo Cepat
+                @if (app()->environment(['local', 'development']))
+                    <!-- Quick Demo Login (matching ratingly-web auth modal demo buttons) -->
+                    <div class="pt-3 border-t border-[#E4E4E7] space-y-2">
+                        <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#71717A] text-center">
+                            Akses Demo Cepat
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <form method="POST" action="{{ route('quick-login') }}">
+                                @csrf
+                                <input type="hidden" name="role" value="member">
+                                <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:border-[#D4D4D8] transition-colors cursor-pointer">
+                                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                                    Member
+                                </button>
+                            </form>
+                            <form method="POST" action="{{ route('quick-login') }}">
+                                @csrf
+                                <input type="hidden" name="role" value="admin">
+                                <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] hover:bg-[#D1FAE5] transition-colors cursor-pointer">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    Admin
+                                </button>
+                            </form>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <form method="POST" action="{{ route('quick-login') }}">
-                            @csrf
-                            <input type="hidden" name="role" value="member">
-                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-white text-[#09090B] border border-[#E4E4E7] hover:bg-[#F4F4F5] hover:border-[#D4D4D8] transition-colors cursor-pointer">
-                                <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                                Member
-                            </button>
-                        </form>
-                        <form method="POST" action="{{ route('quick-login') }}">
-                            @csrf
-                            <input type="hidden" name="role" value="admin">
-                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 w-full h-8 px-3 rounded-md text-xs font-medium bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] hover:bg-[#D1FAE5] transition-colors cursor-pointer">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                                Admin
-                            </button>
-                        </form>
-                    </div>
-                </div>
+                @endif
 
                 @if(\Illuminate\Support\Facades\Route::has('register'))
                     <p class="text-center text-xs text-[#71717A]">
