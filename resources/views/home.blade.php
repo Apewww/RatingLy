@@ -56,11 +56,12 @@
                 <div class="lg:col-span-6 space-y-7">
                     <div class="space-y-4">
                         <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-[-0.035em] leading-[1.06] text-[#09090B]">
-                            Standar baru menilai tempat makan &amp; spot WFC.
+                            Standar baru menilai tempat makan dan spot kerja (WFC).
                         </h1>
                         <p class="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-lg">
-                            RatingLy memecah penilaian menjadi 4 kriteria terukur—Rasa, Suasana, Wi-Fi &amp; Colokan, dan Nilai Harga—dengan bobot
-                            <span class="font-mono-tabular font-semibold text-[#047857]">1.5x</span> bagi pengunjung yang melampirkan bukti struk transaksi.
+                            RatingLy memecah penilaian menjadi 4 kriteria terukur: Rasa, Suasana, Wi-Fi &amp; Colokan, dan Nilai Harga.
+                            Ulasan yang melampirkan bukti struk transaksi mendapat bobot
+                            <span class="font-mono-tabular font-semibold text-[#047857]">1.5x</span>.
                         </p>
                     </div>
 
@@ -99,7 +100,7 @@
                     </form>
 
                     <!-- Hero Stats -->
-                    <div class="pt-4 border-t border-[#E4E4E7] grid grid-cols-3 gap-4 max-w-md">
+                    <div class="pt-4 border-t border-[#E4E4E7] grid grid-cols-2 gap-4 max-w-md">
                         <div>
                             <div class="font-mono-tabular text-xl font-semibold text-[#09090B]">{{ $totals['totalPlaces'] }}</div>
                             <div class="text-[11px] text-[#71717A]">Lokasi Terkurasi</div>
@@ -107,12 +108,6 @@
                         <div>
                             <div class="font-mono-tabular text-xl font-semibold text-[#047857]">{{ $totals['verifiedPct'] }}%</div>
                             <div class="text-[11px] text-[#71717A]">Ulasan Berstruk</div>
-                        </div>
-                        <div>
-                            <div class="font-mono-tabular text-xl font-semibold text-[#09090B]">
-                                4 <span class="text-xs font-normal text-[#71717A]">Kriteria</span>
-                            </div>
-                            <div class="text-[11px] text-[#71717A]">Skor Transparan</div>
                         </div>
                     </div>
                 </div>
@@ -502,7 +497,7 @@
                 <div class="space-y-1.5">
                     <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-[#71717A]">PILIHAN KATALOG</div>
                     <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#09090B]">
-                        Sekilas kurasi terbaik minggu ini.
+                        Tempat yang tampil paling atas di katalog.
                     </h2>
                 </div>
                 <a
@@ -614,7 +609,7 @@
                 <div class="space-y-3 max-w-xl">
                     <x-admin.logo size="sm" :inverted="true" />
                     <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] leading-snug">
-                        Temukan tempat yang tepat—atau bantu komunitas memilih dengan jujur.
+                        Temukan tempat yang tepat, atau bantu komunitas memilih dengan jujur.
                     </h2>
                     <p class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
                         Bandingkan seluruh lokasi kuliner &amp; spot WFC Indonesia di Katalog, atau kirimkan ulasan berstruk pertamamu hari ini.

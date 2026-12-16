@@ -146,7 +146,7 @@
         <div class="flex items-start sm:items-center gap-2.5 min-w-0">
             <i data-lucide="shield-check" class="w-4 h-4 text-[#047857] shrink-0 mt-0.5 sm:mt-0"></i>
             <div class="text-xs text-[#52525B] leading-relaxed">
-                <strong class="text-[#09090B]">Verified Review Bernilai 1.5x Lebih Tinggi</strong> —
+                <strong class="text-[#09090B]">Verified Review Bernilai 1.5x Lebih Tinggi</strong>.
                 Rumus <code class="font-mono-tabular text-[11px] px-1.5 py-0.5 rounded bg-[#FAFAFA] border border-[#E4E4E7] text-[#09090B]">Σ(skor × bobot) / Σ(bobot)</code>
                 (Verified 1.5x · Unverified 1.0x · Pending tidak dihitung).
             </div>

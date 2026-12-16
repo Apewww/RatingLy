@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ulasan Komunitas — ' . ($place->name ?? 'RatingLy'))
+@section('title', 'Ulasan Komunitas · ' . ($place->name ?? 'RatingLy'))
 
 @section('content')
 @php
