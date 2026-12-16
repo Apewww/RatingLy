@@ -59,6 +59,8 @@ class AuthController extends Controller
 
     public function quickLogin(Request $request): RedirectResponse
     {
+        abort_unless(app()->environment(['local', 'testing']), 404);
+
         $role = (string) $request->input('role', 'admin');
         $user = User::role($role)->first();
 

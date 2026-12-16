@@ -60,11 +60,15 @@ Setiap dokumen memiliki peran terpisah agar tidak tumpang tindih:
    php artisan migrate --seed
    php artisan storage:link
    ```
-   Seeder otomatis mengisi akun demo (`admin@ratingly.com` dan `budi@gmail.com` dengan kata sandi `password`), 4 file SVG sampel bukti struk/tempat di disk `public`, serta **100 data restoran Indonesia** (`restoran_indonesia_100.json`) lengkap dengan thumbnail lokal di `public/images/places/`.
+   Seeder utama (`RatingLySeeder` & `RestaurantCatalogSeeder`) mengisi:
+   - **5 akun Admin anggota kelompok** (`rafly@ratingly.com`, `febrian@ratingly.com`, `reqi@ratingly.com`, `diden@ratingly.com`, `ridwan@ratingly.com` dengan kata sandi **`admin`**).
+   - **1 akun Member demo** (`budi@gmail.com` dengan kata sandi **`password`**).
+   - **1 contoh tiap fitur** untuk demo cepat (1 ulasan `verified` + struk SVG, 1 ulasan `pending` + struk SVG, 1 ulasan reguler `unverified` + 1 upvote + 1 bookmark, serta 1 tiket laporan `pending` & 1 `dismissed`).
+   - **100 data restoran Indonesia** (`restoran_indonesia_100.json`) beserta thumbnail lokal di `public/images/places/` dan koordinat Google Maps.
 
 5. **Jalankan Development Server**
    ```bash
    php artisan serve
    # Opsional untuk hot-reload frontend: npm run dev
    ```
-   Akses di `http://127.0.0.1:8000` (deploy live: [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)). Tersedia tombol **Akses Demo Cepat** (Member & Admin) di halaman `/login`.
+   Akses di `http://127.0.0.1:8000` (deploy live: [ratingly.raflylabs.com](https://ratingly.raflylabs.com/)). Tombol **Akses Demo Cepat** dan isian login otomatis hanya aktif pada environment `local` dan otomatis disembunyikan saat `APP_ENV=production`.

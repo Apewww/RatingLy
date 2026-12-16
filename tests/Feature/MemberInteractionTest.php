@@ -267,4 +267,32 @@ class MemberInteractionTest extends TestCase
             ->assertSee('favicon.svg?v=2', false)
             ->assertSee('favicon.ico?v=2', false);
     }
+
+    public function test_production_environment_hides_quick_login_and_credential_prefill(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Akses Demo Cepat')
+            ->assertSee('rafly@ratingly.com');
+
+        $originalEnv = $this->app['env'];
+        $this->app['env'] = 'production';
+
+        try {
+            $this->get('/login')
+                ->assertOk()
+                ->assertDontSee('Akses Demo Cepat')
+                ->assertDontSee('rafly@ratingly.com')
+                ->assertDontSee('value="admin"', false);
+
+            $this->withSession(['_token' => 'prod-csrf-token'])
+                ->post('/quick-login', [
+                    '_token' => 'prod-csrf-token',
+                    'role' => 'admin',
+                ])
+                ->assertNotFound();
+        } finally {
+            $this->app['env'] = $originalEnv;
+        }
+    }
 }
